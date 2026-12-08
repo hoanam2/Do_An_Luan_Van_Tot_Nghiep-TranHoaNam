@@ -9,12 +9,21 @@ import {
   Star,
   XCircle,
 } from 'lucide-react';
-import apiClient, { getErrorMessage } from '../api/client';
+import { getErrorMessage } from '../api/client';
 import AccountSidebar from '../components/AccountSidebar';
 import BookingDetailView from '../components/BookingDetailView';
 import BookingReviewModal from '../components/BookingReviewModal';
 import { useAuth } from '../context/AuthContext';
 import { useConfirm } from '../context/ConfirmContext';
+import { validateVatInvoiceForm } from '../validators/booking.validator';
+import {
+  cancelMyBooking,
+  createHotelReview,
+  createVatInvoice,
+  fetchBookingDetail,
+  fetchBookingPayments,
+  fetchMyBookings,
+} from '../services/booking.service';
 import {
   formatCurrency,
   formatDayMonth,
@@ -56,8 +65,8 @@ export default function MyBookingsPage() {
     setLoadingDetail(true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
     try {
-      const res = await apiClient.get(`/bookings/${booking.id_dondat}`);
-      setDetailData(res.data?.data || null);
+      const data = await fetchBookingDetail(booking.id_dondat);
+      setDetailData(data || null);
     } catch {
       // Vẫn hiển thị được dữ liệu tóm tắt từ booking
     } finally {
@@ -69,8 +78,8 @@ export default function MyBookingsPage() {
     setLoading(true);
     setError('');
     try {
-      const res = await apiClient.get('/bookings/my-bookings?limit=30');
-      setBookings(res.data?.data || []);
+      const list = await fetchMyBookings(30);
+      setBookings(list);
     } catch (err) {
       setError(getErrorMessage(err));
     } finally {
@@ -100,8 +109,8 @@ export default function MyBookingsPage() {
     setError('');
     setSuccess('');
     try {
-      const res = await apiClient.patch(`/bookings/${booking.id_dondat}/cancel`);
-      setSuccess(res.data?.message || `Đã hủy đơn đặt phòng #${booking.id_dondat}.`);
+      const res = await cancelMyBooking(booking.id_dondat);
+      setSuccess(res?.message || `Đã hủy đơn đặt phòng #${booking.id_dondat}.`);
       loadBookings();
     } catch (err) {
       setError(getErrorMessage(err));
@@ -111,8 +120,8 @@ export default function MyBookingsPage() {
   const openInvoiceModal = async (booking) => {
     setError('');
     try {
-      const res = await apiClient.get(`/payments/booking/${booking.id_dondat}`);
-      const paid = (res.data?.data || []).find((p) => p.trang_thai_tt === 'DA_THANH_TOAN');
+      const paymentsList = await fetchBookingPayments(booking.id_dondat);
+      const paid = paymentsList.find((p) => p.trang_thai_tt === 'DA_THANH_TOAN');
       if (!paid) {
         setError('Đơn đặt phòng chưa có giao dịch thanh toán hoàn tất.');
         return;
@@ -133,11 +142,16 @@ export default function MyBookingsPage() {
     e.preventDefault();
     setError('');
     setSuccess('');
+    const check = validateVatInvoiceForm(invoiceForm);
+    if (!check.valid) {
+      setError(check.error);
+      return;
+    }
     try {
-      const res = await apiClient.post(`/payments/${invoiceModal.paymentId}/invoice`, invoiceForm);
+      const res = await createVatInvoice(invoiceModal.paymentId, invoiceForm);
       setInvoiceModal(null);
       setInvoiceForm({ ma_so_thue: '', ten_cong_ty: '', email_nhan_hd: '' });
-      setSuccess(`Đã xuất hóa đơn VAT #${res.data?.data?.id_hoadon} thành công!`);
+      setSuccess(`Đã xuất hóa đơn VAT #${res?.data?.id_hoadon} thành công!`);
       loadBookings();
     } catch (err) {
       setError(getErrorMessage(err));
@@ -150,7 +164,7 @@ export default function MyBookingsPage() {
     setSuccess('');
     setSubmittingReview(true);
     try {
-      await apiClient.post('/reviews', {
+      await createHotelReview({
         id_khachsan: reviewModal.id_khachsan,
         so_sao: Number(so_sao),
         noi_dung,

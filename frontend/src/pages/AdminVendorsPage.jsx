@@ -1,7 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Building2, CheckCircle2, Clock, Handshake, Mail, Percent, Search, ShieldAlert, XCircle } from 'lucide-react';
-import apiClient, { getErrorMessage } from '../api/client';
+import { getErrorMessage } from '../api/client';
 import { formatPropertyType, getStatusBadge } from '../utils/format';
+import {
+  fetchAdminVendorsAndHotels,
+  updateHotelApproval,
+  updateVendorApproval,
+} from '../services/admin.service';
 
 export default function AdminVendorsPage() {
   const [vendors, setVendors] = useState([]);
@@ -27,18 +32,12 @@ export default function AdminVendorsPage() {
     setLoading(true);
     setError('');
     try {
-      const [vRes, hRes] = await Promise.all([
-        apiClient.get('/vendors', {
-          params: {
-            ...(statusFilter ? { trang_thai_duyet: statusFilter } : {}),
-            ...(keyword.trim() ? { keyword: keyword.trim() } : {}),
-          },
-        }),
-        apiClient.get('/hotels/admin/all'),
-      ]);
-      const vList = vRes.data?.data || [];
+      const { vendors: vList, hotels: hList } = await fetchAdminVendorsAndHotels(
+        statusFilter,
+        keyword
+      );
       setVendors(vList);
-      setHotels(hRes.data?.data || []);
+      setHotels(hList);
       setCommissionDrafts(
         Object.fromEntries(vList.map((v) => [v.id_ncc, String(v.ty_le_chiet_khau ?? 10)]))
       );
@@ -58,8 +57,8 @@ export default function AdminVendorsPage() {
     setError('');
     setSubmitting(true);
     try {
-      const res = await apiClient.patch(`/vendors/${vendorId}/approval`, payload);
-      notify(res.data?.message || fallbackMessage);
+      const res = await updateVendorApproval(vendorId, payload);
+      notify(res?.message || fallbackMessage);
       setApprovalModal(null);
       await loadData();
     } catch (err) {
@@ -99,7 +98,7 @@ export default function AdminVendorsPage() {
   const handleApproveHotel = async (hotelId, status) => {
     setError('');
     try {
-      await apiClient.patch(`/hotels/${hotelId}/approval`, { trang_thai_duyet: status });
+      await updateHotelApproval(hotelId, status);
       notify(`Đã cập nhật trạng thái hiển thị khách sạn #${hotelId} thành ${status}.`);
       await loadData();
     } catch (err) {

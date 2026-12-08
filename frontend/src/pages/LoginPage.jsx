@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AlertTriangle } from 'lucide-react';
-import apiClient, { getErrorMessage } from '../api/client';
+import { getErrorMessage } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import PasswordInput from '../components/PasswordInput';
-import { validateEmailAddress } from '../utils/validation';
+import { validateEmailAddress } from '../validators/auth.validator';
+import { loginAccount } from '../services/auth.service';
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -56,8 +57,8 @@ export default function LoginPage() {
 
     setLoading(true);
     try {
-      const res = await apiClient.post('/auth/login', { email: email.trim(), mat_khau: password });
-      const { token, user } = res.data.data;
+      const data = await loginAccount({ email, mat_khau: password });
+      const { token, user } = data.data;
       saveSession(token, user);
 
       if (user.vai_tro === 'ADMIN') navigate('/admin');

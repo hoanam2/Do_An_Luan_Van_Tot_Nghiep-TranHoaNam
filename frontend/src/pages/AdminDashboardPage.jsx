@@ -14,9 +14,22 @@ import {
   Unlock,
   Users,
 } from 'lucide-react';
-import apiClient, { getErrorMessage } from '../api/client';
+import { getErrorMessage } from '../api/client';
 import { formatCurrency, formatDate, formatPaymentMethod, getStatusBadge } from '../utils/format';
 import { useConfirm } from '../context/ConfirmContext';
+import { validateEventForm, validateVoucherForm } from '../validators/admin.validator';
+import {
+  confirmAdminPayment,
+  createPlatformVoucher,
+  createPrivilegeEvent,
+  deleteEventById,
+  deleteVoucherById,
+  fetchAdminDashboardBundle,
+  fetchCustomerHistory,
+  syncAllAiEmbeddings,
+  updateEventStatus,
+  updateUserAccountStatus,
+} from '../services/admin.service';
 
 const ADMIN_TABS = [
   { id: 'overview', label: 'Tổng quan & Doanh thu', icon: BarChart3 },
@@ -81,22 +94,14 @@ export default function AdminDashboardPage() {
     setLoading(true);
     setError('');
     try {
-      const [ovRes, revRes, vRes, evRes, payRes, cusRes] = await Promise.all([
-        apiClient.get('/reports/admin/overview'),
-        apiClient.get('/reports/admin/revenue?year=2026'),
-        apiClient.get('/vouchers?all=true'),
-        apiClient.get('/events?all=true'),
-        apiClient.get('/payments/admin/all'),
-        apiClient.get('/reports/admin/customers'),
-      ]);
-
-      setOverview(ovRes.data?.data);
-      setRevenue(revRes.data?.data);
+      const bundle = await fetchAdminDashboardBundle(2026);
+      setOverview(bundle.overview);
+      setRevenue(bundle.revenue);
       // Lọc các voucher toàn sàn (id_khachsan === null) cho Admin quản lý
-      setVouchers((vRes.data?.data || []).filter((v) => !v.id_khachsan));
-      setEvents(evRes.data?.data || []);
-      setPayments(payRes.data?.data || []);
-      setCustomers(cusRes.data?.data || []);
+      setVouchers(bundle.vouchers.filter((v) => !v.id_khachsan));
+      setEvents(bundle.events);
+      setPayments(bundle.payments);
+      setCustomers(bundle.customers);
     } catch (err) {
       setError(getErrorMessage(err));
     } finally {
@@ -113,8 +118,8 @@ export default function AdminDashboardPage() {
     setError('');
     setSuccess('');
     try {
-      const res = await apiClient.post('/ai/embeddings/sync', { only_missing: false });
-      notify(res.data?.message || 'Đã đồng bộ vector AI Gemini thành công.');
+      const res = await syncAllAiEmbeddings(false);
+      notify(res?.message || 'Đã đồng bộ vector AI Gemini thành công.');
     } catch (err) {
       setError(getErrorMessage(err));
     } finally {
@@ -126,8 +131,13 @@ export default function AdminDashboardPage() {
   const handleCreatePlatformVoucher = async (e) => {
     e.preventDefault();
     setError('');
+    const check = validateVoucherForm(voucherForm);
+    if (!check.valid) {
+      setError(check.error);
+      return;
+    }
     try {
-      await apiClient.post('/vouchers', {
+      await createPlatformVoucher({
         id_khachsan: null,
         ma_voucher: voucherForm.ma_voucher.trim().toUpperCase(),
         loai_giamgia: voucherForm.loai_giamgia,
@@ -154,7 +164,7 @@ export default function AdminDashboardPage() {
     if (!ok) return;
     setError('');
     try {
-      await apiClient.delete(`/vouchers/${id}`);
+      await deleteVoucherById(id);
       notify(`Đã xóa voucher "${code}".`);
       await loadData();
     } catch (err) {
@@ -166,8 +176,13 @@ export default function AdminDashboardPage() {
   const handleCreateEvent = async (e) => {
     e.preventDefault();
     setError('');
+    const check = validateEventForm(eventForm);
+    if (!check.valid) {
+      setError(check.error);
+      return;
+    }
     try {
-      await apiClient.post('/events', {
+      await createPrivilegeEvent({
         ...eventForm,
         ngay_batdau: `${eventForm.ngay_batdau}T00:00:00Z`,
         ngay_ketthuc: `${eventForm.ngay_ketthuc}T23:59:59Z`,
@@ -185,7 +200,7 @@ export default function AdminDashboardPage() {
     const nextStatus = ev.trang_thai === 'DANG_DIEN_RA' ? 'TAM_DUNG' : 'DANG_DIEN_RA';
     setError('');
     try {
-      await apiClient.put(`/events/${ev.id_sukien}`, { trang_thai: nextStatus });
+      await updateEventStatus(ev.id_sukien, nextStatus);
       notify(`Đã chuyển trạng thái sự kiện "${ev.tieu_de}" sang ${nextStatus}.`);
       await loadData();
     } catch (err) {
@@ -203,7 +218,7 @@ export default function AdminDashboardPage() {
     if (!ok) return;
     setError('');
     try {
-      await apiClient.delete(`/events/${id}`);
+      await deleteEventById(id);
       notify(`Đã xóa sự kiện "${title}".`);
       await loadData();
     } catch (err) {
@@ -240,8 +255,8 @@ export default function AdminDashboardPage() {
 
     setError('');
     try {
-      const res = await apiClient.post(`/payments/${paymentId}/confirm`, { trang_thai_tt: status });
-      notify(res.data?.message || `Đã cập nhật giao dịch #${paymentId} thành ${status}.`);
+      const res = await confirmAdminPayment(paymentId, status);
+      notify(res?.message || `Đã cập nhật giao dịch #${paymentId} thành ${status}.`);
       await loadData();
     } catch (err) {
       setError(getErrorMessage(err));
@@ -252,8 +267,8 @@ export default function AdminDashboardPage() {
   const openCustomerHistory = async (customerId) => {
     setError('');
     try {
-      const res = await apiClient.get(`/reports/admin/customers/${customerId}/history`);
-      setHistoryModal(res.data?.data);
+      const data = await fetchCustomerHistory(customerId);
+      setHistoryModal(data);
     } catch (err) {
       setError(getErrorMessage(err));
     }
@@ -271,9 +286,7 @@ export default function AdminDashboardPage() {
     if (!ok) return;
     setError('');
     try {
-      await apiClient.patch(`/reports/admin/users/${customer.id_nguoidung}/status`, {
-        trang_thai_tk: nextStatus,
-      });
+      await updateUserAccountStatus(customer.id_nguoidung, nextStatus);
       notify(`Đã cập nhật trạng thái tài khoản ${customer.email} thành ${nextStatus}.`);
       await loadData();
     } catch (err) {

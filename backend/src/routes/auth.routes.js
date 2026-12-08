@@ -6,16 +6,17 @@ const {
   requireVendor,
   requireApprovedVendor,
 } = require('../middlewares/auth.middleware');
+const { authLoginLimiter, authOtpLimiter } = require('../middlewares/rateLimit.middleware');
 
 const router = express.Router();
 
-// Public Auth Routes
-router.post('/register', authController.register);
-router.post('/verify-otp', authController.verifyOtp);
-router.post('/resend-otp', authController.resendOtp);
-router.post('/login', authController.login);
-router.post('/forgot-password', authController.forgotPassword);
-router.post('/reset-password', authController.resetPassword);
+// Public Auth Routes (được bảo vệ bằng express-rate-limit)
+router.post('/register', authOtpLimiter, authController.register);
+router.post('/verify-otp', authOtpLimiter, authController.verifyOtp);
+router.post('/resend-otp', authOtpLimiter, authController.resendOtp);
+router.post('/login', authLoginLimiter, authController.login);
+router.post('/forgot-password', authOtpLimiter, authController.forgotPassword);
+router.post('/reset-password', authOtpLimiter, authController.resetPassword);
 
 // Protected Auth Routes (Mọi vai trò đã đăng nhập)
 router.get('/me', authenticate, authController.getMe);

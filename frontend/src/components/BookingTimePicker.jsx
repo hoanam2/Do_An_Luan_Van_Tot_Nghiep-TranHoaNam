@@ -1,13 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Clock, Lightbulb, LogIn, LogOut, Moon, Sun } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Clock, LogIn, LogOut, Moon, Sun } from 'lucide-react';
 import {
   computeHourlyCheckoutTime,
+  DEFAULT_HOURLY_CLOSE_HOUR,
+  DEFAULT_HOURLY_OPEN_HOUR,
   formatDayMonth,
   getNextDayStr,
   getTodayDateStr,
   HOURLY_DURATION_OPTIONS,
   HOURLY_START_SLOTS,
   isHourlySlotInPast,
+  isHourlySlotOutsideHours,
   toLocalDateStr,
 } from '../utils/format';
 
@@ -34,7 +37,11 @@ export default function BookingTimePicker({
   hourlyHours,
   onApply,
   align = 'right',
+  openHour = DEFAULT_HOURLY_OPEN_HOUR,
+  closeHour = DEFAULT_HOURLY_CLOSE_HOUR,
 }) {
+  const openLabel = `${String(openHour).padStart(2, '0')}:00`;
+  const closeLabel = `${String(closeHour).padStart(2, '0')}:00`;
   const todayStr = getTodayDateStr();
   const wrapRef = useRef(null);
   const timeRailRef = useRef(null);
@@ -132,8 +139,15 @@ export default function BookingTimePicker({
 
     if (bookingMode === 'THEO_GIO') {
       setDraftHourlyDate(dateStr);
-      if (isHourlySlotInPast(dateStr, draftStartTime)) {
-        const firstValid = HOURLY_START_SLOTS.find((s) => !isHourlySlotInPast(dateStr, s));
+      if (
+        isHourlySlotInPast(dateStr, draftStartTime) ||
+        isHourlySlotOutsideHours(draftStartTime, openHour, closeHour)
+      ) {
+        const firstValid = HOURLY_START_SLOTS.find(
+          (s) =>
+            !isHourlySlotInPast(dateStr, s) &&
+            !isHourlySlotOutsideHours(s, openHour, closeHour)
+        );
         if (firstValid) setDraftStartTime(firstValid);
       }
       return;
@@ -155,7 +169,7 @@ export default function BookingTimePicker({
     ref.current.scrollBy({ left: dir === 'left' ? -150 : 150, behavior: 'smooth' });
   };
 
-  const draftEndTime = computeHourlyCheckoutTime(draftStartTime, draftHours);
+  const draftEndTime = computeHourlyCheckoutTime(draftStartTime, draftHours, openHour, closeHour);
   const draftNights = useMemo(() => {
     const s = new Date(`${draftCheckIn}T00:00:00Z`);
     const e = new Date(`${draftCheckOut}T00:00:00Z`);
@@ -163,11 +177,17 @@ export default function BookingTimePicker({
     return diff > 0 ? diff : 1;
   }, [draftCheckIn, draftCheckOut]);
 
-  const appliedEndTime = computeHourlyCheckoutTime(hourlyStart, hourlyHours);
+  const appliedEndTime = computeHourlyCheckoutTime(hourlyStart, hourlyHours, openHour, closeHour);
 
   const handleApplyClick = () => {
     if (bookingMode === 'THEO_GIO') {
-      if (isHourlySlotInPast(draftHourlyDate, draftStartTime) || !draftEndTime) return;
+      if (
+        isHourlySlotInPast(draftHourlyDate, draftStartTime) ||
+        isHourlySlotOutsideHours(draftStartTime, openHour, closeHour) ||
+        !draftEndTime
+      ) {
+        return;
+      }
       onApply?.({
         bookingMode: 'THEO_GIO',
         hourlyDate: draftHourlyDate,
@@ -216,18 +236,6 @@ export default function BookingTimePicker({
         <div className={`btp-popover ${align === 'left' ? 'align-left' : 'align-right'}`}>
           {/* CỘT TRÁI: LỊCH THÁNG */}
           <div className="btp-cal-col">
-            <div className="btp-tip-pill">
-              {bookingMode === 'THEO_GIO' ? (
-                <>
-                  <Lightbulb size={14} color="#0f766e" /> Lý tưởng cho vài giờ nghỉ ngơi linh hoạt
-                </>
-              ) : (
-                <>
-                  <Moon size={14} color="#0f766e" /> Chọn ngày nhận và trả phòng (từ hôm nay)
-                </>
-              )}
-            </div>
-
             <div className="btp-cal-head">
               <strong>
                 Tháng {viewMonth + 1}, {viewYear}
@@ -317,18 +325,27 @@ export default function BookingTimePicker({
                     <div className="btp-pill-rail" ref={timeRailRef}>
                       {HOURLY_START_SLOTS.map((slot) => {
                         const past = isHourlySlotInPast(draftHourlyDate, slot);
-                        const active = draftStartTime === slot;
+                        const outside = isHourlySlotOutsideHours(slot, openHour, closeHour);
+                        const locked = past || outside;
+                        const active = draftStartTime === slot && !locked;
                         return (
                           <button
                             key={slot}
                             type="button"
-                            disabled={past}
+                            disabled={locked}
+                            title={
+                              outside
+                                ? `Ngoài giờ hoạt động (${openLabel} – ${closeLabel})`
+                                : past
+                                ? 'Khung giờ đã qua'
+                                : `Nhận phòng lúc ${slot}`
+                            }
                             className={`btp-pill ${active ? 'active' : ''}`}
                             onClick={() => {
                               setDraftStartTime(slot);
-                              if (!computeHourlyCheckoutTime(slot, draftHours)) {
+                              if (!computeHourlyCheckoutTime(slot, draftHours, openHour, closeHour)) {
                                 const fallbackDur = HOURLY_DURATION_OPTIONS.find((h) =>
-                                  Boolean(computeHourlyCheckoutTime(slot, h))
+                                  Boolean(computeHourlyCheckoutTime(slot, h, openHour, closeHour))
                                 );
                                 if (fallbackDur) setDraftHours(fallbackDur);
                               }
@@ -363,13 +380,16 @@ export default function BookingTimePicker({
                     </button>
                     <div className="btp-pill-rail" ref={durRailRef}>
                       {HOURLY_DURATION_OPTIONS.map((h) => {
-                        const valid = Boolean(computeHourlyCheckoutTime(draftStartTime, h));
+                        const valid = Boolean(
+                          computeHourlyCheckoutTime(draftStartTime, h, openHour, closeHour)
+                        );
                         const active = Number(draftHours) === h;
                         return (
                           <button
                             key={h}
                             type="button"
                             disabled={!valid}
+                            title={!valid ? `Vượt quá giờ đóng cửa (${closeLabel})` : `Lưu trú ${h} giờ`}
                             className={`btp-pill ${active ? 'active' : ''}`}
                             onClick={() => setDraftHours(h)}
                           >
@@ -393,7 +413,7 @@ export default function BookingTimePicker({
                     <LogOut size={15} color="#0f766e" /> Trả phòng
                   </span>
                   <strong>
-                    {draftEndTime || 'Quá 24:00'}, {formatDayMonth(draftHourlyDate)}
+                    {draftEndTime || `Quá ${closeLabel}`}, {formatDayMonth(draftHourlyDate)}
                   </strong>
                 </div>
               </>

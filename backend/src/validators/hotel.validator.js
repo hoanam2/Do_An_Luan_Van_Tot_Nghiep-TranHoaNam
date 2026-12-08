@@ -1,73 +1,75 @@
 /**
- * Lớp ràng buộc (Validation Layer) cho phân hệ Khách sạn, Loại phòng, Phòng & Dịch vụ (Backend).
+ * Lớp ràng buộc (Validation Layer) cho Khách sạn, Loại phòng & Phòng (Backend) dùng Zod.
  */
+const { z } = require('zod');
 const {
-  ALLOWED_PROPERTY_TYPES,
+  PROPERTY_TYPES,
   ALLOWED_ROOM_STATUSES,
-  ALLOWED_HOTEL_APPROVAL_STATUSES,
+  ALLOWED_HOTEL_STATUSES,
 } = require('../constants/statuses');
 
-const validateHotelPayload = ({ ten_khachsan, id_diadiem, dia_chi, loai_hinh, hang_sao }) => {
-  if (!String(ten_khachsan || '').trim()) {
-    return { valid: false, message: 'Tên khách sạn không được để trống.' };
-  }
-  if (!id_diadiem || Number(id_diadiem) <= 0) {
-    return { valid: false, message: 'Vui lòng chọn khu vực / địa điểm hợp lệ.' };
-  }
-  if (!String(dia_chi || '').trim()) {
-    return { valid: false, message: 'Địa chỉ chi tiết không được để trống.' };
-  }
-  if (loai_hinh && !ALLOWED_PROPERTY_TYPES.includes(loai_hinh)) {
-    return { valid: false, message: `Loại hình lưu trú không hợp lệ (${loai_hinh}).` };
-  }
-  if (hang_sao !== undefined && hang_sao !== null && hang_sao !== '') {
-    const stars = Number(hang_sao);
-    if (!Number.isInteger(stars) || stars < 1 || stars > 5) {
-      return { valid: false, message: 'Hạng sao phải nằm trong khoảng từ 1 đến 5.' };
-    }
-  }
-  return { valid: true, message: null };
+const hotelPayloadSchema = z.object({
+  ten_khachsan: z.string().trim().min(1, 'Tên khách sạn không được để trống.'),
+  id_diadiem: z.coerce.number().int().positive('Vui lòng chọn khu vực / địa điểm hợp lệ.'),
+  dia_chi: z.string().trim().min(1, 'Địa chỉ chi tiết không được để trống.'),
+  loai_hinh: z
+    .enum(PROPERTY_TYPES, { error: 'Loại hình lưu trú không hợp lệ.' })
+    .optional(),
+  hang_sao: z
+    .union([z.null(), z.literal(''), z.coerce.number().int().min(1).max(5)])
+    .optional(),
+});
+
+const roomTypePayloadSchema = z.object({
+  ten_loaiphong: z.string().trim().min(1, 'Tên loại phòng không được để trống.'),
+  suc_chua: z.coerce.number().int().min(1, 'Sức chứa phải lớn hơn hoặc bằng 1 người.'),
+  gia_moi_dem: z.coerce.number().positive('Giá mỗi đêm phải lớn hơn 0.'),
+  gia_theo_gio: z
+    .union([z.null(), z.literal(''), z.coerce.number().positive('Giá theo giờ phải lớn hơn 0.')])
+    .optional(),
+});
+
+const roomStatusSchema = z.enum(ALLOWED_ROOM_STATUSES, {
+  error: `Trạng thái phòng không hợp lệ. Chỉ chấp nhận: ${ALLOWED_ROOM_STATUSES.join(', ')}`,
+});
+
+const hotelApprovalSchema = z.enum(ALLOWED_HOTEL_STATUSES, {
+  error: 'Trạng thái duyệt khách sạn không hợp lệ.',
+});
+
+const validateHotelPayload = (payload) => {
+  const parsed = hotelPayloadSchema.safeParse(payload || {});
+  return parsed.success
+    ? { valid: true, message: null }
+    : { valid: false, message: parsed.error.issues[0].message };
 };
 
-const validateRoomTypePayload = ({ ten_loaiphong, suc_chua, gia_moi_dem, gia_theo_gio }) => {
-  if (!String(ten_loaiphong || '').trim()) {
-    return { valid: false, message: 'Tên loại phòng không được để trống.' };
-  }
-  if (!Number(suc_chua) || Number(suc_chua) < 1) {
-    return { valid: false, message: 'Sức chứa phải lớn hơn hoặc bằng 1 người.' };
-  }
-  if (!Number(gia_moi_dem) || Number(gia_moi_dem) <= 0) {
-    return { valid: false, message: 'Giá mỗi đêm phải lớn hơn 0.' };
-  }
-  if (gia_theo_gio !== undefined && gia_theo_gio !== null && gia_theo_gio !== '') {
-    if (Number(gia_theo_gio) <= 0) {
-      return { valid: false, message: 'Giá theo giờ phải lớn hơn 0.' };
-    }
-  }
-  return { valid: true, message: null };
+const validateRoomTypePayload = (payload) => {
+  const parsed = roomTypePayloadSchema.safeParse(payload || {});
+  return parsed.success
+    ? { valid: true, message: null }
+    : { valid: false, message: parsed.error.issues[0].message };
 };
 
 const validateRoomStatus = (status) => {
-  if (!ALLOWED_ROOM_STATUSES.includes(status)) {
-    return {
-      valid: false,
-      message: `Trạng thái phòng không hợp lệ. Chỉ chấp nhận: ${ALLOWED_ROOM_STATUSES.join(', ')}`,
-    };
-  }
-  return { valid: true, message: null };
+  const parsed = roomStatusSchema.safeParse(status);
+  return parsed.success
+    ? { valid: true, message: null }
+    : { valid: false, message: parsed.error.issues[0].message };
 };
 
 const validateHotelApprovalStatus = (status) => {
-  if (!ALLOWED_HOTEL_APPROVAL_STATUSES.includes(status)) {
-    return {
-      valid: false,
-      message: `Trạng thái duyệt khách sạn không hợp lệ (${status}).`,
-    };
-  }
-  return { valid: true, message: null };
+  const parsed = hotelApprovalSchema.safeParse(status);
+  return parsed.success
+    ? { valid: true, message: null }
+    : { valid: false, message: parsed.error.issues[0].message };
 };
 
 module.exports = {
+  hotelPayloadSchema,
+  roomTypePayloadSchema,
+  roomStatusSchema,
+  hotelApprovalSchema,
   validateHotelPayload,
   validateRoomTypePayload,
   validateRoomStatus,

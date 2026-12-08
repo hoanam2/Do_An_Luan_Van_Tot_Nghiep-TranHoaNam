@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { toast } from 'sonner';
 import {
   BedDouble,
   Building2,
@@ -110,7 +111,9 @@ export default function MyBookingsPage() {
     setSuccess('');
     try {
       const res = await cancelMyBooking(booking.id_dondat);
-      setSuccess(res?.message || `Đã hủy đơn đặt phòng #${booking.id_dondat}.`);
+      const msg = res?.message || `Đã hủy đơn đặt phòng #${booking.id_dondat}.`;
+      setSuccess(msg);
+      toast.success(msg);
       loadBookings();
     } catch (err) {
       setError(getErrorMessage(err));
@@ -151,7 +154,9 @@ export default function MyBookingsPage() {
       const res = await createVatInvoice(invoiceModal.paymentId, invoiceForm);
       setInvoiceModal(null);
       setInvoiceForm({ ma_so_thue: '', ten_cong_ty: '', email_nhan_hd: '' });
-      setSuccess(`Đã xuất hóa đơn VAT #${res?.data?.id_hoadon} thành công!`);
+      const msg = `Đã xuất hóa đơn VAT #${res?.data?.id_hoadon} thành công!`;
+      setSuccess(msg);
+      toast.success(msg);
       loadBookings();
     } catch (err) {
       setError(getErrorMessage(err));
@@ -172,7 +177,9 @@ export default function MyBookingsPage() {
       const reviewedName = reviewModal.ten_khachsan;
       const reviewedId = reviewModal.id_dondat;
       setReviewModal(null);
-      setSuccess(`Cảm ơn bạn đã gửi đánh giá cho "${reviewedName}"!`);
+      const msg = `Cảm ơn bạn đã gửi đánh giá cho "${reviewedName}"!`;
+      setSuccess(msg);
+      toast.success(msg);
       await loadBookings();
       if (selectedBooking && selectedBooking.id_dondat === reviewedId) {
         setSelectedBooking((prev) => (prev ? { ...prev, da_danh_gia: true, co_the_danh_gia: false } : prev));

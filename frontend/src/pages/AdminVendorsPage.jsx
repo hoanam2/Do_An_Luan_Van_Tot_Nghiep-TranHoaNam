@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Building2, CheckCircle2, Clock, Handshake, Mail, Percent, Search, ShieldAlert, XCircle } from 'lucide-react';
 import { getErrorMessage } from '../api/client';
+import { toast } from 'sonner';
 import { formatPropertyType, getStatusBadge } from '../utils/format';
 import {
   fetchAdminVendorsAndHotels,
@@ -25,7 +26,7 @@ export default function AdminVendorsPage() {
   const notify = (msg) => {
     setError('');
     setSuccess(msg);
-    setTimeout(() => setSuccess(''), 6000);
+    toast.success(msg);
   };
 
   const loadData = async () => {

@@ -1,4 +1,6 @@
 export {
+  DEFAULT_HOURLY_OPEN_HOUR,
+  DEFAULT_HOURLY_CLOSE_HOUR,
   HOURLY_START_SLOTS,
   HOURLY_DURATION_OPTIONS,
   toLocalDateStr,
@@ -10,6 +12,7 @@ export {
   getDefaultHourlySlot,
   computeHourlyCheckoutTime,
   isHourlySlotInPast,
+  isHourlySlotOutsideHours,
 } from './dateTime';
 
 export const formatCurrency = (amount) => {

@@ -20,6 +20,7 @@ import apiClient, { getErrorMessage } from '../api/client';
 import BookingTimePicker from '../components/BookingTimePicker';
 import BookingTypeDropdown from '../components/BookingTypeDropdown';
 import HotelReviewSection from '../components/HotelReviewSection';
+import HotelChatModal from '../components/HotelChatModal';
 import { useAuth } from '../context/AuthContext';
 import { isFavoriteHotel, toggleFavoriteHotel } from '../utils/favorites';
 import {
@@ -65,6 +66,7 @@ export default function HotelDetailPage() {
   const [bookingMode, setBookingMode] = useState(
     searchParams.get('bookingMode') === 'THEO_GIO' ? 'THEO_GIO' : 'THEO_DEM'
   );
+  const [chatOpen, setChatOpen] = useState(false);
   const [checkIn, setCheckIn] = useState(safeCheckIn);
   const [checkOut, setCheckOut] = useState(safeCheckOut);
   const [hourlyDate, setHourlyDate] = useState(
@@ -544,12 +546,13 @@ export default function HotelDetailPage() {
           </button>
         </div>
 
-        <a
-          href="mailto:hoanamtran68@gmail.com?subject=Hỗ trợ đặt phòng tại StayWithUs"
+        <button
+          type="button"
           className="btn btn-primary btn-sm"
+          onClick={() => setChatOpen(true)}
         >
-          <MessageCircle size={15} /> Liên hệ khách sạn
-        </a>
+          <MessageCircle size={15} /> Nhắn tin khách sạn
+        </button>
       </div>
 
       {error && <div className="alert alert-error">{error}</div>}
@@ -765,18 +768,21 @@ export default function HotelDetailPage() {
         <div className="hd-support-box">
           <div>
             <div style={{ fontSize: 14, color: '#334155', marginBottom: 10 }}>
-              Bạn có câu hỏi về phòng hoặc dịch vụ? Liên hệ trực tiếp với StayWithUs để được hỗ trợ 24/7.
+              Bạn có câu hỏi về phòng hoặc dịch vụ tại <strong>{hotel.ten_khachsan}</strong>? Nhắn tin trực tiếp cho lễ tân khách sạn.
             </div>
-            <a
-              href="mailto:hoanamtran68@gmail.com?subject=Hỗ trợ đặt phòng StayWithUs"
-              className="btn btn-sm"
-              style={{ background: '#f0fdfa', color: '#0f766e', border: '1px solid #99f6e4' }}
+            <button
+              type="button"
+              className="btn btn-outline btn-sm"
+              style={{ borderRadius: 999 }}
+              onClick={() => setChatOpen(true)}
             >
-              <MessageCircle size={15} /> Liên hệ hỗ trợ (hoanamtran68@gmail.com)
-            </a>
+              <MessageCircle size={15} /> Trò chuyện với khách sạn
+            </button>
           </div>
         </div>
       </section>
+
+      <HotelChatModal hotel={hotel} open={chatOpen} onClose={() => setChatOpen(false)} />
 
       {similarHotels.length > 0 && role !== 'VENDOR' && (
         <section style={{ marginTop: 38 }}>

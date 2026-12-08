@@ -17,6 +17,8 @@ import {
 import { getErrorMessage } from '../api/client';
 import { formatCurrency, formatDate, formatPaymentMethod, getStatusBadge } from '../utils/format';
 import { useConfirm } from '../context/ConfirmContext';
+import RevenueBarChart from '../components/RevenueBarChart';
+import { toast } from 'sonner';
 import { validateEventForm, validateVoucherForm } from '../validators/admin.validator';
 import {
   confirmAdminPayment,
@@ -87,7 +89,7 @@ export default function AdminDashboardPage() {
   const notify = (msg) => {
     setError('');
     setSuccess(msg);
-    setTimeout(() => setSuccess(''), 4000);
+    toast.success(msg);
   };
 
   const loadData = async () => {
@@ -439,21 +441,7 @@ export default function AdminDashboardPage() {
                   <h2 style={{ fontSize: 17, fontWeight: 700, marginBottom: 8 }}>
                     Biểu đồ Doanh thu sàn 12 tháng (Năm {revenue.nam})
                   </h2>
-                  <div className="bar-chart">
-                    {revenue.theo_thang.map((m) => (
-                      <div
-                        className="bar-col"
-                        key={m.thang}
-                        title={`T${m.thang}: Doanh thu ${formatCurrency(m.doanh_thu)} | Hoa hồng ${formatCurrency(m.phi_hoa_hong)}`}
-                      >
-                        <div
-                          className="bar-fill"
-                          style={{ height: `${Math.max(4, Math.round((m.doanh_thu / maxMonthly) * 145))}px` }}
-                        />
-                        <span className="bar-label">T{m.thang}</span>
-                      </div>
-                    ))}
-                  </div>
+                  <RevenueBarChart data={revenue.theo_thang} mode="admin" />
                 </div>
               )}
 

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { toast } from 'sonner';
 import {
   BedDouble,
   Building2,
@@ -249,9 +250,11 @@ export default function VendorAddHotelPage() {
           ? ` kèm ${totalCreatedTypes} loại phòng và ${totalCreatedRooms} phòng`
           : '';
 
+      const okMsg = `Đã tạo khách sạn "${form.ten_khachsan.trim()}"${extraMsg} thành công và gửi Quản trị viên phê duyệt.`;
+      toast.success(okMsg);
       navigate('/vendor', {
         state: {
-          vendorSuccess: `Đã tạo khách sạn "${form.ten_khachsan.trim()}"${extraMsg} thành công và gửi Quản trị viên phê duyệt.`,
+          vendorSuccess: okMsg,
         },
       });
     } catch (err) {

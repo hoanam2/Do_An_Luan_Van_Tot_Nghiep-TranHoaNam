@@ -30,6 +30,8 @@ import {
   PROPERTY_TYPE_OPTIONS,
 } from '../utils/format';
 import { useConfirm } from '../context/ConfirmContext';
+import RevenueBarChart from '../components/RevenueBarChart';
+import { toast } from 'sonner';
 
 const ROOM_STATUS_OPTIONS = [
   { value: 'TRONG', label: 'Trống', cls: 'room-st-free' },
@@ -135,7 +137,7 @@ export default function VendorDashboardPage() {
   const notify = (msg) => {
     setError('');
     setSuccess(msg);
-    setTimeout(() => setSuccess(''), 4000);
+    toast.success(msg);
   };
 
   const loadCoreData = async () => {
@@ -924,21 +926,7 @@ export default function VendorDashboardPage() {
                   <h2 style={{ fontSize: 17, fontWeight: 700, marginBottom: 8 }}>
                     Biểu đồ doanh thu 12 tháng (Năm {revenue.nam})
                   </h2>
-                  <div className="bar-chart">
-                    {revenue.theo_thang.map((m) => (
-                      <div
-                        className="bar-col"
-                        key={m.thang}
-                        title={`Tháng ${m.thang}: Doanh thu ${formatCurrency(m.doanh_thu)} | Thực nhận ${formatCurrency(m.thuc_nhan_ncc)}`}
-                      >
-                        <div
-                          className="bar-fill"
-                          style={{ height: `${Math.max(4, Math.round((m.doanh_thu / maxMonthly) * 145))}px` }}
-                        />
-                        <span className="bar-label">T{m.thang}</span>
-                      </div>
-                    ))}
-                  </div>
+                  <RevenueBarChart data={revenue.theo_thang} mode="vendor" />
                 </div>
               )}
 

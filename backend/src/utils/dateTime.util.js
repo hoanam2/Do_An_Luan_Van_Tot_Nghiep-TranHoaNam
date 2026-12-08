@@ -89,7 +89,12 @@ const hasBookingTimeOverlap = (bookingA, bookingB) => {
 /**
  * Kiểm tra hợp lệ khung đặt phòng theo giờ (chặn quá khứ cả ngày lẫn giờ hôm nay).
  */
-const validateHourlySlot = (dateStr, startTimeStr, hoursInput, { forbidPast = true } = {}) => {
+const validateHourlySlot = (
+  dateStr,
+  startTimeStr,
+  hoursInput,
+  { forbidPast = true, openMinutes = 9 * 60, closeMinutes = 22 * 60 } = {}
+) => {
   if (!DATE_REGEX.test(String(dateStr || ''))) {
     return { valid: false, message: 'ngay_nhan_phong phải theo định dạng YYYY-MM-DD.' };
   }
@@ -105,11 +110,12 @@ const validateHourlySlot = (dateStr, startTimeStr, hoursInput, { forbidPast = tr
     };
   }
   const endMinutes = startMinutes + hours * 60;
-  if (endMinutes > 24 * 60 - 1) {
+  if (startMinutes < openMinutes || endMinutes > closeMinutes) {
+    const openStr = formatMinutesToTime(openMinutes);
+    const closeStr = formatMinutesToTime(closeMinutes);
     return {
       valid: false,
-      message:
-        'Giờ trả phòng theo giờ phải kết thúc trong cùng ngày (trước 24:00). Vui lòng chọn giờ nhận sớm hơn hoặc chuyển sang đặt theo đêm.',
+      message: `Đặt phòng theo giờ chỉ áp dụng trong khung giờ hoạt động ${openStr} – ${closeStr} của khách sạn. Vui lòng chọn giờ nhận từ ${openStr} và trả phòng muộn nhất lúc ${closeStr}.`,
     };
   }
 

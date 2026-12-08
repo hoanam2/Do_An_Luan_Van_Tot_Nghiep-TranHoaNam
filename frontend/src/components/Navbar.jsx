@@ -321,13 +321,14 @@ export default function Navbar() {
               <button
                 type="button"
                 className="account-trigger"
+                title={user.ho_ten}
+                aria-label="Tài khoản"
                 onClick={() => {
                   setUserMenuOpen((v) => !v);
                   setLangMenuOpen(false);
                 }}
               >
                 <span className="account-avatar">{avatarChar}</span>
-                <span className="account-role-tag">{user.vai_tro}</span>
                 <ChevronDown size={14} />
               </button>
 

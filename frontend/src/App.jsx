@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { Toaster } from 'sonner';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { LocationProvider } from './context/LocationContext';
 import { ConfirmProvider } from './context/ConfirmContext';
@@ -132,6 +133,7 @@ export default function App() {
           </main>
           <Footer />
           <AiChatWidget />
+          <Toaster position="top-right" richColors closeButton />
         </div>
         </BrowserRouter>
         </ConfirmProvider>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { toast } from 'sonner';
 import { BedDouble, Check, ChevronLeft, Save, Sparkles, X } from 'lucide-react';
 import { getErrorMessage } from '../api/client';
 import { ROOM_FEATURE_OPTIONS, parseRoomDescription } from '../utils/roomFeatures';
@@ -95,11 +96,13 @@ export default function VendorEditRoomTypePage() {
     setSubmitting(true);
     try {
       await updateVendorRoomType(roomTypeId, form);
+      const okMsg = `Đã cập nhật loại phòng "${form.ten_loaiphong.trim()}" thành công.`;
+      toast.success(okMsg);
       navigate('/vendor', {
         state: {
           activeTab: 'rooms',
           selectedHotelId: hotelInfo?.id_khachsan ? String(hotelInfo.id_khachsan) : undefined,
-          vendorSuccess: `Đã cập nhật loại phòng "${form.ten_loaiphong.trim()}" thành công.`,
+          vendorSuccess: okMsg,
         },
       });
     } catch (err) {

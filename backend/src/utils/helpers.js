@@ -1,17 +1,15 @@
 const crypto = require('crypto');
+const slugify = require('slugify');
 const dateTimeUtils = require('./dateTime.util');
 const validationUtils = require('./validation.util');
 
 const toSlug = (str) =>
-  String(str || '')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/đ/g, 'd')
-    .replace(/Đ/g, 'd')
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
+  slugify(String(str || ''), {
+    lower: true,
+    locale: 'vi',
+    strict: true,
+    trim: true,
+  });
 
 const parseNumberArray = (input) => {
   if (!input) return [];

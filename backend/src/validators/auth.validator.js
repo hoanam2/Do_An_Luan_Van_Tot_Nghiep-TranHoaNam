@@ -1,6 +1,7 @@
 /**
- * Lớp ràng buộc (Validation Layer) cho phân hệ Xác thực & Hồ sơ người dùng (Backend).
+ * Lớp ràng buộc (Validation Layer) cho phân hệ Xác thực & Hồ sơ (Backend) dùng Zod.
  */
+const { z } = require('zod');
 const {
   validateFullName,
   validateEmailAddress,
@@ -8,39 +9,50 @@ const {
 } = require('../utils/validation.util');
 const { TAX_CODE_REGEX, VN_PHONE_REGEX } = require('../constants/validation');
 
+const otpSchema = z
+  .string()
+  .trim()
+  .regex(/^\d{6}$/, 'Mã OTP phải gồm đúng 6 chữ số');
+
+const taxCodeSchema = z
+  .string()
+  .trim()
+  .refine((v) => !v || TAX_CODE_REGEX.test(v), {
+    message: 'Mã số thuế không hợp lệ (10 số hoặc 10 số-3 số, VD: 0312345678)',
+  });
+
+const phoneSchema = z
+  .string()
+  .trim()
+  .refine((v) => !v || VN_PHONE_REGEX.test(v), {
+    message: 'Số điện thoại Việt Nam không hợp lệ (VD: 0901234567)',
+  });
+
 const validateOtpCode = (otp) => {
-  const code = String(otp || '').trim();
-  if (!/^\d{6}$/.test(code)) {
-    return { valid: false, message: 'Mã OTP phải gồm đúng 6 chữ số' };
-  }
-  return { valid: true, message: null, value: code };
+  const parsed = otpSchema.safeParse(String(otp ?? ''));
+  return parsed.success
+    ? { valid: true, message: null, value: parsed.data }
+    : { valid: false, message: parsed.error.issues[0].message };
 };
 
 const validateTaxCode = (taxCode) => {
-  const trimmed = String(taxCode || '').trim();
-  if (!trimmed) return { valid: true, message: null, value: '' };
-  if (!TAX_CODE_REGEX.test(trimmed)) {
-    return {
-      valid: false,
-      message: 'Mã số thuế không hợp lệ (10 số hoặc 10 số-3 số, VD: 0312345678)',
-    };
-  }
-  return { valid: true, message: null, value: trimmed };
+  const parsed = taxCodeSchema.safeParse(String(taxCode ?? ''));
+  return parsed.success
+    ? { valid: true, message: null, value: parsed.data }
+    : { valid: false, message: parsed.error.issues[0].message };
 };
 
 const validateOptionalPhone = (phone) => {
-  const trimmed = String(phone || '').trim();
-  if (!trimmed) return { valid: true, message: null, value: '' };
-  if (!VN_PHONE_REGEX.test(trimmed)) {
-    return {
-      valid: false,
-      message: 'Số điện thoại Việt Nam không hợp lệ (VD: 0901234567)',
-    };
-  }
-  return { valid: true, message: null, value: trimmed };
+  const parsed = phoneSchema.safeParse(String(phone ?? ''));
+  return parsed.success
+    ? { valid: true, message: null, value: parsed.data }
+    : { valid: false, message: parsed.error.issues[0].message };
 };
 
 module.exports = {
+  otpSchema,
+  taxCodeSchema,
+  phoneSchema,
   validateFullName,
   validateEmailAddress,
   validatePasswordStrength,

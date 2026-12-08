@@ -452,7 +452,7 @@ export default function HomePage() {
               }}
             >
               <span>
-                <strong>Chế độ Nhà cung cấp:</strong> Bạn chỉ xem các khách sạn của mình và không thực hiện đặt phòng.
+                <strong>Chế độ Nhà cung cấp:</strong> Bạn chỉ xem các khách sạn của mình
               </span>
               <Link to="/vendor" className="btn btn-primary btn-sm">
                 + Thêm / Quản lý khách sạn tại Kênh NCC
@@ -1051,11 +1051,9 @@ export default function HomePage() {
                                 ? `${hotel.so_loai_phong || 0} loại · ${hotel.tong_so_phong || 0} phòng`
                                 : 'Xem giá chi tiết'}
                             </div>
-                            <div className="price-unit">
-                              {isVendor
-                                ? hotel.trang_thai_duyet || 'Khách sạn của bạn'
-                                : 'Đặt theo ngày / Qua đêm'}
-                            </div>
+                            {!isVendor && (
+                              <div className="price-unit">Đặt theo ngày / Qua đêm</div>
+                            )}
                           </>
                         )}
                       </div>

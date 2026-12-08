@@ -34,5 +34,104 @@
     "so_tai_khoan": "060299988877 - Sacombank",
     "ty_le_chiet_khau": "10.00",
     "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "8",
+    "id_nguoidung": "25",
+    "ten_doanh_nghiep": "Indochine Saigon Hospitality",
+    "ma_so_thue": "0319100001",
+    "so_tai_khoan": "0071001100001 - Vietcombank",
+    "ty_le_chiet_khau": "10.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "9",
+    "id_nguoidung": "26",
+    "ten_doanh_nghiep": "Phú Mỹ Hưng Stays Group",
+    "ma_so_thue": "0319100002",
+    "so_tai_khoan": "0071001100002 - Techcombank",
+    "ty_le_chiet_khau": "11.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "10",
+    "id_nguoidung": "27",
+    "ten_doanh_nghiep": "Landmark Urban Stays",
+    "ma_so_thue": "0319100003",
+    "so_tai_khoan": "0071001100003 - ACB",
+    "ty_le_chiet_khau": "10.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "11",
+    "id_nguoidung": "28",
+    "ten_doanh_nghiep": "Hoàng Yến Hospitality",
+    "ma_so_thue": "0319100004",
+    "so_tai_khoan": "0071001100004 - Sacombank",
+    "ty_le_chiet_khau": "10.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "12",
+    "id_nguoidung": "29",
+    "ten_doanh_nghiep": "An Đông Central Rooms",
+    "ma_so_thue": "0319100005",
+    "so_tai_khoan": "0071001100005 - MB Bank",
+    "ty_le_chiet_khau": "10.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "13",
+    "id_nguoidung": "30",
+    "ten_doanh_nghiep": "Trung Sơn Cozy Hospitality",
+    "ma_so_thue": "0319100006",
+    "so_tai_khoan": "0071001100006 - VPBank",
+    "ty_le_chiet_khau": "10.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "14",
+    "id_nguoidung": "31",
+    "ten_doanh_nghiep": "Bến Vân Đồn River Stays",
+    "ma_so_thue": "0319100007",
+    "so_tai_khoan": "0071001100007 - BIDV",
+    "ty_le_chiet_khau": "11.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "15",
+    "id_nguoidung": "32",
+    "ten_doanh_nghiep": "Tân Phú Comfort Hotel Group",
+    "ma_so_thue": "0319100008",
+    "so_tai_khoan": "0071001100008 - VietinBank",
+    "ty_le_chiet_khau": "10.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "16",
+    "id_nguoidung": "33",
+    "ten_doanh_nghiep": "Đầm Sen Urban Hospitality",
+    "ma_so_thue": "0319100009",
+    "so_tai_khoan": "0071001100009 - TPBank",
+    "ty_le_chiet_khau": "10.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "17",
+    "id_nguoidung": "34",
+    "ten_doanh_nghiep": "Tên Lửa Modern Stays",
+    "ma_so_thue": "0319100010",
+    "so_tai_khoan": "0071001100010 - OCB",
+    "ty_le_chiet_khau": "10.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "18",
+    "id_nguoidung": "35",
+    "ten_doanh_nghiep": "Thảo Điền Boutique Living",
+    "ma_so_thue": "0319100011",
+    "so_tai_khoan": "0071001100011 - Techcombank",
+    "ty_le_chiet_khau": "12.00",
+    "trang_thai_duyet": "DA_DUYET"
   }
 ]

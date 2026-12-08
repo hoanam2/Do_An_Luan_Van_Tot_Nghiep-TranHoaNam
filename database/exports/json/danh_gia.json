@@ -34,5 +34,455 @@
     "noi_dung": "Vị trí ngay trung tâm Quận 1 đi công tác rất tiện lợi, Wi-Fi mạnh và quầy bar tầng thượng có view đẹp.",
     "phan_hoi_ncc": null,
     "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "5",
+    "id_nguoidung": "17",
+    "id_khachsan": "2",
+    "so_sao": 5,
+    "noi_dung": "Phòng sạch sẽ, thơm tho, ga giường trắng tinh. Lễ tân hỗ trợ check-in theo giờ siêu nhanh.",
+    "phan_hoi_ncc": "Cảm ơn bạn đã tin tưởng và đánh giá 5 sao! Rất mong sớm được đón tiếp bạn quay lại.",
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "6",
+    "id_nguoidung": "18",
+    "id_khachsan": "2",
+    "so_sao": 5,
+    "noi_dung": "Giá cả rất phù hợp, máy lạnh mát sâu, Wi-Fi mạnh. Sẽ quay lại đặt tiếp vào cuối tuần.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "7",
+    "id_nguoidung": "19",
+    "id_khachsan": "2",
+    "so_sao": 5,
+    "noi_dung": "Không gian riêng tư, yên tĩnh đúng như mô tả. Đặt phòng qua StayWithUs xác nhận tức thì rất tiện.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "8",
+    "id_nguoidung": "20",
+    "id_khachsan": "2",
+    "so_sao": 4,
+    "noi_dung": "Phòng đẹp và sạch, vị trí ngay trung tâm dễ tìm. Tuy nhiên giờ cao điểm bãi xe hơi đông một chút.",
+    "phan_hoi_ncc": "Cảm ơn góp ý chân thành của bạn! Khách sạn đã bố trí thêm nhân viên hỗ trợ sắp xếp xe giờ cao điểm.",
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "9",
+    "id_nguoidung": "18",
+    "id_khachsan": "7",
+    "so_sao": 5,
+    "noi_dung": "Nhân viên cực kỳ thân thiện, phòng giống ảnh 100%, nước nóng mạnh và có sẵn Smart TV Netflix.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "10",
+    "id_nguoidung": "19",
+    "id_khachsan": "7",
+    "so_sao": 5,
+    "noi_dung": "Mình đặt nghỉ trưa 2 tiếng rất ưng ý, phòng thơm mùi tinh dầu sả chanh dễ chịu lắm.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "11",
+    "id_nguoidung": "20",
+    "id_khachsan": "7",
+    "so_sao": 4,
+    "noi_dung": "Chất lượng vượt mong đợi so với tầm giá mini hotel. Cách âm ổn, ngủ rất ngon giấc.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "12",
+    "id_nguoidung": "21",
+    "id_khachsan": "7",
+    "so_sao": 5,
+    "noi_dung": "Vị trí thuận tiện ăn uống xung quanh, check-in kín đáo không phải chờ đợi lâu.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "13",
+    "id_nguoidung": "19",
+    "id_khachsan": "8",
+    "so_sao": 5,
+    "noi_dung": "Máy chiếu nét, loa nghe ấm, cặp đôi đi hẹn hò cuối tuần quá hợp lý luôn!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "14",
+    "id_nguoidung": "20",
+    "id_khachsan": "8",
+    "so_sao": 4,
+    "noi_dung": "Phòng thoáng, sạch sẽ, nhân viên nhiệt tình. Điểm trừ nhỏ là thang máy hơi nhỏ lúc đông khách.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "15",
+    "id_nguoidung": "21",
+    "id_khachsan": "8",
+    "so_sao": 5,
+    "noi_dung": "Đã ở đây 3 lần rồi, lần nào phòng cũng chỉn chu, khăn tắm mềm và sạch.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "16",
+    "id_nguoidung": "22",
+    "id_khachsan": "8",
+    "so_sao": 3,
+    "noi_dung": "Phòng ổn trong tầm giá tiết kiệm, vị trí đẹp nhưng đường vào buổi tối hơi đông xe.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "17",
+    "id_nguoidung": "20",
+    "id_khachsan": "9",
+    "so_sao": 5,
+    "noi_dung": "Phòng sạch sẽ, thơm tho, ga giường trắng tinh. Lễ tân hỗ trợ check-in theo giờ siêu nhanh.",
+    "phan_hoi_ncc": "Cảm ơn bạn đã tin tưởng và đánh giá 5 sao! Rất mong sớm được đón tiếp bạn quay lại.",
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "18",
+    "id_nguoidung": "21",
+    "id_khachsan": "9",
+    "so_sao": 5,
+    "noi_dung": "Giá cả rất phù hợp, máy lạnh mát sâu, Wi-Fi mạnh. Sẽ quay lại đặt tiếp vào cuối tuần.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "19",
+    "id_nguoidung": "22",
+    "id_khachsan": "9",
+    "so_sao": 5,
+    "noi_dung": "Không gian riêng tư, yên tĩnh đúng như mô tả. Đặt phòng qua StayWithUs xác nhận tức thì rất tiện.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "20",
+    "id_nguoidung": "23",
+    "id_khachsan": "9",
+    "so_sao": 4,
+    "noi_dung": "Phòng đẹp và sạch, vị trí ngay trung tâm dễ tìm. Tuy nhiên giờ cao điểm bãi xe hơi đông một chút.",
+    "phan_hoi_ncc": "Cảm ơn góp ý chân thành của bạn! Khách sạn đã bố trí thêm nhân viên hỗ trợ sắp xếp xe giờ cao điểm.",
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "21",
+    "id_nguoidung": "21",
+    "id_khachsan": "10",
+    "so_sao": 5,
+    "noi_dung": "Nhân viên cực kỳ thân thiện, phòng giống ảnh 100%, nước nóng mạnh và có sẵn Smart TV Netflix.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "22",
+    "id_nguoidung": "22",
+    "id_khachsan": "10",
+    "so_sao": 5,
+    "noi_dung": "Mình đặt nghỉ trưa 2 tiếng rất ưng ý, phòng thơm mùi tinh dầu sả chanh dễ chịu lắm.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "23",
+    "id_nguoidung": "23",
+    "id_khachsan": "10",
+    "so_sao": 4,
+    "noi_dung": "Chất lượng vượt mong đợi so với tầm giá mini hotel. Cách âm ổn, ngủ rất ngon giấc.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "24",
+    "id_nguoidung": "24",
+    "id_khachsan": "10",
+    "so_sao": 5,
+    "noi_dung": "Vị trí thuận tiện ăn uống xung quanh, check-in kín đáo không phải chờ đợi lâu.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "25",
+    "id_nguoidung": "22",
+    "id_khachsan": "11",
+    "so_sao": 5,
+    "noi_dung": "Máy chiếu nét, loa nghe ấm, cặp đôi đi hẹn hò cuối tuần quá hợp lý luôn!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "26",
+    "id_nguoidung": "23",
+    "id_khachsan": "11",
+    "so_sao": 4,
+    "noi_dung": "Phòng thoáng, sạch sẽ, nhân viên nhiệt tình. Điểm trừ nhỏ là thang máy hơi nhỏ lúc đông khách.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "27",
+    "id_nguoidung": "24",
+    "id_khachsan": "11",
+    "so_sao": 5,
+    "noi_dung": "Đã ở đây 3 lần rồi, lần nào phòng cũng chỉn chu, khăn tắm mềm và sạch.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "28",
+    "id_nguoidung": "17",
+    "id_khachsan": "11",
+    "so_sao": 3,
+    "noi_dung": "Phòng ổn trong tầm giá tiết kiệm, vị trí đẹp nhưng đường vào buổi tối hơi đông xe.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "29",
+    "id_nguoidung": "23",
+    "id_khachsan": "12",
+    "so_sao": 5,
+    "noi_dung": "Phòng sạch sẽ, thơm tho, ga giường trắng tinh. Lễ tân hỗ trợ check-in theo giờ siêu nhanh.",
+    "phan_hoi_ncc": "Cảm ơn bạn đã tin tưởng và đánh giá 5 sao! Rất mong sớm được đón tiếp bạn quay lại.",
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "30",
+    "id_nguoidung": "24",
+    "id_khachsan": "12",
+    "so_sao": 5,
+    "noi_dung": "Giá cả rất phù hợp, máy lạnh mát sâu, Wi-Fi mạnh. Sẽ quay lại đặt tiếp vào cuối tuần.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "31",
+    "id_nguoidung": "24",
+    "id_khachsan": "13",
+    "so_sao": 5,
+    "noi_dung": "Không gian riêng tư, yên tĩnh đúng như mô tả. Đặt phòng qua StayWithUs xác nhận tức thì rất tiện.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "32",
+    "id_nguoidung": "17",
+    "id_khachsan": "13",
+    "so_sao": 4,
+    "noi_dung": "Phòng đẹp và sạch, vị trí ngay trung tâm dễ tìm. Tuy nhiên giờ cao điểm bãi xe hơi đông một chút.",
+    "phan_hoi_ncc": "Cảm ơn góp ý chân thành của bạn! Khách sạn đã bố trí thêm nhân viên hỗ trợ sắp xếp xe giờ cao điểm.",
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "33",
+    "id_nguoidung": "17",
+    "id_khachsan": "14",
+    "so_sao": 5,
+    "noi_dung": "Nhân viên cực kỳ thân thiện, phòng giống ảnh 100%, nước nóng mạnh và có sẵn Smart TV Netflix.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "34",
+    "id_nguoidung": "18",
+    "id_khachsan": "14",
+    "so_sao": 5,
+    "noi_dung": "Mình đặt nghỉ trưa 2 tiếng rất ưng ý, phòng thơm mùi tinh dầu sả chanh dễ chịu lắm.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "35",
+    "id_nguoidung": "18",
+    "id_khachsan": "15",
+    "so_sao": 4,
+    "noi_dung": "Chất lượng vượt mong đợi so với tầm giá mini hotel. Cách âm ổn, ngủ rất ngon giấc.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "36",
+    "id_nguoidung": "19",
+    "id_khachsan": "15",
+    "so_sao": 5,
+    "noi_dung": "Vị trí thuận tiện ăn uống xung quanh, check-in kín đáo không phải chờ đợi lâu.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "37",
+    "id_nguoidung": "19",
+    "id_khachsan": "16",
+    "so_sao": 5,
+    "noi_dung": "Máy chiếu nét, loa nghe ấm, cặp đôi đi hẹn hò cuối tuần quá hợp lý luôn!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "38",
+    "id_nguoidung": "20",
+    "id_khachsan": "16",
+    "so_sao": 4,
+    "noi_dung": "Phòng thoáng, sạch sẽ, nhân viên nhiệt tình. Điểm trừ nhỏ là thang máy hơi nhỏ lúc đông khách.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "39",
+    "id_nguoidung": "20",
+    "id_khachsan": "17",
+    "so_sao": 5,
+    "noi_dung": "Đã ở đây 3 lần rồi, lần nào phòng cũng chỉn chu, khăn tắm mềm và sạch.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "40",
+    "id_nguoidung": "21",
+    "id_khachsan": "17",
+    "so_sao": 3,
+    "noi_dung": "Phòng ổn trong tầm giá tiết kiệm, vị trí đẹp nhưng đường vào buổi tối hơi đông xe.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "41",
+    "id_nguoidung": "21",
+    "id_khachsan": "18",
+    "so_sao": 5,
+    "noi_dung": "Phòng sạch sẽ, thơm tho, ga giường trắng tinh. Lễ tân hỗ trợ check-in theo giờ siêu nhanh.",
+    "phan_hoi_ncc": "Cảm ơn bạn đã tin tưởng và đánh giá 5 sao! Rất mong sớm được đón tiếp bạn quay lại.",
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "42",
+    "id_nguoidung": "22",
+    "id_khachsan": "18",
+    "so_sao": 5,
+    "noi_dung": "Giá cả rất phù hợp, máy lạnh mát sâu, Wi-Fi mạnh. Sẽ quay lại đặt tiếp vào cuối tuần.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "43",
+    "id_nguoidung": "22",
+    "id_khachsan": "19",
+    "so_sao": 5,
+    "noi_dung": "Không gian riêng tư, yên tĩnh đúng như mô tả. Đặt phòng qua StayWithUs xác nhận tức thì rất tiện.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "44",
+    "id_nguoidung": "23",
+    "id_khachsan": "19",
+    "so_sao": 4,
+    "noi_dung": "Phòng đẹp và sạch, vị trí ngay trung tâm dễ tìm. Tuy nhiên giờ cao điểm bãi xe hơi đông một chút.",
+    "phan_hoi_ncc": "Cảm ơn góp ý chân thành của bạn! Khách sạn đã bố trí thêm nhân viên hỗ trợ sắp xếp xe giờ cao điểm.",
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "45",
+    "id_nguoidung": "23",
+    "id_khachsan": "20",
+    "so_sao": 5,
+    "noi_dung": "Nhân viên cực kỳ thân thiện, phòng giống ảnh 100%, nước nóng mạnh và có sẵn Smart TV Netflix.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "46",
+    "id_nguoidung": "24",
+    "id_khachsan": "21",
+    "so_sao": 5,
+    "noi_dung": "Mình đặt nghỉ trưa 2 tiếng rất ưng ý, phòng thơm mùi tinh dầu sả chanh dễ chịu lắm.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "47",
+    "id_nguoidung": "17",
+    "id_khachsan": "22",
+    "so_sao": 4,
+    "noi_dung": "Chất lượng vượt mong đợi so với tầm giá mini hotel. Cách âm ổn, ngủ rất ngon giấc.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "48",
+    "id_nguoidung": "18",
+    "id_khachsan": "23",
+    "so_sao": 5,
+    "noi_dung": "Vị trí thuận tiện ăn uống xung quanh, check-in kín đáo không phải chờ đợi lâu.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "49",
+    "id_nguoidung": "19",
+    "id_khachsan": "24",
+    "so_sao": 5,
+    "noi_dung": "Máy chiếu nét, loa nghe ấm, cặp đôi đi hẹn hò cuối tuần quá hợp lý luôn!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "50",
+    "id_nguoidung": "20",
+    "id_khachsan": "25",
+    "so_sao": 4,
+    "noi_dung": "Phòng thoáng, sạch sẽ, nhân viên nhiệt tình. Điểm trừ nhỏ là thang máy hơi nhỏ lúc đông khách.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "51",
+    "id_nguoidung": "21",
+    "id_khachsan": "26",
+    "so_sao": 5,
+    "noi_dung": "Đã ở đây 3 lần rồi, lần nào phòng cũng chỉn chu, khăn tắm mềm và sạch.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "52",
+    "id_nguoidung": "22",
+    "id_khachsan": "27",
+    "so_sao": 3,
+    "noi_dung": "Phòng ổn trong tầm giá tiết kiệm, vị trí đẹp nhưng đường vào buổi tối hơi đông xe.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "53",
+    "id_nguoidung": "23",
+    "id_khachsan": "28",
+    "so_sao": 5,
+    "noi_dung": "Phòng sạch sẽ, thơm tho, ga giường trắng tinh. Lễ tân hỗ trợ check-in theo giờ siêu nhanh.",
+    "phan_hoi_ncc": "Cảm ơn bạn đã tin tưởng và đánh giá 5 sao! Rất mong sớm được đón tiếp bạn quay lại.",
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "54",
+    "id_nguoidung": "24",
+    "id_khachsan": "29",
+    "so_sao": 5,
+    "noi_dung": "Giá cả rất phù hợp, máy lạnh mát sâu, Wi-Fi mạnh. Sẽ quay lại đặt tiếp vào cuối tuần.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
   }
 ]

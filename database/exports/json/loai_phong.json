@@ -368,5 +368,205 @@
     "dien_tich": 48,
     "mo_ta_lp": "Suite tầng cao nhìn trực diện Landmark 81, có bồn tắm kính ngắm view cực đẹp.",
     "gia_theo_gio": "295000.00"
+  },
+  {
+    "id_loaiphong": "38",
+    "id_khachsan": "20",
+    "ten_loaiphong": "Phòng Tiêu Chuẩn Không Cửa Sổ",
+    "suc_chua": 2,
+    "gia_moi_dem": "260000.00",
+    "dien_tich": 18,
+    "mo_ta_lp": "Phòng gọn gàng, sạch thơm, máy lạnh mát sâu, phù hợp nghỉ ngắn 2-3 giờ.",
+    "gia_theo_gio": "60000.00"
+  },
+  {
+    "id_loaiphong": "39",
+    "id_khachsan": "20",
+    "ten_loaiphong": "Phòng VIP Có Cửa Sổ & Ghế Tình Yêu",
+    "suc_chua": 2,
+    "gia_moi_dem": "360000.00",
+    "dien_tich": 24,
+    "mo_ta_lp": "Phòng rộng có cửa sổ thoáng, ánh sáng ấm áp, riêng tư cho cặp đôi.",
+    "gia_theo_gio": "85000.00"
+  },
+  {
+    "id_loaiphong": "40",
+    "id_khachsan": "21",
+    "ten_loaiphong": "Standard Mini Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "290000.00",
+    "dien_tich": 20,
+    "mo_ta_lp": "Giường Queen êm ái, nước nóng lạnh ổn định, check-in nhanh.",
+    "gia_theo_gio": "70000.00"
+  },
+  {
+    "id_loaiphong": "41",
+    "id_khachsan": "21",
+    "ten_loaiphong": "Deluxe Balcony Quận 5",
+    "suc_chua": 2,
+    "gia_moi_dem": "410000.00",
+    "dien_tich": 26,
+    "mo_ta_lp": "Có ban công thoáng mát nhìn ra phố, Smart TV Netflix.",
+    "gia_theo_gio": "95000.00"
+  },
+  {
+    "id_loaiphong": "42",
+    "id_khachsan": "22",
+    "ten_loaiphong": "Sweet Standard Room",
+    "suc_chua": 2,
+    "gia_moi_dem": "250000.00",
+    "dien_tich": 19,
+    "mo_ta_lp": "Phòng sạch sẽ, thơm tho, đầy đủ tiện nghi cơ bản cho kỳ nghỉ ngắn.",
+    "gia_theo_gio": "60000.00"
+  },
+  {
+    "id_loaiphong": "43",
+    "id_khachsan": "22",
+    "ten_loaiphong": "Sweet VIP Bathtub",
+    "suc_chua": 2,
+    "gia_moi_dem": "390000.00",
+    "dien_tich": 28,
+    "mo_ta_lp": "Trang bị bồn tắm nằm thư giãn, đèn LED dịu nhẹ, cực kỳ riêng tư.",
+    "gia_theo_gio": "90000.00"
+  },
+  {
+    "id_loaiphong": "44",
+    "id_khachsan": "23",
+    "ten_loaiphong": "Cozy River Mini",
+    "suc_chua": 2,
+    "gia_moi_dem": "350000.00",
+    "dien_tich": 22,
+    "mo_ta_lp": "Phòng decor hiện đại, gần trung tâm Quận 1, cực tiện đi chơi tối.",
+    "gia_theo_gio": "80000.00"
+  },
+  {
+    "id_loaiphong": "45",
+    "id_khachsan": "23",
+    "ten_loaiphong": "City View Balcony Mini",
+    "suc_chua": 2,
+    "gia_moi_dem": "470000.00",
+    "dien_tich": 28,
+    "mo_ta_lp": "Ban công ngắm Bitexco về đêm, phòng cách âm tốt.",
+    "gia_theo_gio": "110000.00"
+  },
+  {
+    "id_loaiphong": "46",
+    "id_khachsan": "24",
+    "ten_loaiphong": "Sunny Standard",
+    "suc_chua": 2,
+    "gia_moi_dem": "240000.00",
+    "dien_tich": 18,
+    "mo_ta_lp": "Phòng tiêu chuẩn sạch đẹp, giá bình dân nhất khu Tân Phú.",
+    "gia_theo_gio": "60000.00"
+  },
+  {
+    "id_loaiphong": "47",
+    "id_khachsan": "24",
+    "ten_loaiphong": "Sunny Cine Projector",
+    "suc_chua": 2,
+    "gia_moi_dem": "350000.00",
+    "dien_tich": 24,
+    "mo_ta_lp": "Trang bị máy chiếu màn hình lớn xem phim cực đã.",
+    "gia_theo_gio": "85000.00"
+  },
+  {
+    "id_loaiphong": "48",
+    "id_khachsan": "25",
+    "ten_loaiphong": "Standard Mini Room",
+    "suc_chua": 2,
+    "gia_moi_dem": "270000.00",
+    "dien_tich": 20,
+    "mo_ta_lp": "Phòng thoáng, điều hòa mát, Wi-Fi mạnh ổn định.",
+    "gia_theo_gio": "65000.00"
+  },
+  {
+    "id_loaiphong": "49",
+    "id_khachsan": "25",
+    "ten_loaiphong": "Family Mini (2 Giường Đôi)",
+    "suc_chua": 4,
+    "gia_moi_dem": "450000.00",
+    "dien_tich": 32,
+    "mo_ta_lp": "Rộng rãi cho nhóm bạn hoặc gia đình đi chơi Đầm Sen.",
+    "gia_theo_gio": "105000.00"
+  },
+  {
+    "id_loaiphong": "50",
+    "id_khachsan": "26",
+    "ten_loaiphong": "Moonlight Cozy",
+    "suc_chua": 2,
+    "gia_moi_dem": "260000.00",
+    "dien_tich": 19,
+    "mo_ta_lp": "Nội thất gỗ tối giản, ánh đèn dịu mắt, yên tĩnh.",
+    "gia_theo_gio": "65000.00"
+  },
+  {
+    "id_loaiphong": "51",
+    "id_khachsan": "26",
+    "ten_loaiphong": "Moonlight Deluxe Window",
+    "suc_chua": 2,
+    "gia_moi_dem": "370000.00",
+    "dien_tich": 25,
+    "mo_ta_lp": "Phòng có cửa sổ lớn đón sáng, Smart TV Youtube & Netflix.",
+    "gia_theo_gio": "90000.00"
+  },
+  {
+    "id_loaiphong": "52",
+    "id_khachsan": "27",
+    "ten_loaiphong": "Peace Standard Room",
+    "suc_chua": 2,
+    "gia_moi_dem": "280000.00",
+    "dien_tich": 21,
+    "mo_ta_lp": "Phòng mới 100%, thang máy êm, lễ tân niềm nở 24/7.",
+    "gia_theo_gio": "70000.00"
+  },
+  {
+    "id_loaiphong": "53",
+    "id_khachsan": "27",
+    "ten_loaiphong": "Peace VIP Jacuzzi",
+    "suc_chua": 2,
+    "gia_moi_dem": "430000.00",
+    "dien_tich": 30,
+    "mo_ta_lp": "Phòng rộng có bồn tắm lớn và bàn trà nhỏ.",
+    "gia_theo_gio": "100000.00"
+  },
+  {
+    "id_loaiphong": "54",
+    "id_khachsan": "28",
+    "ten_loaiphong": "Minimalist Mini Q1",
+    "suc_chua": 2,
+    "gia_moi_dem": "390000.00",
+    "dien_tich": 20,
+    "mo_ta_lp": "Tông trắng gỗ tinh tế, nệm êm, ngay sát trung tâm Quận 1.",
+    "gia_theo_gio": "90000.00"
+  },
+  {
+    "id_loaiphong": "55",
+    "id_khachsan": "28",
+    "ten_loaiphong": "Hideaway Window Suite",
+    "suc_chua": 2,
+    "gia_moi_dem": "510000.00",
+    "dien_tich": 27,
+    "mo_ta_lp": "Cửa sổ lớn, máy pha trà/cà phê, Smart TV 50 inch.",
+    "gia_theo_gio": "115000.00"
+  },
+  {
+    "id_loaiphong": "56",
+    "id_khachsan": "29",
+    "ten_loaiphong": "Chill Standard Mini",
+    "suc_chua": 2,
+    "gia_moi_dem": "310000.00",
+    "dien_tich": 20,
+    "mo_ta_lp": "Phòng gọn đẹp, nhiều góc chụp ảnh đẹp, sạch sẽ tuyệt đối.",
+    "gia_theo_gio": "75000.00"
+  },
+  {
+    "id_loaiphong": "57",
+    "id_khachsan": "29",
+    "ten_loaiphong": "Chill Projector VIP",
+    "suc_chua": 2,
+    "gia_moi_dem": "440000.00",
+    "dien_tich": 27,
+    "mo_ta_lp": "Có máy chiếu HD, ghế sofa lười và ban công nhỏ.",
+    "gia_theo_gio": "100000.00"
   }
 ]

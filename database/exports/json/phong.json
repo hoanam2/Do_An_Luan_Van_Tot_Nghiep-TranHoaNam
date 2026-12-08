@@ -806,5 +806,437 @@
     "tang": 8,
     "trang_thai_phong": "TRONG",
     "ghi_chu": "Landmark Panorama Suite - Quận Bình Thạnh"
+  },
+  {
+    "id_phong": "102",
+    "id_loaiphong": "38",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Phòng Tiêu Chuẩn Không Cửa Sổ - Quận Gò Vấp"
+  },
+  {
+    "id_phong": "103",
+    "id_loaiphong": "38",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Phòng Tiêu Chuẩn Không Cửa Sổ - Quận Gò Vấp"
+  },
+  {
+    "id_phong": "104",
+    "id_loaiphong": "38",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Phòng Tiêu Chuẩn Không Cửa Sổ - Quận Gò Vấp"
+  },
+  {
+    "id_phong": "105",
+    "id_loaiphong": "38",
+    "so_phong": "104",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Phòng Tiêu Chuẩn Không Cửa Sổ - Quận Gò Vấp"
+  },
+  {
+    "id_phong": "106",
+    "id_loaiphong": "39",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Phòng VIP Có Cửa Sổ & Ghế Tình Yêu - Quận Gò Vấp"
+  },
+  {
+    "id_phong": "107",
+    "id_loaiphong": "39",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Phòng VIP Có Cửa Sổ & Ghế Tình Yêu - Quận Gò Vấp"
+  },
+  {
+    "id_phong": "108",
+    "id_loaiphong": "39",
+    "so_phong": "203",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Phòng VIP Có Cửa Sổ & Ghế Tình Yêu - Quận Gò Vấp"
+  },
+  {
+    "id_phong": "109",
+    "id_loaiphong": "40",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Standard Mini Queen - Quận 5"
+  },
+  {
+    "id_phong": "110",
+    "id_loaiphong": "40",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Standard Mini Queen - Quận 5"
+  },
+  {
+    "id_phong": "111",
+    "id_loaiphong": "40",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Standard Mini Queen - Quận 5"
+  },
+  {
+    "id_phong": "112",
+    "id_loaiphong": "41",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Deluxe Balcony Quận 5 - Quận 5"
+  },
+  {
+    "id_phong": "113",
+    "id_loaiphong": "41",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Deluxe Balcony Quận 5 - Quận 5"
+  },
+  {
+    "id_phong": "114",
+    "id_loaiphong": "41",
+    "so_phong": "203",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Deluxe Balcony Quận 5 - Quận 5"
+  },
+  {
+    "id_phong": "115",
+    "id_loaiphong": "42",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Sweet Standard Room - Quận 8"
+  },
+  {
+    "id_phong": "116",
+    "id_loaiphong": "42",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Sweet Standard Room - Quận 8"
+  },
+  {
+    "id_phong": "117",
+    "id_loaiphong": "42",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Sweet Standard Room - Quận 8"
+  },
+  {
+    "id_phong": "118",
+    "id_loaiphong": "42",
+    "so_phong": "104",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Sweet Standard Room - Quận 8"
+  },
+  {
+    "id_phong": "119",
+    "id_loaiphong": "43",
+    "so_phong": "301",
+    "tang": 3,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Sweet VIP Bathtub - Quận 8"
+  },
+  {
+    "id_phong": "120",
+    "id_loaiphong": "43",
+    "so_phong": "302",
+    "tang": 3,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Sweet VIP Bathtub - Quận 8"
+  },
+  {
+    "id_phong": "121",
+    "id_loaiphong": "44",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Cozy River Mini - Quận 4"
+  },
+  {
+    "id_phong": "122",
+    "id_loaiphong": "44",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Cozy River Mini - Quận 4"
+  },
+  {
+    "id_phong": "123",
+    "id_loaiphong": "44",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Cozy River Mini - Quận 4"
+  },
+  {
+    "id_phong": "124",
+    "id_loaiphong": "45",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "City View Balcony Mini - Quận 4"
+  },
+  {
+    "id_phong": "125",
+    "id_loaiphong": "45",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "City View Balcony Mini - Quận 4"
+  },
+  {
+    "id_phong": "126",
+    "id_loaiphong": "46",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Sunny Standard - Quận Tân Phú"
+  },
+  {
+    "id_phong": "127",
+    "id_loaiphong": "46",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Sunny Standard - Quận Tân Phú"
+  },
+  {
+    "id_phong": "128",
+    "id_loaiphong": "46",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Sunny Standard - Quận Tân Phú"
+  },
+  {
+    "id_phong": "129",
+    "id_loaiphong": "47",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Sunny Cine Projector - Quận Tân Phú"
+  },
+  {
+    "id_phong": "130",
+    "id_loaiphong": "47",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Sunny Cine Projector - Quận Tân Phú"
+  },
+  {
+    "id_phong": "131",
+    "id_loaiphong": "48",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Standard Mini Room - Quận 11"
+  },
+  {
+    "id_phong": "132",
+    "id_loaiphong": "48",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Standard Mini Room - Quận 11"
+  },
+  {
+    "id_phong": "133",
+    "id_loaiphong": "48",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Standard Mini Room - Quận 11"
+  },
+  {
+    "id_phong": "134",
+    "id_loaiphong": "49",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Family Mini (2 Giường Đôi) - Quận 11"
+  },
+  {
+    "id_phong": "135",
+    "id_loaiphong": "49",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Family Mini (2 Giường Đôi) - Quận 11"
+  },
+  {
+    "id_phong": "136",
+    "id_loaiphong": "50",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Moonlight Cozy - Quận 6"
+  },
+  {
+    "id_phong": "137",
+    "id_loaiphong": "50",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Moonlight Cozy - Quận 6"
+  },
+  {
+    "id_phong": "138",
+    "id_loaiphong": "50",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Moonlight Cozy - Quận 6"
+  },
+  {
+    "id_phong": "139",
+    "id_loaiphong": "51",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Moonlight Deluxe Window - Quận 6"
+  },
+  {
+    "id_phong": "140",
+    "id_loaiphong": "51",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Moonlight Deluxe Window - Quận 6"
+  },
+  {
+    "id_phong": "141",
+    "id_loaiphong": "52",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Peace Standard Room - Quận Bình Tân"
+  },
+  {
+    "id_phong": "142",
+    "id_loaiphong": "52",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Peace Standard Room - Quận Bình Tân"
+  },
+  {
+    "id_phong": "143",
+    "id_loaiphong": "52",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Peace Standard Room - Quận Bình Tân"
+  },
+  {
+    "id_phong": "144",
+    "id_loaiphong": "53",
+    "so_phong": "301",
+    "tang": 3,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Peace VIP Jacuzzi - Quận Bình Tân"
+  },
+  {
+    "id_phong": "145",
+    "id_loaiphong": "53",
+    "so_phong": "302",
+    "tang": 3,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Peace VIP Jacuzzi - Quận Bình Tân"
+  },
+  {
+    "id_phong": "146",
+    "id_loaiphong": "54",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Minimalist Mini Q1 - Quận 1"
+  },
+  {
+    "id_phong": "147",
+    "id_loaiphong": "54",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Minimalist Mini Q1 - Quận 1"
+  },
+  {
+    "id_phong": "148",
+    "id_loaiphong": "54",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Minimalist Mini Q1 - Quận 1"
+  },
+  {
+    "id_phong": "149",
+    "id_loaiphong": "55",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Hideaway Window Suite - Quận 1"
+  },
+  {
+    "id_phong": "150",
+    "id_loaiphong": "55",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Hideaway Window Suite - Quận 1"
+  },
+  {
+    "id_phong": "151",
+    "id_loaiphong": "56",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Chill Standard Mini - Quận Bình Thạnh"
+  },
+  {
+    "id_phong": "152",
+    "id_loaiphong": "56",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Chill Standard Mini - Quận Bình Thạnh"
+  },
+  {
+    "id_phong": "153",
+    "id_loaiphong": "56",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Chill Standard Mini - Quận Bình Thạnh"
+  },
+  {
+    "id_phong": "154",
+    "id_loaiphong": "57",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Chill Projector VIP - Quận Bình Thạnh"
+  },
+  {
+    "id_phong": "155",
+    "id_loaiphong": "57",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": "Chill Projector VIP - Quận Bình Thạnh"
   }
 ]

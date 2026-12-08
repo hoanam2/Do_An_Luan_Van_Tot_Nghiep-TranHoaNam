@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import apiClient, { getErrorMessage } from '../api/client';
 import { formatCurrency, formatDate, formatPaymentMethod, getStatusBadge } from '../utils/format';
+import { useConfirm } from '../context/ConfirmContext';
 
 const ADMIN_TABS = [
   { id: 'overview', label: 'Tổng quan & Doanh thu', icon: BarChart3 },
@@ -26,6 +27,7 @@ const ADMIN_TABS = [
 ];
 
 export default function AdminDashboardPage() {
+  const confirm = useConfirm();
   const [activeTab, setActiveTab] = useState('overview');
   const [loading, setLoading] = useState(true);
   const [syncingAi, setSyncingAi] = useState(false);
@@ -143,7 +145,13 @@ export default function AdminDashboardPage() {
   };
 
   const handleDeleteVoucher = async (id, code) => {
-    if (!window.confirm(`Xác nhận xóa voucher toàn sàn "${code}"?`)) return;
+    const ok = await confirm({
+      title: 'Xác nhận xóa voucher toàn sàn',
+      message: `Bạn có chắc chắn muốn xóa voucher "${code}" không?`,
+      confirmText: 'Có, xóa ngay',
+      danger: true,
+    });
+    if (!ok) return;
     setError('');
     try {
       await apiClient.delete(`/vouchers/${id}`);
@@ -186,7 +194,13 @@ export default function AdminDashboardPage() {
   };
 
   const handleDeleteEvent = async (id, title) => {
-    if (!window.confirm(`Xác nhận xóa sự kiện "${title}"?`)) return;
+    const ok = await confirm({
+      title: 'Xác nhận xóa sự kiện',
+      message: `Bạn có chắc chắn muốn xóa sự kiện "${title}" không?`,
+      confirmText: 'Có, xóa ngay',
+      danger: true,
+    });
+    if (!ok) return;
     setError('');
     try {
       await apiClient.delete(`/events/${id}`);
@@ -203,15 +217,25 @@ export default function AdminDashboardPage() {
     if (status === 'DA_HOAN_TIEN') {
       const msg =
         typeof payment === 'object'
-          ? `Xác nhận ĐÃ HOÀN TIỀN ${formatCurrency(payment.so_tien)} cho khách "${payment.khach_hang?.ho_ten}" (Đơn #${payment.id_dondat})? Hệ thống sẽ gửi email thông báo hoàn tiền cho khách.`
-          : `Xác nhận hoàn tiền cho giao dịch #${paymentId}?`;
-      if (!window.confirm(msg)) return;
+          ? `Bạn có chắc chắn đã hoàn tiền ${formatCurrency(payment.so_tien)} cho khách "${payment.khach_hang?.ho_ten}" (Đơn #${payment.id_dondat}) không? Hệ thống sẽ gửi email thông báo hoàn tiền cho khách.`
+          : `Bạn có chắc chắn muốn xác nhận hoàn tiền cho giao dịch #${paymentId} không?`;
+      const ok = await confirm({
+        title: 'Xác nhận hoàn tiền',
+        message: msg,
+        confirmText: 'Có, đã hoàn tiền',
+      });
+      if (!ok) return;
     } else if (status === 'DA_THANH_TOAN') {
       const msg =
         typeof payment === 'object'
-          ? `Xác nhận đã thu ${formatCurrency(payment.so_tien)} cho Đơn #${payment.id_dondat}?`
-          : `Xác nhận đã thu tiền cho giao dịch #${paymentId}?`;
-      if (!window.confirm(msg)) return;
+          ? `Bạn có chắc chắn đã thu ${formatCurrency(payment.so_tien)} cho Đơn #${payment.id_dondat} không?`
+          : `Bạn có chắc chắn đã thu tiền cho giao dịch #${paymentId} không?`;
+      const ok = await confirm({
+        title: 'Xác nhận thanh toán',
+        message: msg,
+        confirmText: 'Có, đã thu đủ',
+      });
+      if (!ok) return;
     }
 
     setError('');
@@ -237,13 +261,14 @@ export default function AdminDashboardPage() {
 
   const handleToggleUserLock = async (customer) => {
     const nextStatus = customer.trang_thai_tk === 'BI_KHOA' ? 'HOAT_DONG' : 'BI_KHOA';
-    if (
-      !window.confirm(
-        `Xác nhận ${nextStatus === 'BI_KHOA' ? 'KHÓA' : 'MỞ KHÓA'} tài khoản "${customer.email}"?`
-      )
-    ) {
-      return;
-    }
+    const isLock = nextStatus === 'BI_KHOA';
+    const ok = await confirm({
+      title: isLock ? 'Xác nhận khóa tài khoản' : 'Xác nhận mở khóa tài khoản',
+      message: `Bạn có chắc chắn muốn ${isLock ? 'KHÓA' : 'MỞ KHÓA'} tài khoản "${customer.email}" không?`,
+      confirmText: isLock ? 'Có, khóa tài khoản' : 'Có, mở khóa',
+      danger: isLock,
+    });
+    if (!ok) return;
     setError('');
     try {
       await apiClient.patch(`/reports/admin/users/${customer.id_nguoidung}/status`, {

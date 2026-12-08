@@ -11,6 +11,7 @@
     "seed:demo": "node src/scripts/seed_demo.js",
     "seed:mini": "node src/scripts/seed_mini_hotel.js",
     "seed:hcm": "node src/scripts/seed_hcm_hotels.js",
+    "seed:hcm-more": "node src/scripts/seed_hcm_mini_and_reviews.js",
     "migrate:ai": "node src/scripts/migrate_ai_embedding.js",
     "migrate:hourly": "node src/scripts/migrate_hourly_booking.js",
     "migrate:property-type": "node src/scripts/migrate_property_type.js",

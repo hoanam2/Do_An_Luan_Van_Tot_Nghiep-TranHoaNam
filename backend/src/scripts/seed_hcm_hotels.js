@@ -18,7 +18,7 @@ const HCM_HOTELS = [
   {
     vendorEmail: 'vendor.mini@smarthotel.vn',
     district: 'Quận 10',
-    ten_khachsan: 'Lumi Nest Mini Hotel Quận 10',
+    ten_khachsan: 'Lumi Nest Hotel Quận 10',
     dia_chi: '218/14 Tô Hiến Thành, Phường 15, Quận 10, TP. Hồ Chí Minh',
     mo_ta:
       'Khách sạn mini phong cách rạp chiếu phim tại phòng với máy chiếu 4K Netflix, không gian ấm cúng riêng tư ngay trung tâm Quận 10. Hỗ trợ thuê linh hoạt theo giờ (2h, 3h, 4h, 6h) và qua đêm giá tiết kiệm.',

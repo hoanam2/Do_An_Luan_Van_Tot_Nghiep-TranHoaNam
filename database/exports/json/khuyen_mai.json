@@ -16,5 +16,59 @@
     "ngay_batdau": "2026-11-19T17:37:57.816Z",
     "ngay_ketthuc": "2027-11-20T17:37:57.816Z",
     "id_khachsan": null
+  },
+  {
+    "id_khuyenmai": "3",
+    "ma_voucher": "STAY20",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "20.00",
+    "ngay_batdau": "2026-01-01T00:00:00.000Z",
+    "ngay_ketthuc": "2027-12-31T23:59:59.000Z",
+    "id_khachsan": null
+  },
+  {
+    "id_khuyenmai": "4",
+    "ma_voucher": "TANG50K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "50000.00",
+    "ngay_batdau": "2026-01-01T00:00:00.000Z",
+    "ngay_ketthuc": "2027-12-31T23:59:59.000Z",
+    "id_khachsan": null
+  },
+  {
+    "id_khuyenmai": "5",
+    "ma_voucher": "HOURLY30K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "30000.00",
+    "ngay_batdau": "2026-01-01T00:00:00.000Z",
+    "ngay_ketthuc": "2027-12-31T23:59:59.000Z",
+    "id_khachsan": null
+  },
+  {
+    "id_khuyenmai": "6",
+    "ma_voucher": "WEEKEND15",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "15.00",
+    "ngay_batdau": "2026-01-01T00:00:00.000Z",
+    "ngay_ketthuc": "2027-12-31T23:59:59.000Z",
+    "id_khachsan": null
+  },
+  {
+    "id_khuyenmai": "7",
+    "ma_voucher": "SAIGON100K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "100000.00",
+    "ngay_batdau": "2026-01-01T00:00:00.000Z",
+    "ngay_ketthuc": "2027-12-31T23:59:59.000Z",
+    "id_khachsan": null
+  },
+  {
+    "id_khuyenmai": "8",
+    "ma_voucher": "VIP300K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "300000.00",
+    "ngay_batdau": "2026-01-01T00:00:00.000Z",
+    "ngay_ketthuc": "2027-12-31T23:59:59.000Z",
+    "id_khachsan": null
   }
 ]

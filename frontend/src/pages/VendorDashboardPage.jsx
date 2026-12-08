@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import {
   AlertTriangle,
   Banknote,
@@ -19,14 +19,17 @@ import {
   Trash2,
 } from 'lucide-react';
 import apiClient, { getErrorMessage } from '../api/client';
+import RoundedSelect from '../components/RoundedSelect';
 import {
   formatCurrency,
   formatDate,
   formatPaymentMethod,
   formatPropertyType,
+  getHotelCover,
   getStatusBadge,
   PROPERTY_TYPE_OPTIONS,
 } from '../utils/format';
+import { useConfirm } from '../context/ConfirmContext';
 
 const ROOM_STATUS_OPTIONS = [
   { value: 'TRONG', label: 'Trống', cls: 'room-st-free' },
@@ -42,14 +45,16 @@ const TABS = [
   { id: 'rooms', label: 'Phòng & Tình trạng', icon: BedDouble },
   { id: 'services', label: 'Dịch vụ', icon: ConciergeBell },
   { id: 'vouchers', label: 'Voucher khách sạn', icon: Ticket },
-  { id: 'reviews', label: 'Đánh giá & Hồ sơ', icon: MessageSquare },
+  { id: 'reviews', label: 'Đánh giá khách hàng', icon: MessageSquare },
 ];
 
 export default function VendorDashboardPage() {
-  const [activeTab, setActiveTab] = useState('overview');
+  const location = useLocation();
+  const confirm = useConfirm();
+  const [activeTab, setActiveTab] = useState(() => location.state?.activeTab || 'overview');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [success, setSuccess] = useState('');
+  const [success, setSuccess] = useState(() => location.state?.vendorSuccess || '');
 
   // Dữ liệu cốt lõi của NCC
   const [overview, setOverview] = useState(null);
@@ -62,7 +67,9 @@ export default function VendorDashboardPage() {
   const [amenities, setAmenities] = useState([]);
 
   // Khách sạn đang chọn để quản lý Phòng / Dịch vụ / Đánh giá
-  const [selectedHotelId, setSelectedHotelId] = useState('');
+  const [selectedHotelId, setSelectedHotelId] = useState(
+    () => location.state?.selectedHotelId || ''
+  );
   const [roomTypes, setRoomTypes] = useState([]);
   const [roomsByType, setRoomsByType] = useState({});
   const [services, setServices] = useState([]);
@@ -256,13 +263,20 @@ export default function VendorDashboardPage() {
     if (nextStatus === 'HOAN_THANH' && targetBooking) {
       const isPaid = targetBooking.trang_thai_thanh_toan === 'DA_THANH_TOAN';
       if (!isPaid) {
-        const ok = window.confirm(
-          `Đơn #${bookingId} (${formatCurrency(targetBooking.tong_tien)}) hiện chưa xác nhận thanh toán.\n\nXác nhận lễ tân ĐÃ THU ĐỦ TIỀN MẶT tại quầy và hoàn tất trả phòng?`
-        );
+        const ok = await confirm({
+          title: 'Xác nhận thu tiền & trả phòng',
+          message: `Đơn #${bookingId} (${formatCurrency(targetBooking.tong_tien)}) chưa xác nhận thanh toán. Bạn có chắc chắn lễ tân đã thu đủ tiền mặt và muốn hoàn tất trả phòng không?`,
+          confirmText: 'Có, hoàn tất',
+        });
         if (!ok) return;
         payload.xac_nhan_thu_tien_mat = true;
-      } else if (!window.confirm(`Xác nhận khách đã trả phòng và hoàn thành đơn #${bookingId}?`)) {
-        return;
+      } else {
+        const ok = await confirm({
+          title: 'Hoàn thành đơn đặt phòng',
+          message: `Bạn có chắc chắn khách đã trả phòng và muốn hoàn thành đơn #${bookingId} không?`,
+          confirmText: 'Có, hoàn thành',
+        });
+        if (!ok) return;
       }
     }
 
@@ -306,13 +320,12 @@ export default function VendorDashboardPage() {
   };
 
   const handleCollectCash = async (booking) => {
-    if (
-      !window.confirm(
-        `Xác nhận lễ tân đã thu đủ ${formatCurrency(booking.tong_tien)} tiền mặt tại quầy cho đơn #${booking.id_dondat}?`
-      )
-    ) {
-      return;
-    }
+    const ok = await confirm({
+      title: 'Xác nhận thu tiền mặt',
+      message: `Bạn có chắc chắn lễ tân đã thu đủ ${formatCurrency(booking.tong_tien)} tiền mặt tại quầy cho đơn #${booking.id_dondat} không?`,
+      confirmText: 'Có, đã thu đủ',
+    });
+    if (!ok) return;
     setError('');
     try {
       const res = await apiClient.post(`/payments/booking/${booking.id_dondat}/collect-cash`);
@@ -330,15 +343,19 @@ export default function VendorDashboardPage() {
     if (status === 'DA_HOAN_TIEN') {
       const labelAmt = amount ? ` ${formatCurrency(amount)}` : '';
       const labelBk = bookingId ? ` (Đơn #${bookingId})` : '';
-      if (
-        !window.confirm(
-          `Xác nhận ĐÃ HOÀN TIỀN${labelAmt}${labelBk} cho khách hàng? Hệ thống sẽ gửi email thông báo hoàn tiền.`
-        )
-      ) {
-        return;
-      }
+      const ok = await confirm({
+        title: 'Xác nhận hoàn tiền',
+        message: `Bạn có chắc chắn đã hoàn tiền${labelAmt}${labelBk} cho khách hàng không? Hệ thống sẽ gửi email thông báo hoàn tiền.`,
+        confirmText: 'Có, đã hoàn tiền',
+      });
+      if (!ok) return;
     } else if (status === 'DA_THANH_TOAN') {
-      if (!window.confirm('Xác nhận đã thu đủ khoản thanh toán cho giao dịch này?')) return;
+      const ok = await confirm({
+        title: 'Xác nhận thanh toán',
+        message: 'Bạn có chắc chắn đã thu đủ khoản thanh toán cho giao dịch này không?',
+        confirmText: 'Có, đã thu đủ',
+      });
+      if (!ok) return;
     }
     setError('');
     try {
@@ -422,7 +439,13 @@ export default function VendorDashboardPage() {
   };
 
   const handleDeleteHotel = async (hotelId, name) => {
-    if (!window.confirm(`Xác nhận xóa khách sạn "${name}"?`)) return;
+    const ok = await confirm({
+      title: 'Xác nhận xóa khách sạn',
+      message: `Bạn có chắc chắn muốn xóa khách sạn "${name}" không?`,
+      confirmText: 'Có, xóa ngay',
+      danger: true,
+    });
+    if (!ok) return;
     setError('');
     try {
       await apiClient.delete(`/hotels/${hotelId}`);
@@ -497,7 +520,13 @@ export default function VendorDashboardPage() {
   };
 
   const handleDeleteRoomType = async (rtId) => {
-    if (!window.confirm('Xác nhận xóa loại phòng này?')) return;
+    const ok = await confirm({
+      title: 'Xác nhận xóa loại phòng',
+      message: 'Bạn có chắc chắn muốn xóa loại phòng này không?',
+      confirmText: 'Có, xóa ngay',
+      danger: true,
+    });
+    if (!ok) return;
     setError('');
     try {
       await apiClient.delete(`/rooms/types/${rtId}`);
@@ -552,7 +581,13 @@ export default function VendorDashboardPage() {
   };
 
   const handleDeleteRoom = async (roomId, roomNo) => {
-    if (!window.confirm(`Xóa phòng ${roomNo}?`)) return;
+    const ok = await confirm({
+      title: 'Xác nhận xóa phòng',
+      message: `Bạn có chắc chắn muốn xóa phòng ${roomNo} không?`,
+      confirmText: 'Có, xóa phòng',
+      danger: true,
+    });
+    if (!ok) return;
     setError('');
     try {
       await apiClient.delete(`/rooms/${roomId}`);
@@ -591,7 +626,13 @@ export default function VendorDashboardPage() {
   };
 
   const handleDeleteService = async (svcId) => {
-    if (!window.confirm('Xác nhận xóa dịch vụ này?')) return;
+    const ok = await confirm({
+      title: 'Xác nhận xóa dịch vụ',
+      message: 'Bạn có chắc chắn muốn xóa dịch vụ này không?',
+      confirmText: 'Có, xóa ngay',
+      danger: true,
+    });
+    if (!ok) return;
     setError('');
     try {
       await apiClient.delete(`/rooms/services/${svcId}`);
@@ -627,7 +668,13 @@ export default function VendorDashboardPage() {
   };
 
   const handleDeleteVoucher = async (voucherId, code) => {
-    if (!window.confirm(`Xóa mã voucher "${code}"?`)) return;
+    const ok = await confirm({
+      title: 'Xác nhận xóa voucher',
+      message: `Bạn có chắc chắn muốn xóa mã voucher "${code}" không?`,
+      confirmText: 'Có, xóa ngay',
+      danger: true,
+    });
+    if (!ok) return;
     setError('');
     try {
       await apiClient.delete(`/vouchers/${voucherId}`);
@@ -683,40 +730,57 @@ export default function VendorDashboardPage() {
 
   const maxMonthly = Math.max(1, ...(revenue?.theo_thang || []).map((m) => m.doanh_thu));
 
-  const renderHotelSelector = () => (
-    <div className="vendor-hotel-picker">
-      <label style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-muted)' }}>
-        Đang quản lý khách sạn:
-      </label>
-      <select
-        className="select"
-        style={{ maxWidth: 360 }}
-        value={selectedHotelId}
-        onChange={(e) => setSelectedHotelId(e.target.value)}
-      >
-        {hotels.map((h) => (
-          <option key={h.id_khachsan} value={h.id_khachsan}>
-            #{h.id_khachsan} — {h.ten_khachsan} ({h.tinh_thanh})
-          </option>
-        ))}
-      </select>
-    </div>
-  );
+  const renderHotelSelector = () => {
+    const activeHotel = hotels.find((h) => String(h.id_khachsan) === String(selectedHotelId));
+    return (
+      <div className="vendor-hotel-picker" style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+        {activeHotel && (
+          <img
+            src={getHotelCover(activeHotel.id_khachsan, activeHotel)}
+            alt={activeHotel.ten_khachsan}
+            style={{
+              width: 64,
+              height: 48,
+              borderRadius: 10,
+              objectFit: 'cover',
+              border: '1px solid var(--border)',
+              flexShrink: 0,
+            }}
+          />
+        )}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+          <label style={{ fontSize: 12, fontWeight: 700, color: 'var(--text-muted)' }}>
+            Đang quản lý khách sạn
+            {activeHotel ? ` · ${formatPropertyType(activeHotel.loai_hinh)}` : ''}:
+          </label>
+          <RoundedSelect
+            maxWidth={380}
+            value={selectedHotelId}
+            options={hotels.map((h) => ({
+              value: String(h.id_khachsan),
+              label: `#${h.id_khachsan} — ${h.ten_khachsan} (${h.quan_huyen || h.tinh_thanh})`,
+            }))}
+            onChange={(val) => setSelectedHotelId(val)}
+          />
+        </div>
+      </div>
+    );
+  };
 
   return (
     <div className="container section">
       <div className="section-header" style={{ marginBottom: 16 }}>
         <div>
-          <h1 className="section-title">Kênh Quản lý Nhà cung cấp (Vendor Portal)</h1>
+          <h1 className="section-title">Kênh Quản lý Nhà cung cấp</h1>
           <p style={{ fontSize: 14, color: 'var(--text-muted)' }}>
             {vendorProfile
               ? `${vendorProfile.ten_doanh_nghiep} · Chiết khấu sàn ${vendorProfile.ty_le_chiet_khau}%`
               : 'Quản lý toàn diện khách sạn, tình trạng phòng, đơn đặt phòng, dịch vụ, voucher & đánh giá.'}
           </p>
         </div>
-        <button className="btn btn-primary btn-sm" onClick={openCreateHotel}>
+        <Link to="/vendor/hotels/new" className="btn btn-primary btn-sm">
           <Plus size={16} /> Thêm khách sạn
-        </button>
+        </Link>
       </div>
 
       {/* Thanh Tabs quản trị 7 phân hệ */}
@@ -1127,9 +1191,9 @@ export default function VendorDashboardPage() {
                 <h2 style={{ fontSize: 18, fontWeight: 700 }}>
                   Danh sách khách sạn của tôi ({hotels.length})
                 </h2>
-                <button className="btn btn-primary btn-sm" onClick={openCreateHotel}>
+                <Link to="/vendor/hotels/new" className="btn btn-primary btn-sm">
                   <Plus size={15} /> Thêm khách sạn mới
-                </button>
+                </Link>
               </div>
               <table className="table">
                 <thead>
@@ -1251,12 +1315,18 @@ export default function VendorDashboardPage() {
                           >
                             <Plus size={14} /> Thêm phòng
                           </button>
-                          <button
+                          <Link
+                            to={`/vendor/room-types/${rt.id_loaiphong}/edit`}
+                            state={{
+                              roomType: rt,
+                              hotel: hotels.find(
+                                (h) => String(h.id_khachsan) === String(selectedHotelId)
+                              ),
+                            }}
                             className="btn btn-outline btn-sm"
-                            onClick={() => openEditRoomType(rt)}
                           >
                             <Edit3 size={14} /> Sửa loại
-                          </button>
+                          </Link>
                           <button
                             className="btn btn-danger btn-sm"
                             onClick={() => handleDeleteRoomType(rt.id_loaiphong)}
@@ -1292,18 +1362,14 @@ export default function VendorDashboardPage() {
                                 <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>
                                   {rm.tang ? `Tầng ${rm.tang}` : 'Chưa ghi tầng'}
                                 </div>
-                                <select
-                                  className="select"
-                                  style={{ padding: '5px 8px', fontSize: 12.5, marginTop: 6 }}
-                                  value={rm.trang_thai_phong}
-                                  onChange={(e) => handleRoomStatusChange(rm.id_phong, e.target.value)}
-                                >
-                                  {ROOM_STATUS_OPTIONS.map((o) => (
-                                    <option key={o.value} value={o.value}>
-                                      {o.label}
-                                    </option>
-                                  ))}
-                                </select>
+                                <div style={{ marginTop: 6 }}>
+                                  <RoundedSelect
+                                    compact
+                                    value={rm.trang_thai_phong}
+                                    options={ROOM_STATUS_OPTIONS}
+                                    onChange={(nextVal) => handleRoomStatusChange(rm.id_phong, nextVal)}
+                                  />
+                                </div>
                               </div>
                             );
                           })}
@@ -1473,105 +1539,51 @@ export default function VendorDashboardPage() {
             </div>
           )}
 
-          {/* TAB 7: ĐÁNH GIÁ KHÁCH HÀNG & HỒ SƠ NCC */}
+          {/* TAB 7: ĐÁNH GIÁ & PHẢN HỒI KHÁCH HÀNG */}
           {activeTab === 'reviews' && (
-            <div className="partner-grid">
-              <div className="card">
-                <div className="section-header" style={{ marginBottom: 14 }}>
-                  <h2 style={{ fontSize: 18, fontWeight: 700 }}>Đánh giá & Phản hồi khách hàng</h2>
-                </div>
-                <div style={{ marginBottom: 14 }}>{renderHotelSelector()}</div>
+            <div className="card">
+              <div className="section-header" style={{ marginBottom: 14 }}>
+                <h2 style={{ fontSize: 18, fontWeight: 700 }}>Đánh giá & Phản hồi khách hàng</h2>
+              </div>
+              <div style={{ marginBottom: 16 }}>{renderHotelSelector()}</div>
 
-                {reviews.length === 0 ? (
-                  <p style={{ color: 'var(--text-muted)', fontSize: 14 }}>
-                    Khách sạn này chưa có đánh giá nào.
-                  </p>
-                ) : (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-                    {reviews.map((rv) => (
-                      <div
-                        key={rv.id_danhgia}
-                        style={{ border: '1px solid var(--border)', borderRadius: 12, padding: 14 }}
-                      >
-                        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-                          <strong>{rv.ho_ten}</strong>
-                          <span className="badge badge-warn">{rv.so_sao} ★</span>
-                        </div>
-                        <p style={{ fontSize: 14, marginBottom: 10 }}>{rv.noi_dung}</p>
-                        <div style={{ display: 'flex', gap: 8 }}>
-                          <input
-                            className="input"
-                            placeholder="Nhập lời phản hồi của khách sạn..."
-                            value={replyDrafts[rv.id_danhgia] ?? ''}
-                            onChange={(e) =>
-                              setReplyDrafts({ ...replyDrafts, [rv.id_danhgia]: e.target.value })
-                            }
-                          />
-                          <button
-                            className="btn btn-primary btn-sm"
-                            style={{ whiteSpace: 'nowrap' }}
-                            onClick={() => handleReplyReview(rv.id_danhgia)}
-                          >
-                            Gửi phản hồi
-                          </button>
-                        </div>
+              {reviews.length === 0 ? (
+                <p style={{ color: 'var(--text-muted)', fontSize: 14 }}>
+                  Khách sạn này chưa có đánh giá nào.
+                </p>
+              ) : (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+                  {reviews.map((rv) => (
+                    <div
+                      key={rv.id_danhgia}
+                      style={{ border: '1px solid var(--border)', borderRadius: 12, padding: 14 }}
+                    >
+                      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
+                        <strong>{rv.ho_ten}</strong>
+                        <span className="badge badge-warn">{rv.so_sao} ★</span>
                       </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              <div className="card">
-                <h2 style={{ fontSize: 18, fontWeight: 700, marginBottom: 6 }}>
-                  Hồ sơ Doanh nghiệp / NCC
-                </h2>
-                {vendorProfile && (
-                  <p style={{ fontSize: 13.5, color: 'var(--text-muted)', marginBottom: 14 }}>
-                    Trạng thái duyệt:{' '}
-                    <span className={`badge ${getStatusBadge(vendorProfile.trang_thai_duyet).cls}`}>
-                      {getStatusBadge(vendorProfile.trang_thai_duyet).label}
-                    </span>{' '}
-                    · Chiết khấu: <strong>{vendorProfile.ty_le_chiet_khau}%</strong>
-                  </p>
-                )}
-                <form onSubmit={handleUpdateProfile} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                  <div className="field">
-                    <label>Tên doanh nghiệp</label>
-                    <input
-                      className="input"
-                      required
-                      value={profileForm.ten_doanh_nghiep}
-                      onChange={(e) => setProfileForm({ ...profileForm, ten_doanh_nghiep: e.target.value })}
-                    />
-                  </div>
-                  <div className="field">
-                    <label>Mã số thuế</label>
-                    <input
-                      className="input"
-                      required
-                      value={profileForm.ma_so_thue}
-                      onChange={(e) => setProfileForm({ ...profileForm, ma_so_thue: e.target.value })}
-                    />
-                  </div>
-                  <div className="field">
-                    <label>Số tài khoản nhận đối soát</label>
-                    <input
-                      className="input"
-                      required
-                      value={profileForm.so_tai_khoan}
-                      onChange={(e) => setProfileForm({ ...profileForm, so_tai_khoan: e.target.value })}
-                    />
-                  </div>
-                  <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-                    <button type="submit" className="btn btn-primary">
-                      Lưu thay đổi hồ sơ
-                    </button>
-                    <Link to="/profile?tab=password" className="btn btn-outline">
-                      <KeyRound size={15} /> Thay đổi mật khẩu
-                    </Link>
-                  </div>
-                </form>
-              </div>
+                      <p style={{ fontSize: 14, marginBottom: 10 }}>{rv.noi_dung}</p>
+                      <div style={{ display: 'flex', gap: 8 }}>
+                        <input
+                          className="input"
+                          placeholder="Nhập lời phản hồi của khách sạn..."
+                          value={replyDrafts[rv.id_danhgia] ?? ''}
+                          onChange={(e) =>
+                            setReplyDrafts({ ...replyDrafts, [rv.id_danhgia]: e.target.value })
+                          }
+                        />
+                        <button
+                          className="btn btn-primary btn-sm"
+                          style={{ whiteSpace: 'nowrap' }}
+                          onClick={() => handleReplyReview(rv.id_danhgia)}
+                        >
+                          Gửi phản hồi
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           )}
         </>
@@ -2003,7 +2015,7 @@ export default function VendorDashboardPage() {
                   }
                 />
                 <span>
-                  <strong>Cho phép đặt phòng theo giờ</strong> (chính sách do Nhà cung cấp tự bật/tắt, không phụ thuộc số sao)
+                  <strong>Cho phép đặt phòng theo giờ</strong>
                 </span>
               </label>
               <div className="field">

@@ -53,8 +53,8 @@ export default function HeroSaleBanner({ onSelectCard, onCopyDeal }) {
           <button
             type="button"
             className="sale-promo-badge"
-            onClick={() => onCopyDeal?.('WELCOME10')}
-            title="Nhấn để sao chép mã ưu đãi"
+            onClick={() => onCopyDeal?.('STAY20')}
+            title="Nhấn để sao chép mã STAY20"
           >
             <span className="sale-badge-icon">
               <Percent size={15} strokeWidth={2.8} />
@@ -68,8 +68,8 @@ export default function HeroSaleBanner({ onSelectCard, onCopyDeal }) {
           <button
             type="button"
             className="sale-promo-badge"
-            onClick={() => onCopyDeal?.('GIAM200K')}
-            title="Nhấn để sao chép mã ưu đãi"
+            onClick={() => onCopyDeal?.('TANG50K')}
+            title="Nhấn để sao chép mã TANG50K"
           >
             <span className="sale-badge-icon">
               <Gift size={15} strokeWidth={2.5} />

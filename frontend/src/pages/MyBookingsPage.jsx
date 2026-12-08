@@ -14,6 +14,7 @@ import AccountSidebar from '../components/AccountSidebar';
 import BookingDetailView from '../components/BookingDetailView';
 import BookingReviewModal from '../components/BookingReviewModal';
 import { useAuth } from '../context/AuthContext';
+import { useConfirm } from '../context/ConfirmContext';
 import {
   formatCurrency,
   formatDayMonth,
@@ -26,6 +27,7 @@ export default function MyBookingsPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const { user } = useAuth();
+  const confirm = useConfirm();
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -88,7 +90,13 @@ export default function MyBookingsPage() {
         )}). Khi hủy đơn, giao dịch sẽ được chuyển sang danh sách Chờ hoàn tiền từ Nhà cung cấp / Quản trị viên. Xác nhận hủy đơn?`
       : `Xác nhận hủy đơn đặt phòng #${booking.id_dondat}?`;
 
-    if (!window.confirm(confirmMsg)) return;
+    const ok = await confirm({
+      title: 'Xác nhận hủy đơn đặt phòng',
+      message: confirmMsg,
+      confirmText: 'Có, hủy đơn',
+      danger: true,
+    });
+    if (!ok) return;
     setError('');
     setSuccess('');
     try {

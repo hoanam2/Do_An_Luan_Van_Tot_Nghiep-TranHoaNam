@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { LocationProvider } from './context/LocationContext';
+import { ConfirmProvider } from './context/ConfirmContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import AiChatWidget from './components/AiChatWidget';
@@ -17,6 +18,8 @@ import MyBookingsPage from './pages/MyBookingsPage';
 import CheckoutPage from './pages/CheckoutPage';
 import MyVouchersPage from './pages/MyVouchersPage';
 import VendorDashboardPage from './pages/VendorDashboardPage';
+import VendorAddHotelPage from './pages/VendorAddHotelPage';
+import VendorEditRoomTypePage from './pages/VendorEditRoomTypePage';
 import AdminDashboardPage from './pages/AdminDashboardPage';
 import AdminVendorsPage from './pages/AdminVendorsPage';
 import ProfilePage from './pages/ProfilePage';
@@ -37,6 +40,7 @@ export default function App() {
   return (
     <AuthProvider>
       <LocationProvider>
+        <ConfirmProvider>
         <BrowserRouter>
         <div className="app-shell">
           <Navbar />
@@ -84,6 +88,22 @@ export default function App() {
                 }
               />
               <Route
+                path="/vendor/hotels/new"
+                element={
+                  <ProtectedRoute roles={['VENDOR']}>
+                    <VendorAddHotelPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/vendor/room-types/:roomTypeId/edit"
+                element={
+                  <ProtectedRoute roles={['VENDOR']}>
+                    <VendorEditRoomTypePage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
                 path="/admin"
                 element={
                   <ProtectedRoute roles={['ADMIN']}>
@@ -114,6 +134,7 @@ export default function App() {
           <AiChatWidget />
         </div>
         </BrowserRouter>
+        </ConfirmProvider>
       </LocationProvider>
     </AuthProvider>
   );

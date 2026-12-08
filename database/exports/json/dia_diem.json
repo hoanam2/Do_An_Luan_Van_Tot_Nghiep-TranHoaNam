@@ -88,5 +88,53 @@
     "tinh_thanh": "TP. Hồ Chí Minh",
     "quan_huyen": "Quận Tân Bình",
     "slug": "tp-ho-chi-minh-quan-tan-binh"
+  },
+  {
+    "id_diadiem": "16",
+    "tinh_thanh": "TP. Hồ Chí Minh",
+    "quan_huyen": "Quận Gò Vấp",
+    "slug": "tp-ho-chi-minh-quan-go-vap"
+  },
+  {
+    "id_diadiem": "17",
+    "tinh_thanh": "TP. Hồ Chí Minh",
+    "quan_huyen": "Quận 5",
+    "slug": "tp-ho-chi-minh-quan-5"
+  },
+  {
+    "id_diadiem": "18",
+    "tinh_thanh": "TP. Hồ Chí Minh",
+    "quan_huyen": "Quận 8",
+    "slug": "tp-ho-chi-minh-quan-8"
+  },
+  {
+    "id_diadiem": "19",
+    "tinh_thanh": "TP. Hồ Chí Minh",
+    "quan_huyen": "Quận 4",
+    "slug": "tp-ho-chi-minh-quan-4"
+  },
+  {
+    "id_diadiem": "20",
+    "tinh_thanh": "TP. Hồ Chí Minh",
+    "quan_huyen": "Quận Tân Phú",
+    "slug": "tp-ho-chi-minh-quan-tan-phu"
+  },
+  {
+    "id_diadiem": "21",
+    "tinh_thanh": "TP. Hồ Chí Minh",
+    "quan_huyen": "Quận 6",
+    "slug": "tp-ho-chi-minh-quan-6"
+  },
+  {
+    "id_diadiem": "22",
+    "tinh_thanh": "TP. Hồ Chí Minh",
+    "quan_huyen": "Quận 11",
+    "slug": "tp-ho-chi-minh-quan-11"
+  },
+  {
+    "id_diadiem": "23",
+    "tinh_thanh": "TP. Hồ Chí Minh",
+    "quan_huyen": "Quận Bình Tân",
+    "slug": "tp-ho-chi-minh-quan-binh-tan"
   }
 ]

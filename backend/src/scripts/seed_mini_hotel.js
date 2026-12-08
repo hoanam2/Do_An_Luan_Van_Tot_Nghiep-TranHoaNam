@@ -58,7 +58,7 @@ const seedMiniHotel = async () => {
     throw new Error('Chưa có dữ liệu địa điểm trong bảng dia_diem.');
   }
 
-  const hotelName = 'Cozy Corner Mini Hotel Quận 1';
+  const hotelName = 'Cozy Corner Hotel Quận 1';
   let hotel = await prisma.khach_san.findFirst({
     where: { id_ncc: vendor.id_ncc, ten_khachsan: hotelName },
   });

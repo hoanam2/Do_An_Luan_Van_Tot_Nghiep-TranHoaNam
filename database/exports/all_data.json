@@ -1,26 +1,26 @@
 {
   "project": "StayWithUs",
   "database": "hotel_booking_db",
-  "exported_at": "2026-12-08T09:31:28.726Z",
+  "exported_at": "2026-12-08T17:18:52.635Z",
   "summary": {
     "total_tables": 18,
-    "total_rows": 370,
+    "total_rows": 578,
     "tables": {
-      "dia_diem": 15,
+      "dia_diem": 23,
       "su_kien_dac_quyen": 2,
       "tien_ich": 12,
       "vai_tro": 3,
-      "nguoi_dung": 12,
-      "ho_so_ncc": 4,
-      "khach_san": 19,
-      "danh_gia": 4,
+      "nguoi_dung": 31,
+      "ho_so_ncc": 15,
+      "khach_san": 29,
+      "danh_gia": 54,
       "dich_vu": 37,
-      "khach_san_tien_ich": 101,
-      "khuyen_mai": 2,
+      "khach_san_tien_ich": 131,
+      "khuyen_mai": 8,
       "don_dat_phong": 6,
       "chi_tiet_dich_vu": 1,
-      "loai_phong": 37,
-      "phong": 101,
+      "loai_phong": 57,
+      "phong": 155,
       "chi_tiet_dat_phong": 6,
       "thanh_toan": 7,
       "hoa_don": 1
@@ -117,6 +117,54 @@
         "tinh_thanh": "TP. Hồ Chí Minh",
         "quan_huyen": "Quận Tân Bình",
         "slug": "tp-ho-chi-minh-quan-tan-binh"
+      },
+      {
+        "id_diadiem": "16",
+        "tinh_thanh": "TP. Hồ Chí Minh",
+        "quan_huyen": "Quận Gò Vấp",
+        "slug": "tp-ho-chi-minh-quan-go-vap"
+      },
+      {
+        "id_diadiem": "17",
+        "tinh_thanh": "TP. Hồ Chí Minh",
+        "quan_huyen": "Quận 5",
+        "slug": "tp-ho-chi-minh-quan-5"
+      },
+      {
+        "id_diadiem": "18",
+        "tinh_thanh": "TP. Hồ Chí Minh",
+        "quan_huyen": "Quận 8",
+        "slug": "tp-ho-chi-minh-quan-8"
+      },
+      {
+        "id_diadiem": "19",
+        "tinh_thanh": "TP. Hồ Chí Minh",
+        "quan_huyen": "Quận 4",
+        "slug": "tp-ho-chi-minh-quan-4"
+      },
+      {
+        "id_diadiem": "20",
+        "tinh_thanh": "TP. Hồ Chí Minh",
+        "quan_huyen": "Quận Tân Phú",
+        "slug": "tp-ho-chi-minh-quan-tan-phu"
+      },
+      {
+        "id_diadiem": "21",
+        "tinh_thanh": "TP. Hồ Chí Minh",
+        "quan_huyen": "Quận 6",
+        "slug": "tp-ho-chi-minh-quan-6"
+      },
+      {
+        "id_diadiem": "22",
+        "tinh_thanh": "TP. Hồ Chí Minh",
+        "quan_huyen": "Quận 11",
+        "slug": "tp-ho-chi-minh-quan-11"
+      },
+      {
+        "id_diadiem": "23",
+        "tinh_thanh": "TP. Hồ Chí Minh",
+        "quan_huyen": "Quận Bình Tân",
+        "slug": "tp-ho-chi-minh-quan-binh-tan"
       }
     ],
     "su_kien_dac_quyen": [
@@ -356,6 +404,196 @@
         "sdt": null,
         "avatar": null,
         "trang_thai_tk": "HOAT_DONG"
+      },
+      {
+        "id_nguoidung": "17",
+        "id_vaitro": "1",
+        "ho_ten": "Nguyễn Thiên Đức",
+        "email": "thienduc.review@staywithus.vn",
+        "mat_khau": "$2a$10$AUlIzz4G9nFVZIpMIICt0.0xUkjwHnxkpXt9MnIf9bz1qvFOL.Cti",
+        "sdt": null,
+        "avatar": null,
+        "trang_thai_tk": "HOAT_DONG"
+      },
+      {
+        "id_nguoidung": "18",
+        "id_vaitro": "1",
+        "ho_ten": "Trần Minh Nhi",
+        "email": "minhnhi.review@staywithus.vn",
+        "mat_khau": "$2a$10$AUlIzz4G9nFVZIpMIICt0.0xUkjwHnxkpXt9MnIf9bz1qvFOL.Cti",
+        "sdt": null,
+        "avatar": null,
+        "trang_thai_tk": "HOAT_DONG"
+      },
+      {
+        "id_nguoidung": "19",
+        "id_vaitro": "1",
+        "ho_ten": "Lê Hoàng Phúc",
+        "email": "hoangphuc.review@staywithus.vn",
+        "mat_khau": "$2a$10$AUlIzz4G9nFVZIpMIICt0.0xUkjwHnxkpXt9MnIf9bz1qvFOL.Cti",
+        "sdt": null,
+        "avatar": null,
+        "trang_thai_tk": "HOAT_DONG"
+      },
+      {
+        "id_nguoidung": "20",
+        "id_vaitro": "1",
+        "ho_ten": "Phạm Bảo Trân",
+        "email": "baotran.review@staywithus.vn",
+        "mat_khau": "$2a$10$AUlIzz4G9nFVZIpMIICt0.0xUkjwHnxkpXt9MnIf9bz1qvFOL.Cti",
+        "sdt": null,
+        "avatar": null,
+        "trang_thai_tk": "HOAT_DONG"
+      },
+      {
+        "id_nguoidung": "21",
+        "id_vaitro": "1",
+        "ho_ten": "Võ Quốc Huy",
+        "email": "quochuy.review@staywithus.vn",
+        "mat_khau": "$2a$10$AUlIzz4G9nFVZIpMIICt0.0xUkjwHnxkpXt9MnIf9bz1qvFOL.Cti",
+        "sdt": null,
+        "avatar": null,
+        "trang_thai_tk": "HOAT_DONG"
+      },
+      {
+        "id_nguoidung": "22",
+        "id_vaitro": "1",
+        "ho_ten": "Đặng Thanh Thảo",
+        "email": "thanhthao.review@staywithus.vn",
+        "mat_khau": "$2a$10$AUlIzz4G9nFVZIpMIICt0.0xUkjwHnxkpXt9MnIf9bz1qvFOL.Cti",
+        "sdt": null,
+        "avatar": null,
+        "trang_thai_tk": "HOAT_DONG"
+      },
+      {
+        "id_nguoidung": "23",
+        "id_vaitro": "1",
+        "ho_ten": "Huỳnh Đức Anh",
+        "email": "ducanh.review@staywithus.vn",
+        "mat_khau": "$2a$10$AUlIzz4G9nFVZIpMIICt0.0xUkjwHnxkpXt9MnIf9bz1qvFOL.Cti",
+        "sdt": null,
+        "avatar": null,
+        "trang_thai_tk": "HOAT_DONG"
+      },
+      {
+        "id_nguoidung": "24",
+        "id_vaitro": "1",
+        "ho_ten": "Bùi Kim Ngân",
+        "email": "kimngan.review@staywithus.vn",
+        "mat_khau": "$2a$10$AUlIzz4G9nFVZIpMIICt0.0xUkjwHnxkpXt9MnIf9bz1qvFOL.Cti",
+        "sdt": null,
+        "avatar": null,
+        "trang_thai_tk": "HOAT_DONG"
+      },
+      {
+        "id_nguoidung": "25",
+        "id_vaitro": "2",
+        "ho_ten": "Lê Thanh Bình",
+        "email": "vendor.q3@smarthotel.vn",
+        "mat_khau": "$2a$10$VF4rE5ZfQ.Lisn3SPsBiSeF8iGyZCaApBpeR1Cqns0v5tv6GRp0zS",
+        "sdt": null,
+        "avatar": null,
+        "trang_thai_tk": "HOAT_DONG"
+      },
+      {
+        "id_nguoidung": "26",
+        "id_vaitro": "2",
+        "ho_ten": "Nguyễn Thu Hà",
+        "email": "vendor.q7@smarthotel.vn",
+        "mat_khau": "$2a$10$VF4rE5ZfQ.Lisn3SPsBiSeF8iGyZCaApBpeR1Cqns0v5tv6GRp0zS",
+        "sdt": null,
+        "avatar": null,
+        "trang_thai_tk": "HOAT_DONG"
+      },
+      {
+        "id_nguoidung": "27",
+        "id_vaitro": "2",
+        "ho_ten": "Trần Quang Khải",
+        "email": "vendor.binhthanh@smarthotel.vn",
+        "mat_khau": "$2a$10$VF4rE5ZfQ.Lisn3SPsBiSeF8iGyZCaApBpeR1Cqns0v5tv6GRp0zS",
+        "sdt": null,
+        "avatar": null,
+        "trang_thai_tk": "HOAT_DONG"
+      },
+      {
+        "id_nguoidung": "28",
+        "id_vaitro": "2",
+        "ho_ten": "Võ Hoàng Yến",
+        "email": "vendor.govap@smarthotel.vn",
+        "mat_khau": "$2a$10$VF4rE5ZfQ.Lisn3SPsBiSeF8iGyZCaApBpeR1Cqns0v5tv6GRp0zS",
+        "sdt": null,
+        "avatar": null,
+        "trang_thai_tk": "HOAT_DONG"
+      },
+      {
+        "id_nguoidung": "29",
+        "id_vaitro": "2",
+        "ho_ten": "Đoàn Minh Khoa",
+        "email": "vendor.q5@smarthotel.vn",
+        "mat_khau": "$2a$10$VF4rE5ZfQ.Lisn3SPsBiSeF8iGyZCaApBpeR1Cqns0v5tv6GRp0zS",
+        "sdt": null,
+        "avatar": null,
+        "trang_thai_tk": "HOAT_DONG"
+      },
+      {
+        "id_nguoidung": "30",
+        "id_vaitro": "2",
+        "ho_ten": "Phan Ngọc Mai",
+        "email": "vendor.trungson@smarthotel.vn",
+        "mat_khau": "$2a$10$VF4rE5ZfQ.Lisn3SPsBiSeF8iGyZCaApBpeR1Cqns0v5tv6GRp0zS",
+        "sdt": null,
+        "avatar": null,
+        "trang_thai_tk": "HOAT_DONG"
+      },
+      {
+        "id_nguoidung": "31",
+        "id_vaitro": "2",
+        "ho_ten": "Huỳnh Tấn Phát",
+        "email": "vendor.q4@smarthotel.vn",
+        "mat_khau": "$2a$10$VF4rE5ZfQ.Lisn3SPsBiSeF8iGyZCaApBpeR1Cqns0v5tv6GRp0zS",
+        "sdt": null,
+        "avatar": null,
+        "trang_thai_tk": "HOAT_DONG"
+      },
+      {
+        "id_nguoidung": "32",
+        "id_vaitro": "2",
+        "ho_ten": "Bùi Thị Thanh Xuân",
+        "email": "vendor.tanphu@smarthotel.vn",
+        "mat_khau": "$2a$10$VF4rE5ZfQ.Lisn3SPsBiSeF8iGyZCaApBpeR1Cqns0v5tv6GRp0zS",
+        "sdt": null,
+        "avatar": null,
+        "trang_thai_tk": "HOAT_DONG"
+      },
+      {
+        "id_nguoidung": "33",
+        "id_vaitro": "2",
+        "ho_ten": "Đặng Văn Hùng",
+        "email": "vendor.q11@smarthotel.vn",
+        "mat_khau": "$2a$10$VF4rE5ZfQ.Lisn3SPsBiSeF8iGyZCaApBpeR1Cqns0v5tv6GRp0zS",
+        "sdt": null,
+        "avatar": null,
+        "trang_thai_tk": "HOAT_DONG"
+      },
+      {
+        "id_nguoidung": "34",
+        "id_vaitro": "2",
+        "ho_ten": "Lý Gia Bảo",
+        "email": "vendor.binhtan@smarthotel.vn",
+        "mat_khau": "$2a$10$VF4rE5ZfQ.Lisn3SPsBiSeF8iGyZCaApBpeR1Cqns0v5tv6GRp0zS",
+        "sdt": null,
+        "avatar": null,
+        "trang_thai_tk": "HOAT_DONG"
+      },
+      {
+        "id_nguoidung": "35",
+        "id_vaitro": "2",
+        "ho_ten": "Ngô Khánh Linh",
+        "email": "vendor.thuduc@smarthotel.vn",
+        "mat_khau": "$2a$10$VF4rE5ZfQ.Lisn3SPsBiSeF8iGyZCaApBpeR1Cqns0v5tv6GRp0zS",
+        "sdt": null,
+        "avatar": null,
+        "trang_thai_tk": "HOAT_DONG"
       }
     ],
     "ho_so_ncc": [
@@ -393,6 +631,105 @@
         "ma_so_thue": "0319888777",
         "so_tai_khoan": "060299988877 - Sacombank",
         "ty_le_chiet_khau": "10.00",
+        "trang_thai_duyet": "DA_DUYET"
+      },
+      {
+        "id_ncc": "8",
+        "id_nguoidung": "25",
+        "ten_doanh_nghiep": "Indochine Saigon Hospitality",
+        "ma_so_thue": "0319100001",
+        "so_tai_khoan": "0071001100001 - Vietcombank",
+        "ty_le_chiet_khau": "10.00",
+        "trang_thai_duyet": "DA_DUYET"
+      },
+      {
+        "id_ncc": "9",
+        "id_nguoidung": "26",
+        "ten_doanh_nghiep": "Phú Mỹ Hưng Stays Group",
+        "ma_so_thue": "0319100002",
+        "so_tai_khoan": "0071001100002 - Techcombank",
+        "ty_le_chiet_khau": "11.00",
+        "trang_thai_duyet": "DA_DUYET"
+      },
+      {
+        "id_ncc": "10",
+        "id_nguoidung": "27",
+        "ten_doanh_nghiep": "Landmark Urban Stays",
+        "ma_so_thue": "0319100003",
+        "so_tai_khoan": "0071001100003 - ACB",
+        "ty_le_chiet_khau": "10.00",
+        "trang_thai_duyet": "DA_DUYET"
+      },
+      {
+        "id_ncc": "11",
+        "id_nguoidung": "28",
+        "ten_doanh_nghiep": "Hoàng Yến Hospitality",
+        "ma_so_thue": "0319100004",
+        "so_tai_khoan": "0071001100004 - Sacombank",
+        "ty_le_chiet_khau": "10.00",
+        "trang_thai_duyet": "DA_DUYET"
+      },
+      {
+        "id_ncc": "12",
+        "id_nguoidung": "29",
+        "ten_doanh_nghiep": "An Đông Central Rooms",
+        "ma_so_thue": "0319100005",
+        "so_tai_khoan": "0071001100005 - MB Bank",
+        "ty_le_chiet_khau": "10.00",
+        "trang_thai_duyet": "DA_DUYET"
+      },
+      {
+        "id_ncc": "13",
+        "id_nguoidung": "30",
+        "ten_doanh_nghiep": "Trung Sơn Cozy Hospitality",
+        "ma_so_thue": "0319100006",
+        "so_tai_khoan": "0071001100006 - VPBank",
+        "ty_le_chiet_khau": "10.00",
+        "trang_thai_duyet": "DA_DUYET"
+      },
+      {
+        "id_ncc": "14",
+        "id_nguoidung": "31",
+        "ten_doanh_nghiep": "Bến Vân Đồn River Stays",
+        "ma_so_thue": "0319100007",
+        "so_tai_khoan": "0071001100007 - BIDV",
+        "ty_le_chiet_khau": "11.00",
+        "trang_thai_duyet": "DA_DUYET"
+      },
+      {
+        "id_ncc": "15",
+        "id_nguoidung": "32",
+        "ten_doanh_nghiep": "Tân Phú Comfort Hotel Group",
+        "ma_so_thue": "0319100008",
+        "so_tai_khoan": "0071001100008 - VietinBank",
+        "ty_le_chiet_khau": "10.00",
+        "trang_thai_duyet": "DA_DUYET"
+      },
+      {
+        "id_ncc": "16",
+        "id_nguoidung": "33",
+        "ten_doanh_nghiep": "Đầm Sen Urban Hospitality",
+        "ma_so_thue": "0319100009",
+        "so_tai_khoan": "0071001100009 - TPBank",
+        "ty_le_chiet_khau": "10.00",
+        "trang_thai_duyet": "DA_DUYET"
+      },
+      {
+        "id_ncc": "17",
+        "id_nguoidung": "34",
+        "ten_doanh_nghiep": "Tên Lửa Modern Stays",
+        "ma_so_thue": "0319100010",
+        "so_tai_khoan": "0071001100010 - OCB",
+        "ty_le_chiet_khau": "10.00",
+        "trang_thai_duyet": "DA_DUYET"
+      },
+      {
+        "id_ncc": "18",
+        "id_nguoidung": "35",
+        "ten_doanh_nghiep": "Thảo Điền Boutique Living",
+        "ma_so_thue": "0319100011",
+        "so_tai_khoan": "0071001100011 - Techcombank",
+        "ty_le_chiet_khau": "12.00",
         "trang_thai_duyet": "DA_DUYET"
       }
     ],
@@ -438,7 +775,7 @@
       },
       {
         "id_khachsan": "4",
-        "id_ncc": "1",
+        "id_ncc": "2",
         "id_diadiem": "10",
         "ten_khachsan": "Emerald Pearl Phú Quốc Resort",
         "dia_chi": "Bãi Trường, Dương Tơ, TP. Phú Quốc, Kiên Giang",
@@ -451,7 +788,7 @@
       },
       {
         "id_khachsan": "5",
-        "id_ncc": "2",
+        "id_ncc": "3",
         "id_diadiem": "4",
         "ten_khachsan": "Hanoi Old Quarter Heritage Hotel",
         "dia_chi": "42 Hàng Bè, Quận Hoàn Kiếm, Hà Nội",
@@ -464,7 +801,7 @@
       },
       {
         "id_khachsan": "6",
-        "id_ncc": "2",
+        "id_ncc": "3",
         "id_diadiem": "9",
         "ten_khachsan": "Sunrise Beachfront Nha Trang",
         "dia_chi": "64 Trần Phú, TP. Nha Trang, Khánh Hòa",
@@ -479,7 +816,7 @@
         "id_khachsan": "7",
         "id_ncc": "4",
         "id_diadiem": "1",
-        "ten_khachsan": "Cozy Corner Mini Hotel Quận 1",
+        "ten_khachsan": "Cozy Corner Hotel Quận 1",
         "dia_chi": "45/12 Bùi Thị Xuân, Phường Phạm Ngũ Lão, Quận 1, TP. Hồ Chí Minh",
         "mo_ta": "Khách sạn mini 2 sao sạch sẽ, riêng tư ngay trung tâm Quận 1. Hỗ trợ thuê linh hoạt theo các mốc giờ (2 giờ, 3 giờ, 4 giờ, 6 giờ) lẫn thuê qua đêm với mức giá tiết kiệm, lễ tân hỗ trợ 24/7.",
         "hang_sao": 2,
@@ -492,7 +829,7 @@
         "id_khachsan": "8",
         "id_ncc": "4",
         "id_diadiem": "14",
-        "ten_khachsan": "Lumi Nest Mini Hotel Quận 10",
+        "ten_khachsan": "Lumi Nest Hotel Quận 10",
         "dia_chi": "218/14 Tô Hiến Thành, Phường 15, Quận 10, TP. Hồ Chí Minh",
         "mo_ta": "Khách sạn mini phong cách rạp chiếu phim tại phòng với máy chiếu 4K Netflix, không gian ấm cúng riêng tư ngay trung tâm Quận 10. Hỗ trợ thuê linh hoạt theo giờ (2h, 3h, 4h, 6h) và qua đêm giá tiết kiệm.",
         "hang_sao": 2,
@@ -503,7 +840,7 @@
       },
       {
         "id_khachsan": "9",
-        "id_ncc": "4",
+        "id_ncc": "8",
         "id_diadiem": "15",
         "ten_khachsan": "AeroRest Transit Hotel Tân Sơn Nhất",
         "dia_chi": "56 Trường Sơn, Phường 2, Quận Tân Bình, TP. Hồ Chí Minh",
@@ -516,7 +853,7 @@
       },
       {
         "id_khachsan": "10",
-        "id_ncc": "4",
+        "id_ncc": "8",
         "id_diadiem": "12",
         "ten_khachsan": "Lumina Studio & Loft Bình Thạnh",
         "dia_chi": "92 Nguyễn Hữu Cảnh, Phường 22, Quận Bình Thạnh, TP. Hồ Chí Minh",
@@ -529,7 +866,7 @@
       },
       {
         "id_khachsan": "11",
-        "id_ncc": "2",
+        "id_ncc": "9",
         "id_diadiem": "3",
         "ten_khachsan": "Thảo Điền River Garden Villa",
         "dia_chi": "28 Xuân Thủy, Phường Thảo Điền, TP. Thủ Đức, TP. Hồ Chí Minh",
@@ -542,7 +879,7 @@
       },
       {
         "id_khachsan": "12",
-        "id_ncc": "2",
+        "id_ncc": "9",
         "id_diadiem": "2",
         "ten_khachsan": "Maison Indochine Boutique Quận 3",
         "dia_chi": "142 Võ Văn Tần, Phường Võ Thị Sáu, Quận 3, TP. Hồ Chí Minh",
@@ -555,7 +892,7 @@
       },
       {
         "id_khachsan": "13",
-        "id_ncc": "2",
+        "id_ncc": "10",
         "id_diadiem": "11",
         "ten_khachsan": "Crescent Lake Serviced Residence Quận 7",
         "dia_chi": "105 Tôn Dật Tiên, Phú Mỹ Hưng, Quận 7, TP. Hồ Chí Minh",
@@ -568,7 +905,7 @@
       },
       {
         "id_khachsan": "14",
-        "id_ncc": "3",
+        "id_ncc": "10",
         "id_diadiem": "1",
         "ten_khachsan": "Saigon Royal Landmark Hotel Quận 1",
         "dia_chi": "88 Đồng Khởi, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh",
@@ -581,7 +918,7 @@
       },
       {
         "id_khachsan": "15",
-        "id_ncc": "3",
+        "id_ncc": "11",
         "id_diadiem": "13",
         "ten_khachsan": "Royal Airport Business Hotel Phú Nhuận",
         "dia_chi": "185 Nguyễn Văn Trỗi, Phường 10, Quận Phú Nhuận, TP. Hồ Chí Minh",
@@ -594,7 +931,7 @@
       },
       {
         "id_khachsan": "16",
-        "id_ncc": "3",
+        "id_ncc": "11",
         "id_diadiem": "2",
         "ten_khachsan": "Velvet Corner Love & Chill Hotel Quận 3",
         "dia_chi": "312 Lê Văn Sỹ, Phường 14, Quận 3, TP. Hồ Chí Minh",
@@ -607,7 +944,7 @@
       },
       {
         "id_khachsan": "17",
-        "id_ncc": "1",
+        "id_ncc": "12",
         "id_diadiem": "3",
         "ten_khachsan": "Saigon Riverside Oasis Resort & Spa",
         "dia_chi": "15 Nguyễn Văn Hưởng, Phường Thảo Điền, TP. Thủ Đức, TP. Hồ Chí Minh",
@@ -620,7 +957,7 @@
       },
       {
         "id_khachsan": "18",
-        "id_ncc": "1",
+        "id_ncc": "12",
         "id_diadiem": "11",
         "ten_khachsan": "Southside Executive Hotel Phú Mỹ Hưng",
         "dia_chi": "799 Nguyễn Văn Linh, Phường Tân Phú, Quận 7, TP. Hồ Chí Minh",
@@ -633,7 +970,7 @@
       },
       {
         "id_khachsan": "19",
-        "id_ncc": "1",
+        "id_ncc": "13",
         "id_diadiem": "12",
         "ten_khachsan": "Skyline View Boutique Bình Thạnh",
         "dia_chi": "158 Điện Biên Phủ, Phường 17, Quận Bình Thạnh, TP. Hồ Chí Minh",
@@ -643,6 +980,136 @@
         "embedding": null,
         "cho_phep_dat_theo_gio": true,
         "loai_hinh": "BOUTIQUE"
+      },
+      {
+        "id_khachsan": "20",
+        "id_ncc": "13",
+        "id_diadiem": "16",
+        "ten_khachsan": "Tân Hoàng Yến Hotel Gò Vấp",
+        "dia_chi": "342 Phan Văn Trị, Phường 11, Quận Gò Vấp, TP. Hồ Chí Minh",
+        "mo_ta": "Khách sạn nhỏ sạch sẽ, yên tĩnh ngay trục Phan Văn Trị Gò Vấp. Phòng mới nâng cấp có Smart TV, máy lạnh Inverter, hỗ trợ đặt nhanh theo giờ (2h/3h/4h) và qua đêm giá siêu mềm.",
+        "hang_sao": 2,
+        "trang_thai_duyet": "DA_DUYET",
+        "embedding": null,
+        "cho_phep_dat_theo_gio": true,
+        "loai_hinh": "KHACH_SAN_MINI"
+      },
+      {
+        "id_khachsan": "21",
+        "id_ncc": "14",
+        "id_diadiem": "17",
+        "ten_khachsan": "An Đông Cozy Hotel Quận 5",
+        "dia_chi": "88 An Dương Vương, Phường 9, Quận 5, TP. Hồ Chí Minh",
+        "mo_ta": "Khách sạn mini gần chợ An Đông và khu phố ẩm thực Quận 5, thuận tiện đi lại trung tâm. Phòng thoáng sạch, bãi xe rộng, hỗ trợ thuê theo giờ linh hoạt 24/24.",
+        "hang_sao": 2,
+        "trang_thai_duyet": "DA_DUYET",
+        "embedding": null,
+        "cho_phep_dat_theo_gio": true,
+        "loai_hinh": "KHACH_SAN_MINI"
+      },
+      {
+        "id_khachsan": "22",
+        "id_ncc": "14",
+        "id_diadiem": "18",
+        "ten_khachsan": "Sweet Home Hotel Trung Sơn",
+        "dia_chi": "124 Đường số 7, Khu dân cư Trung Sơn, Quận 8, TP. Hồ Chí Minh",
+        "mo_ta": "Khách sạn nhỏ phong cách trẻ trung tại khu Trung Sơn yên tĩnh, cách Quận 1 chỉ 10 phút qua cầu Nguyễn Văn Cừ. Giá cực tốt cho nghỉ trưa theo giờ và qua đêm.",
+        "hang_sao": 2,
+        "trang_thai_duyet": "DA_DUYET",
+        "embedding": null,
+        "cho_phep_dat_theo_gio": true,
+        "loai_hinh": "KHACH_SAN_MINI"
+      },
+      {
+        "id_khachsan": "23",
+        "id_ncc": "15",
+        "id_diadiem": "19",
+        "ten_khachsan": "River Breeze Hotel Bến Vân Đồn",
+        "dia_chi": "156 Bến Vân Đồn, Phường 6, Quận 4, TP. Hồ Chí Minh",
+        "mo_ta": "Khách sạn mini view rạch Bến Nghé nhìn thẳng sang trung tâm Quận 1, đi bộ 5 phút tới phố ẩm thực Vĩnh Khánh. Hỗ trợ nhận phòng theo giờ và qua đêm.",
+        "hang_sao": 3,
+        "trang_thai_duyet": "DA_DUYET",
+        "embedding": null,
+        "cho_phep_dat_theo_gio": true,
+        "loai_hinh": "KHACH_SAN_MINI"
+      },
+      {
+        "id_khachsan": "24",
+        "id_ncc": "15",
+        "id_diadiem": "20",
+        "ten_khachsan": "Sunny Nest Hotel Tân Phú",
+        "dia_chi": "412 Lũy Bán Bích, Phường Hòa Thạnh, Quận Tân Phú, TP. Hồ Chí Minh",
+        "mo_ta": "Khách sạn nhỏ hiện đại gần Aeon Mall Tân Phú, phòng ốc sáng sủa, nhân viên thân thiện, bãi xe máy và ô tô an toàn. Nhận đặt phòng theo giờ từ 60k/giờ.",
+        "hang_sao": 2,
+        "trang_thai_duyet": "DA_DUYET",
+        "embedding": null,
+        "cho_phep_dat_theo_gio": true,
+        "loai_hinh": "KHACH_SAN_MINI"
+      },
+      {
+        "id_khachsan": "25",
+        "id_ncc": "16",
+        "id_diadiem": "22",
+        "ten_khachsan": "Lạc Long Quân Stay Hotel",
+        "dia_chi": "215 Lạc Long Quân, Phường 3, Quận 11, TP. Hồ Chí Minh",
+        "mo_ta": "Khách sạn mini gần công viên Đầm Sen, phòng mới tinh, ga nệm thay mới mỗi lượt khách, giá cả minh bạch cả theo giờ lẫn qua đêm.",
+        "hang_sao": 2,
+        "trang_thai_duyet": "DA_DUYET",
+        "embedding": null,
+        "cho_phep_dat_theo_gio": true,
+        "loai_hinh": "KHACH_SAN_MINI"
+      },
+      {
+        "id_khachsan": "26",
+        "id_ncc": "16",
+        "id_diadiem": "21",
+        "ten_khachsan": "Hậu Giang Moonlight Hotel",
+        "dia_chi": "520 Hậu Giang, Phường 12, Quận 6, TP. Hồ Chí Minh",
+        "mo_ta": "Khách sạn nhỏ tông màu gỗ ấm cúng tại Quận 6, thích hợp nghỉ trưa văn phòng hoặc cặp đôi tìm không gian riêng tư giá hợp lý.",
+        "hang_sao": 2,
+        "trang_thai_duyet": "DA_DUYET",
+        "embedding": null,
+        "cho_phep_dat_theo_gio": true,
+        "loai_hinh": "KHACH_SAN_MINI"
+      },
+      {
+        "id_khachsan": "27",
+        "id_ncc": "17",
+        "id_diadiem": "23",
+        "ten_khachsan": "Tên Lửa Peace Hotel Bình Tân",
+        "dia_chi": "96 Đường số 7, Khu Tên Lửa, Quận Bình Tân, TP. Hồ Chí Minh",
+        "mo_ta": "Khách sạn mini khang trang ngay khu Tên Lửa gần Aeon Mall Bình Tân. Đường rộng dễ đậu xe hơi, phòng mới xây cực sạch, đặt theo giờ siêu nhanh.",
+        "hang_sao": 3,
+        "trang_thai_duyet": "DA_DUYET",
+        "embedding": null,
+        "cho_phep_dat_theo_gio": true,
+        "loai_hinh": "KHACH_SAN_MINI"
+      },
+      {
+        "id_khachsan": "28",
+        "id_ncc": "17",
+        "id_diadiem": "1",
+        "ten_khachsan": "Bến Thành Hideaway Hotel",
+        "dia_chi": "28/6 Thủ Khoa Huân, Phường Bến Thành, Quận 1, TP. Hồ Chí Minh",
+        "mo_ta": "Khách sạn nhỏ nằm trong hẻm yên tĩnh cách chợ Bến Thành 2 phút đi bộ. Decor phong cách Nhật Bản tối giản, cực kỳ tiện cho khách đi công tác hoặc nghỉ trưa Quận 1.",
+        "hang_sao": 3,
+        "trang_thai_duyet": "DA_DUYET",
+        "embedding": null,
+        "cho_phep_dat_theo_gio": true,
+        "loai_hinh": "KHACH_SAN_MINI"
+      },
+      {
+        "id_khachsan": "29",
+        "id_ncc": "18",
+        "id_diadiem": "12",
+        "ten_khachsan": "Phan Xích Long Chill Hotel",
+        "dia_chi": "118 Phan Xích Long, Phường 2, Quận Bình Thạnh, TP. Hồ Chí Minh",
+        "mo_ta": "Khách sạn nhỏ cực chill gần khu ăn uống Phan Xích Long, phong cách hiện đại có gương toàn thân và loa Bluetooth. Hỗ trợ thuê theo giờ 2h/3h/4h và qua đêm.",
+        "hang_sao": 2,
+        "trang_thai_duyet": "DA_DUYET",
+        "embedding": null,
+        "cho_phep_dat_theo_gio": true,
+        "loai_hinh": "KHACH_SAN_MINI"
       }
     ],
     "danh_gia": [
@@ -679,6 +1146,456 @@
         "id_khachsan": "2",
         "so_sao": 5,
         "noi_dung": "Vị trí ngay trung tâm Quận 1 đi công tác rất tiện lợi, Wi-Fi mạnh và quầy bar tầng thượng có view đẹp.",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "5",
+        "id_nguoidung": "17",
+        "id_khachsan": "2",
+        "so_sao": 5,
+        "noi_dung": "Phòng sạch sẽ, thơm tho, ga giường trắng tinh. Lễ tân hỗ trợ check-in theo giờ siêu nhanh.",
+        "phan_hoi_ncc": "Cảm ơn bạn đã tin tưởng và đánh giá 5 sao! Rất mong sớm được đón tiếp bạn quay lại.",
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "6",
+        "id_nguoidung": "18",
+        "id_khachsan": "2",
+        "so_sao": 5,
+        "noi_dung": "Giá cả rất phù hợp, máy lạnh mát sâu, Wi-Fi mạnh. Sẽ quay lại đặt tiếp vào cuối tuần.",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "7",
+        "id_nguoidung": "19",
+        "id_khachsan": "2",
+        "so_sao": 5,
+        "noi_dung": "Không gian riêng tư, yên tĩnh đúng như mô tả. Đặt phòng qua StayWithUs xác nhận tức thì rất tiện.",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "8",
+        "id_nguoidung": "20",
+        "id_khachsan": "2",
+        "so_sao": 4,
+        "noi_dung": "Phòng đẹp và sạch, vị trí ngay trung tâm dễ tìm. Tuy nhiên giờ cao điểm bãi xe hơi đông một chút.",
+        "phan_hoi_ncc": "Cảm ơn góp ý chân thành của bạn! Khách sạn đã bố trí thêm nhân viên hỗ trợ sắp xếp xe giờ cao điểm.",
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "9",
+        "id_nguoidung": "18",
+        "id_khachsan": "7",
+        "so_sao": 5,
+        "noi_dung": "Nhân viên cực kỳ thân thiện, phòng giống ảnh 100%, nước nóng mạnh và có sẵn Smart TV Netflix.",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "10",
+        "id_nguoidung": "19",
+        "id_khachsan": "7",
+        "so_sao": 5,
+        "noi_dung": "Mình đặt nghỉ trưa 2 tiếng rất ưng ý, phòng thơm mùi tinh dầu sả chanh dễ chịu lắm.",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "11",
+        "id_nguoidung": "20",
+        "id_khachsan": "7",
+        "so_sao": 4,
+        "noi_dung": "Chất lượng vượt mong đợi so với tầm giá mini hotel. Cách âm ổn, ngủ rất ngon giấc.",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "12",
+        "id_nguoidung": "21",
+        "id_khachsan": "7",
+        "so_sao": 5,
+        "noi_dung": "Vị trí thuận tiện ăn uống xung quanh, check-in kín đáo không phải chờ đợi lâu.",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "13",
+        "id_nguoidung": "19",
+        "id_khachsan": "8",
+        "so_sao": 5,
+        "noi_dung": "Máy chiếu nét, loa nghe ấm, cặp đôi đi hẹn hò cuối tuần quá hợp lý luôn!",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "14",
+        "id_nguoidung": "20",
+        "id_khachsan": "8",
+        "so_sao": 4,
+        "noi_dung": "Phòng thoáng, sạch sẽ, nhân viên nhiệt tình. Điểm trừ nhỏ là thang máy hơi nhỏ lúc đông khách.",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "15",
+        "id_nguoidung": "21",
+        "id_khachsan": "8",
+        "so_sao": 5,
+        "noi_dung": "Đã ở đây 3 lần rồi, lần nào phòng cũng chỉn chu, khăn tắm mềm và sạch.",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "16",
+        "id_nguoidung": "22",
+        "id_khachsan": "8",
+        "so_sao": 3,
+        "noi_dung": "Phòng ổn trong tầm giá tiết kiệm, vị trí đẹp nhưng đường vào buổi tối hơi đông xe.",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "17",
+        "id_nguoidung": "20",
+        "id_khachsan": "9",
+        "so_sao": 5,
+        "noi_dung": "Phòng sạch sẽ, thơm tho, ga giường trắng tinh. Lễ tân hỗ trợ check-in theo giờ siêu nhanh.",
+        "phan_hoi_ncc": "Cảm ơn bạn đã tin tưởng và đánh giá 5 sao! Rất mong sớm được đón tiếp bạn quay lại.",
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "18",
+        "id_nguoidung": "21",
+        "id_khachsan": "9",
+        "so_sao": 5,
+        "noi_dung": "Giá cả rất phù hợp, máy lạnh mát sâu, Wi-Fi mạnh. Sẽ quay lại đặt tiếp vào cuối tuần.",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "19",
+        "id_nguoidung": "22",
+        "id_khachsan": "9",
+        "so_sao": 5,
+        "noi_dung": "Không gian riêng tư, yên tĩnh đúng như mô tả. Đặt phòng qua StayWithUs xác nhận tức thì rất tiện.",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "20",
+        "id_nguoidung": "23",
+        "id_khachsan": "9",
+        "so_sao": 4,
+        "noi_dung": "Phòng đẹp và sạch, vị trí ngay trung tâm dễ tìm. Tuy nhiên giờ cao điểm bãi xe hơi đông một chút.",
+        "phan_hoi_ncc": "Cảm ơn góp ý chân thành của bạn! Khách sạn đã bố trí thêm nhân viên hỗ trợ sắp xếp xe giờ cao điểm.",
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "21",
+        "id_nguoidung": "21",
+        "id_khachsan": "10",
+        "so_sao": 5,
+        "noi_dung": "Nhân viên cực kỳ thân thiện, phòng giống ảnh 100%, nước nóng mạnh và có sẵn Smart TV Netflix.",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "22",
+        "id_nguoidung": "22",
+        "id_khachsan": "10",
+        "so_sao": 5,
+        "noi_dung": "Mình đặt nghỉ trưa 2 tiếng rất ưng ý, phòng thơm mùi tinh dầu sả chanh dễ chịu lắm.",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "23",
+        "id_nguoidung": "23",
+        "id_khachsan": "10",
+        "so_sao": 4,
+        "noi_dung": "Chất lượng vượt mong đợi so với tầm giá mini hotel. Cách âm ổn, ngủ rất ngon giấc.",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "24",
+        "id_nguoidung": "24",
+        "id_khachsan": "10",
+        "so_sao": 5,
+        "noi_dung": "Vị trí thuận tiện ăn uống xung quanh, check-in kín đáo không phải chờ đợi lâu.",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "25",
+        "id_nguoidung": "22",
+        "id_khachsan": "11",
+        "so_sao": 5,
+        "noi_dung": "Máy chiếu nét, loa nghe ấm, cặp đôi đi hẹn hò cuối tuần quá hợp lý luôn!",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "26",
+        "id_nguoidung": "23",
+        "id_khachsan": "11",
+        "so_sao": 4,
+        "noi_dung": "Phòng thoáng, sạch sẽ, nhân viên nhiệt tình. Điểm trừ nhỏ là thang máy hơi nhỏ lúc đông khách.",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "27",
+        "id_nguoidung": "24",
+        "id_khachsan": "11",
+        "so_sao": 5,
+        "noi_dung": "Đã ở đây 3 lần rồi, lần nào phòng cũng chỉn chu, khăn tắm mềm và sạch.",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "28",
+        "id_nguoidung": "17",
+        "id_khachsan": "11",
+        "so_sao": 3,
+        "noi_dung": "Phòng ổn trong tầm giá tiết kiệm, vị trí đẹp nhưng đường vào buổi tối hơi đông xe.",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "29",
+        "id_nguoidung": "23",
+        "id_khachsan": "12",
+        "so_sao": 5,
+        "noi_dung": "Phòng sạch sẽ, thơm tho, ga giường trắng tinh. Lễ tân hỗ trợ check-in theo giờ siêu nhanh.",
+        "phan_hoi_ncc": "Cảm ơn bạn đã tin tưởng và đánh giá 5 sao! Rất mong sớm được đón tiếp bạn quay lại.",
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "30",
+        "id_nguoidung": "24",
+        "id_khachsan": "12",
+        "so_sao": 5,
+        "noi_dung": "Giá cả rất phù hợp, máy lạnh mát sâu, Wi-Fi mạnh. Sẽ quay lại đặt tiếp vào cuối tuần.",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "31",
+        "id_nguoidung": "24",
+        "id_khachsan": "13",
+        "so_sao": 5,
+        "noi_dung": "Không gian riêng tư, yên tĩnh đúng như mô tả. Đặt phòng qua StayWithUs xác nhận tức thì rất tiện.",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "32",
+        "id_nguoidung": "17",
+        "id_khachsan": "13",
+        "so_sao": 4,
+        "noi_dung": "Phòng đẹp và sạch, vị trí ngay trung tâm dễ tìm. Tuy nhiên giờ cao điểm bãi xe hơi đông một chút.",
+        "phan_hoi_ncc": "Cảm ơn góp ý chân thành của bạn! Khách sạn đã bố trí thêm nhân viên hỗ trợ sắp xếp xe giờ cao điểm.",
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "33",
+        "id_nguoidung": "17",
+        "id_khachsan": "14",
+        "so_sao": 5,
+        "noi_dung": "Nhân viên cực kỳ thân thiện, phòng giống ảnh 100%, nước nóng mạnh và có sẵn Smart TV Netflix.",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "34",
+        "id_nguoidung": "18",
+        "id_khachsan": "14",
+        "so_sao": 5,
+        "noi_dung": "Mình đặt nghỉ trưa 2 tiếng rất ưng ý, phòng thơm mùi tinh dầu sả chanh dễ chịu lắm.",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "35",
+        "id_nguoidung": "18",
+        "id_khachsan": "15",
+        "so_sao": 4,
+        "noi_dung": "Chất lượng vượt mong đợi so với tầm giá mini hotel. Cách âm ổn, ngủ rất ngon giấc.",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "36",
+        "id_nguoidung": "19",
+        "id_khachsan": "15",
+        "so_sao": 5,
+        "noi_dung": "Vị trí thuận tiện ăn uống xung quanh, check-in kín đáo không phải chờ đợi lâu.",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "37",
+        "id_nguoidung": "19",
+        "id_khachsan": "16",
+        "so_sao": 5,
+        "noi_dung": "Máy chiếu nét, loa nghe ấm, cặp đôi đi hẹn hò cuối tuần quá hợp lý luôn!",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "38",
+        "id_nguoidung": "20",
+        "id_khachsan": "16",
+        "so_sao": 4,
+        "noi_dung": "Phòng thoáng, sạch sẽ, nhân viên nhiệt tình. Điểm trừ nhỏ là thang máy hơi nhỏ lúc đông khách.",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "39",
+        "id_nguoidung": "20",
+        "id_khachsan": "17",
+        "so_sao": 5,
+        "noi_dung": "Đã ở đây 3 lần rồi, lần nào phòng cũng chỉn chu, khăn tắm mềm và sạch.",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "40",
+        "id_nguoidung": "21",
+        "id_khachsan": "17",
+        "so_sao": 3,
+        "noi_dung": "Phòng ổn trong tầm giá tiết kiệm, vị trí đẹp nhưng đường vào buổi tối hơi đông xe.",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "41",
+        "id_nguoidung": "21",
+        "id_khachsan": "18",
+        "so_sao": 5,
+        "noi_dung": "Phòng sạch sẽ, thơm tho, ga giường trắng tinh. Lễ tân hỗ trợ check-in theo giờ siêu nhanh.",
+        "phan_hoi_ncc": "Cảm ơn bạn đã tin tưởng và đánh giá 5 sao! Rất mong sớm được đón tiếp bạn quay lại.",
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "42",
+        "id_nguoidung": "22",
+        "id_khachsan": "18",
+        "so_sao": 5,
+        "noi_dung": "Giá cả rất phù hợp, máy lạnh mát sâu, Wi-Fi mạnh. Sẽ quay lại đặt tiếp vào cuối tuần.",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "43",
+        "id_nguoidung": "22",
+        "id_khachsan": "19",
+        "so_sao": 5,
+        "noi_dung": "Không gian riêng tư, yên tĩnh đúng như mô tả. Đặt phòng qua StayWithUs xác nhận tức thì rất tiện.",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "44",
+        "id_nguoidung": "23",
+        "id_khachsan": "19",
+        "so_sao": 4,
+        "noi_dung": "Phòng đẹp và sạch, vị trí ngay trung tâm dễ tìm. Tuy nhiên giờ cao điểm bãi xe hơi đông một chút.",
+        "phan_hoi_ncc": "Cảm ơn góp ý chân thành của bạn! Khách sạn đã bố trí thêm nhân viên hỗ trợ sắp xếp xe giờ cao điểm.",
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "45",
+        "id_nguoidung": "23",
+        "id_khachsan": "20",
+        "so_sao": 5,
+        "noi_dung": "Nhân viên cực kỳ thân thiện, phòng giống ảnh 100%, nước nóng mạnh và có sẵn Smart TV Netflix.",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "46",
+        "id_nguoidung": "24",
+        "id_khachsan": "21",
+        "so_sao": 5,
+        "noi_dung": "Mình đặt nghỉ trưa 2 tiếng rất ưng ý, phòng thơm mùi tinh dầu sả chanh dễ chịu lắm.",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "47",
+        "id_nguoidung": "17",
+        "id_khachsan": "22",
+        "so_sao": 4,
+        "noi_dung": "Chất lượng vượt mong đợi so với tầm giá mini hotel. Cách âm ổn, ngủ rất ngon giấc.",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "48",
+        "id_nguoidung": "18",
+        "id_khachsan": "23",
+        "so_sao": 5,
+        "noi_dung": "Vị trí thuận tiện ăn uống xung quanh, check-in kín đáo không phải chờ đợi lâu.",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "49",
+        "id_nguoidung": "19",
+        "id_khachsan": "24",
+        "so_sao": 5,
+        "noi_dung": "Máy chiếu nét, loa nghe ấm, cặp đôi đi hẹn hò cuối tuần quá hợp lý luôn!",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "50",
+        "id_nguoidung": "20",
+        "id_khachsan": "25",
+        "so_sao": 4,
+        "noi_dung": "Phòng thoáng, sạch sẽ, nhân viên nhiệt tình. Điểm trừ nhỏ là thang máy hơi nhỏ lúc đông khách.",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "51",
+        "id_nguoidung": "21",
+        "id_khachsan": "26",
+        "so_sao": 5,
+        "noi_dung": "Đã ở đây 3 lần rồi, lần nào phòng cũng chỉn chu, khăn tắm mềm và sạch.",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "52",
+        "id_nguoidung": "22",
+        "id_khachsan": "27",
+        "so_sao": 3,
+        "noi_dung": "Phòng ổn trong tầm giá tiết kiệm, vị trí đẹp nhưng đường vào buổi tối hơi đông xe.",
+        "phan_hoi_ncc": null,
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "53",
+        "id_nguoidung": "23",
+        "id_khachsan": "28",
+        "so_sao": 5,
+        "noi_dung": "Phòng sạch sẽ, thơm tho, ga giường trắng tinh. Lễ tân hỗ trợ check-in theo giờ siêu nhanh.",
+        "phan_hoi_ncc": "Cảm ơn bạn đã tin tưởng và đánh giá 5 sao! Rất mong sớm được đón tiếp bạn quay lại.",
+        "trang_thai_duyet": "HIEN_THI"
+      },
+      {
+        "id_danhgia": "54",
+        "id_nguoidung": "24",
+        "id_khachsan": "29",
+        "so_sao": 5,
+        "noi_dung": "Giá cả rất phù hợp, máy lạnh mát sâu, Wi-Fi mạnh. Sẽ quay lại đặt tiếp vào cuối tuần.",
         "phan_hoi_ncc": null,
         "trang_thai_duyet": "HIEN_THI"
       }
@@ -1348,6 +2265,126 @@
       {
         "id_khachsan": "19",
         "id_tienich": "9"
+      },
+      {
+        "id_khachsan": "20",
+        "id_tienich": "1"
+      },
+      {
+        "id_khachsan": "20",
+        "id_tienich": "3"
+      },
+      {
+        "id_khachsan": "20",
+        "id_tienich": "9"
+      },
+      {
+        "id_khachsan": "21",
+        "id_tienich": "1"
+      },
+      {
+        "id_khachsan": "21",
+        "id_tienich": "3"
+      },
+      {
+        "id_khachsan": "21",
+        "id_tienich": "9"
+      },
+      {
+        "id_khachsan": "22",
+        "id_tienich": "1"
+      },
+      {
+        "id_khachsan": "22",
+        "id_tienich": "3"
+      },
+      {
+        "id_khachsan": "22",
+        "id_tienich": "9"
+      },
+      {
+        "id_khachsan": "23",
+        "id_tienich": "1"
+      },
+      {
+        "id_khachsan": "23",
+        "id_tienich": "3"
+      },
+      {
+        "id_khachsan": "23",
+        "id_tienich": "9"
+      },
+      {
+        "id_khachsan": "24",
+        "id_tienich": "1"
+      },
+      {
+        "id_khachsan": "24",
+        "id_tienich": "3"
+      },
+      {
+        "id_khachsan": "24",
+        "id_tienich": "9"
+      },
+      {
+        "id_khachsan": "25",
+        "id_tienich": "1"
+      },
+      {
+        "id_khachsan": "25",
+        "id_tienich": "3"
+      },
+      {
+        "id_khachsan": "25",
+        "id_tienich": "9"
+      },
+      {
+        "id_khachsan": "26",
+        "id_tienich": "1"
+      },
+      {
+        "id_khachsan": "26",
+        "id_tienich": "3"
+      },
+      {
+        "id_khachsan": "26",
+        "id_tienich": "9"
+      },
+      {
+        "id_khachsan": "27",
+        "id_tienich": "1"
+      },
+      {
+        "id_khachsan": "27",
+        "id_tienich": "3"
+      },
+      {
+        "id_khachsan": "27",
+        "id_tienich": "9"
+      },
+      {
+        "id_khachsan": "28",
+        "id_tienich": "1"
+      },
+      {
+        "id_khachsan": "28",
+        "id_tienich": "8"
+      },
+      {
+        "id_khachsan": "28",
+        "id_tienich": "9"
+      },
+      {
+        "id_khachsan": "29",
+        "id_tienich": "1"
+      },
+      {
+        "id_khachsan": "29",
+        "id_tienich": "3"
+      },
+      {
+        "id_khachsan": "29",
+        "id_tienich": "9"
       }
     ],
     "khuyen_mai": [
@@ -1367,6 +2404,60 @@
         "gia_tri_giam": "200000.00",
         "ngay_batdau": "2026-11-19T17:37:57.816Z",
         "ngay_ketthuc": "2027-11-20T17:37:57.816Z",
+        "id_khachsan": null
+      },
+      {
+        "id_khuyenmai": "3",
+        "ma_voucher": "STAY20",
+        "loai_giamgia": "PHAN_TRAM",
+        "gia_tri_giam": "20.00",
+        "ngay_batdau": "2026-01-01T00:00:00.000Z",
+        "ngay_ketthuc": "2027-12-31T23:59:59.000Z",
+        "id_khachsan": null
+      },
+      {
+        "id_khuyenmai": "4",
+        "ma_voucher": "TANG50K",
+        "loai_giamgia": "SO_TIEN",
+        "gia_tri_giam": "50000.00",
+        "ngay_batdau": "2026-01-01T00:00:00.000Z",
+        "ngay_ketthuc": "2027-12-31T23:59:59.000Z",
+        "id_khachsan": null
+      },
+      {
+        "id_khuyenmai": "5",
+        "ma_voucher": "HOURLY30K",
+        "loai_giamgia": "SO_TIEN",
+        "gia_tri_giam": "30000.00",
+        "ngay_batdau": "2026-01-01T00:00:00.000Z",
+        "ngay_ketthuc": "2027-12-31T23:59:59.000Z",
+        "id_khachsan": null
+      },
+      {
+        "id_khuyenmai": "6",
+        "ma_voucher": "WEEKEND15",
+        "loai_giamgia": "PHAN_TRAM",
+        "gia_tri_giam": "15.00",
+        "ngay_batdau": "2026-01-01T00:00:00.000Z",
+        "ngay_ketthuc": "2027-12-31T23:59:59.000Z",
+        "id_khachsan": null
+      },
+      {
+        "id_khuyenmai": "7",
+        "ma_voucher": "SAIGON100K",
+        "loai_giamgia": "SO_TIEN",
+        "gia_tri_giam": "100000.00",
+        "ngay_batdau": "2026-01-01T00:00:00.000Z",
+        "ngay_ketthuc": "2027-12-31T23:59:59.000Z",
+        "id_khachsan": null
+      },
+      {
+        "id_khuyenmai": "8",
+        "ma_voucher": "VIP300K",
+        "loai_giamgia": "SO_TIEN",
+        "gia_tri_giam": "300000.00",
+        "ngay_batdau": "2026-01-01T00:00:00.000Z",
+        "ngay_ketthuc": "2027-12-31T23:59:59.000Z",
         "id_khachsan": null
       }
     ],
@@ -1840,6 +2931,206 @@
         "dien_tich": 48,
         "mo_ta_lp": "Suite tầng cao nhìn trực diện Landmark 81, có bồn tắm kính ngắm view cực đẹp.",
         "gia_theo_gio": "295000.00"
+      },
+      {
+        "id_loaiphong": "38",
+        "id_khachsan": "20",
+        "ten_loaiphong": "Phòng Tiêu Chuẩn Không Cửa Sổ",
+        "suc_chua": 2,
+        "gia_moi_dem": "260000.00",
+        "dien_tich": 18,
+        "mo_ta_lp": "Phòng gọn gàng, sạch thơm, máy lạnh mát sâu, phù hợp nghỉ ngắn 2-3 giờ.",
+        "gia_theo_gio": "60000.00"
+      },
+      {
+        "id_loaiphong": "39",
+        "id_khachsan": "20",
+        "ten_loaiphong": "Phòng VIP Có Cửa Sổ & Ghế Tình Yêu",
+        "suc_chua": 2,
+        "gia_moi_dem": "360000.00",
+        "dien_tich": 24,
+        "mo_ta_lp": "Phòng rộng có cửa sổ thoáng, ánh sáng ấm áp, riêng tư cho cặp đôi.",
+        "gia_theo_gio": "85000.00"
+      },
+      {
+        "id_loaiphong": "40",
+        "id_khachsan": "21",
+        "ten_loaiphong": "Standard Mini Queen",
+        "suc_chua": 2,
+        "gia_moi_dem": "290000.00",
+        "dien_tich": 20,
+        "mo_ta_lp": "Giường Queen êm ái, nước nóng lạnh ổn định, check-in nhanh.",
+        "gia_theo_gio": "70000.00"
+      },
+      {
+        "id_loaiphong": "41",
+        "id_khachsan": "21",
+        "ten_loaiphong": "Deluxe Balcony Quận 5",
+        "suc_chua": 2,
+        "gia_moi_dem": "410000.00",
+        "dien_tich": 26,
+        "mo_ta_lp": "Có ban công thoáng mát nhìn ra phố, Smart TV Netflix.",
+        "gia_theo_gio": "95000.00"
+      },
+      {
+        "id_loaiphong": "42",
+        "id_khachsan": "22",
+        "ten_loaiphong": "Sweet Standard Room",
+        "suc_chua": 2,
+        "gia_moi_dem": "250000.00",
+        "dien_tich": 19,
+        "mo_ta_lp": "Phòng sạch sẽ, thơm tho, đầy đủ tiện nghi cơ bản cho kỳ nghỉ ngắn.",
+        "gia_theo_gio": "60000.00"
+      },
+      {
+        "id_loaiphong": "43",
+        "id_khachsan": "22",
+        "ten_loaiphong": "Sweet VIP Bathtub",
+        "suc_chua": 2,
+        "gia_moi_dem": "390000.00",
+        "dien_tich": 28,
+        "mo_ta_lp": "Trang bị bồn tắm nằm thư giãn, đèn LED dịu nhẹ, cực kỳ riêng tư.",
+        "gia_theo_gio": "90000.00"
+      },
+      {
+        "id_loaiphong": "44",
+        "id_khachsan": "23",
+        "ten_loaiphong": "Cozy River Mini",
+        "suc_chua": 2,
+        "gia_moi_dem": "350000.00",
+        "dien_tich": 22,
+        "mo_ta_lp": "Phòng decor hiện đại, gần trung tâm Quận 1, cực tiện đi chơi tối.",
+        "gia_theo_gio": "80000.00"
+      },
+      {
+        "id_loaiphong": "45",
+        "id_khachsan": "23",
+        "ten_loaiphong": "City View Balcony Mini",
+        "suc_chua": 2,
+        "gia_moi_dem": "470000.00",
+        "dien_tich": 28,
+        "mo_ta_lp": "Ban công ngắm Bitexco về đêm, phòng cách âm tốt.",
+        "gia_theo_gio": "110000.00"
+      },
+      {
+        "id_loaiphong": "46",
+        "id_khachsan": "24",
+        "ten_loaiphong": "Sunny Standard",
+        "suc_chua": 2,
+        "gia_moi_dem": "240000.00",
+        "dien_tich": 18,
+        "mo_ta_lp": "Phòng tiêu chuẩn sạch đẹp, giá bình dân nhất khu Tân Phú.",
+        "gia_theo_gio": "60000.00"
+      },
+      {
+        "id_loaiphong": "47",
+        "id_khachsan": "24",
+        "ten_loaiphong": "Sunny Cine Projector",
+        "suc_chua": 2,
+        "gia_moi_dem": "350000.00",
+        "dien_tich": 24,
+        "mo_ta_lp": "Trang bị máy chiếu màn hình lớn xem phim cực đã.",
+        "gia_theo_gio": "85000.00"
+      },
+      {
+        "id_loaiphong": "48",
+        "id_khachsan": "25",
+        "ten_loaiphong": "Standard Mini Room",
+        "suc_chua": 2,
+        "gia_moi_dem": "270000.00",
+        "dien_tich": 20,
+        "mo_ta_lp": "Phòng thoáng, điều hòa mát, Wi-Fi mạnh ổn định.",
+        "gia_theo_gio": "65000.00"
+      },
+      {
+        "id_loaiphong": "49",
+        "id_khachsan": "25",
+        "ten_loaiphong": "Family Mini (2 Giường Đôi)",
+        "suc_chua": 4,
+        "gia_moi_dem": "450000.00",
+        "dien_tich": 32,
+        "mo_ta_lp": "Rộng rãi cho nhóm bạn hoặc gia đình đi chơi Đầm Sen.",
+        "gia_theo_gio": "105000.00"
+      },
+      {
+        "id_loaiphong": "50",
+        "id_khachsan": "26",
+        "ten_loaiphong": "Moonlight Cozy",
+        "suc_chua": 2,
+        "gia_moi_dem": "260000.00",
+        "dien_tich": 19,
+        "mo_ta_lp": "Nội thất gỗ tối giản, ánh đèn dịu mắt, yên tĩnh.",
+        "gia_theo_gio": "65000.00"
+      },
+      {
+        "id_loaiphong": "51",
+        "id_khachsan": "26",
+        "ten_loaiphong": "Moonlight Deluxe Window",
+        "suc_chua": 2,
+        "gia_moi_dem": "370000.00",
+        "dien_tich": 25,
+        "mo_ta_lp": "Phòng có cửa sổ lớn đón sáng, Smart TV Youtube & Netflix.",
+        "gia_theo_gio": "90000.00"
+      },
+      {
+        "id_loaiphong": "52",
+        "id_khachsan": "27",
+        "ten_loaiphong": "Peace Standard Room",
+        "suc_chua": 2,
+        "gia_moi_dem": "280000.00",
+        "dien_tich": 21,
+        "mo_ta_lp": "Phòng mới 100%, thang máy êm, lễ tân niềm nở 24/7.",
+        "gia_theo_gio": "70000.00"
+      },
+      {
+        "id_loaiphong": "53",
+        "id_khachsan": "27",
+        "ten_loaiphong": "Peace VIP Jacuzzi",
+        "suc_chua": 2,
+        "gia_moi_dem": "430000.00",
+        "dien_tich": 30,
+        "mo_ta_lp": "Phòng rộng có bồn tắm lớn và bàn trà nhỏ.",
+        "gia_theo_gio": "100000.00"
+      },
+      {
+        "id_loaiphong": "54",
+        "id_khachsan": "28",
+        "ten_loaiphong": "Minimalist Mini Q1",
+        "suc_chua": 2,
+        "gia_moi_dem": "390000.00",
+        "dien_tich": 20,
+        "mo_ta_lp": "Tông trắng gỗ tinh tế, nệm êm, ngay sát trung tâm Quận 1.",
+        "gia_theo_gio": "90000.00"
+      },
+      {
+        "id_loaiphong": "55",
+        "id_khachsan": "28",
+        "ten_loaiphong": "Hideaway Window Suite",
+        "suc_chua": 2,
+        "gia_moi_dem": "510000.00",
+        "dien_tich": 27,
+        "mo_ta_lp": "Cửa sổ lớn, máy pha trà/cà phê, Smart TV 50 inch.",
+        "gia_theo_gio": "115000.00"
+      },
+      {
+        "id_loaiphong": "56",
+        "id_khachsan": "29",
+        "ten_loaiphong": "Chill Standard Mini",
+        "suc_chua": 2,
+        "gia_moi_dem": "310000.00",
+        "dien_tich": 20,
+        "mo_ta_lp": "Phòng gọn đẹp, nhiều góc chụp ảnh đẹp, sạch sẽ tuyệt đối.",
+        "gia_theo_gio": "75000.00"
+      },
+      {
+        "id_loaiphong": "57",
+        "id_khachsan": "29",
+        "ten_loaiphong": "Chill Projector VIP",
+        "suc_chua": 2,
+        "gia_moi_dem": "440000.00",
+        "dien_tich": 27,
+        "mo_ta_lp": "Có máy chiếu HD, ghế sofa lười và ban công nhỏ.",
+        "gia_theo_gio": "100000.00"
       }
     ],
     "phong": [
@@ -2650,6 +3941,438 @@
         "tang": 8,
         "trang_thai_phong": "TRONG",
         "ghi_chu": "Landmark Panorama Suite - Quận Bình Thạnh"
+      },
+      {
+        "id_phong": "102",
+        "id_loaiphong": "38",
+        "so_phong": "101",
+        "tang": 1,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Phòng Tiêu Chuẩn Không Cửa Sổ - Quận Gò Vấp"
+      },
+      {
+        "id_phong": "103",
+        "id_loaiphong": "38",
+        "so_phong": "102",
+        "tang": 1,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Phòng Tiêu Chuẩn Không Cửa Sổ - Quận Gò Vấp"
+      },
+      {
+        "id_phong": "104",
+        "id_loaiphong": "38",
+        "so_phong": "103",
+        "tang": 1,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Phòng Tiêu Chuẩn Không Cửa Sổ - Quận Gò Vấp"
+      },
+      {
+        "id_phong": "105",
+        "id_loaiphong": "38",
+        "so_phong": "104",
+        "tang": 1,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Phòng Tiêu Chuẩn Không Cửa Sổ - Quận Gò Vấp"
+      },
+      {
+        "id_phong": "106",
+        "id_loaiphong": "39",
+        "so_phong": "201",
+        "tang": 2,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Phòng VIP Có Cửa Sổ & Ghế Tình Yêu - Quận Gò Vấp"
+      },
+      {
+        "id_phong": "107",
+        "id_loaiphong": "39",
+        "so_phong": "202",
+        "tang": 2,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Phòng VIP Có Cửa Sổ & Ghế Tình Yêu - Quận Gò Vấp"
+      },
+      {
+        "id_phong": "108",
+        "id_loaiphong": "39",
+        "so_phong": "203",
+        "tang": 2,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Phòng VIP Có Cửa Sổ & Ghế Tình Yêu - Quận Gò Vấp"
+      },
+      {
+        "id_phong": "109",
+        "id_loaiphong": "40",
+        "so_phong": "101",
+        "tang": 1,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Standard Mini Queen - Quận 5"
+      },
+      {
+        "id_phong": "110",
+        "id_loaiphong": "40",
+        "so_phong": "102",
+        "tang": 1,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Standard Mini Queen - Quận 5"
+      },
+      {
+        "id_phong": "111",
+        "id_loaiphong": "40",
+        "so_phong": "103",
+        "tang": 1,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Standard Mini Queen - Quận 5"
+      },
+      {
+        "id_phong": "112",
+        "id_loaiphong": "41",
+        "so_phong": "201",
+        "tang": 2,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Deluxe Balcony Quận 5 - Quận 5"
+      },
+      {
+        "id_phong": "113",
+        "id_loaiphong": "41",
+        "so_phong": "202",
+        "tang": 2,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Deluxe Balcony Quận 5 - Quận 5"
+      },
+      {
+        "id_phong": "114",
+        "id_loaiphong": "41",
+        "so_phong": "203",
+        "tang": 2,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Deluxe Balcony Quận 5 - Quận 5"
+      },
+      {
+        "id_phong": "115",
+        "id_loaiphong": "42",
+        "so_phong": "101",
+        "tang": 1,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Sweet Standard Room - Quận 8"
+      },
+      {
+        "id_phong": "116",
+        "id_loaiphong": "42",
+        "so_phong": "102",
+        "tang": 1,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Sweet Standard Room - Quận 8"
+      },
+      {
+        "id_phong": "117",
+        "id_loaiphong": "42",
+        "so_phong": "103",
+        "tang": 1,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Sweet Standard Room - Quận 8"
+      },
+      {
+        "id_phong": "118",
+        "id_loaiphong": "42",
+        "so_phong": "104",
+        "tang": 1,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Sweet Standard Room - Quận 8"
+      },
+      {
+        "id_phong": "119",
+        "id_loaiphong": "43",
+        "so_phong": "301",
+        "tang": 3,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Sweet VIP Bathtub - Quận 8"
+      },
+      {
+        "id_phong": "120",
+        "id_loaiphong": "43",
+        "so_phong": "302",
+        "tang": 3,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Sweet VIP Bathtub - Quận 8"
+      },
+      {
+        "id_phong": "121",
+        "id_loaiphong": "44",
+        "so_phong": "101",
+        "tang": 1,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Cozy River Mini - Quận 4"
+      },
+      {
+        "id_phong": "122",
+        "id_loaiphong": "44",
+        "so_phong": "102",
+        "tang": 1,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Cozy River Mini - Quận 4"
+      },
+      {
+        "id_phong": "123",
+        "id_loaiphong": "44",
+        "so_phong": "103",
+        "tang": 1,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Cozy River Mini - Quận 4"
+      },
+      {
+        "id_phong": "124",
+        "id_loaiphong": "45",
+        "so_phong": "201",
+        "tang": 2,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "City View Balcony Mini - Quận 4"
+      },
+      {
+        "id_phong": "125",
+        "id_loaiphong": "45",
+        "so_phong": "202",
+        "tang": 2,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "City View Balcony Mini - Quận 4"
+      },
+      {
+        "id_phong": "126",
+        "id_loaiphong": "46",
+        "so_phong": "101",
+        "tang": 1,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Sunny Standard - Quận Tân Phú"
+      },
+      {
+        "id_phong": "127",
+        "id_loaiphong": "46",
+        "so_phong": "102",
+        "tang": 1,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Sunny Standard - Quận Tân Phú"
+      },
+      {
+        "id_phong": "128",
+        "id_loaiphong": "46",
+        "so_phong": "103",
+        "tang": 1,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Sunny Standard - Quận Tân Phú"
+      },
+      {
+        "id_phong": "129",
+        "id_loaiphong": "47",
+        "so_phong": "201",
+        "tang": 2,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Sunny Cine Projector - Quận Tân Phú"
+      },
+      {
+        "id_phong": "130",
+        "id_loaiphong": "47",
+        "so_phong": "202",
+        "tang": 2,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Sunny Cine Projector - Quận Tân Phú"
+      },
+      {
+        "id_phong": "131",
+        "id_loaiphong": "48",
+        "so_phong": "101",
+        "tang": 1,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Standard Mini Room - Quận 11"
+      },
+      {
+        "id_phong": "132",
+        "id_loaiphong": "48",
+        "so_phong": "102",
+        "tang": 1,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Standard Mini Room - Quận 11"
+      },
+      {
+        "id_phong": "133",
+        "id_loaiphong": "48",
+        "so_phong": "103",
+        "tang": 1,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Standard Mini Room - Quận 11"
+      },
+      {
+        "id_phong": "134",
+        "id_loaiphong": "49",
+        "so_phong": "201",
+        "tang": 2,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Family Mini (2 Giường Đôi) - Quận 11"
+      },
+      {
+        "id_phong": "135",
+        "id_loaiphong": "49",
+        "so_phong": "202",
+        "tang": 2,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Family Mini (2 Giường Đôi) - Quận 11"
+      },
+      {
+        "id_phong": "136",
+        "id_loaiphong": "50",
+        "so_phong": "101",
+        "tang": 1,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Moonlight Cozy - Quận 6"
+      },
+      {
+        "id_phong": "137",
+        "id_loaiphong": "50",
+        "so_phong": "102",
+        "tang": 1,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Moonlight Cozy - Quận 6"
+      },
+      {
+        "id_phong": "138",
+        "id_loaiphong": "50",
+        "so_phong": "103",
+        "tang": 1,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Moonlight Cozy - Quận 6"
+      },
+      {
+        "id_phong": "139",
+        "id_loaiphong": "51",
+        "so_phong": "201",
+        "tang": 2,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Moonlight Deluxe Window - Quận 6"
+      },
+      {
+        "id_phong": "140",
+        "id_loaiphong": "51",
+        "so_phong": "202",
+        "tang": 2,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Moonlight Deluxe Window - Quận 6"
+      },
+      {
+        "id_phong": "141",
+        "id_loaiphong": "52",
+        "so_phong": "101",
+        "tang": 1,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Peace Standard Room - Quận Bình Tân"
+      },
+      {
+        "id_phong": "142",
+        "id_loaiphong": "52",
+        "so_phong": "102",
+        "tang": 1,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Peace Standard Room - Quận Bình Tân"
+      },
+      {
+        "id_phong": "143",
+        "id_loaiphong": "52",
+        "so_phong": "103",
+        "tang": 1,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Peace Standard Room - Quận Bình Tân"
+      },
+      {
+        "id_phong": "144",
+        "id_loaiphong": "53",
+        "so_phong": "301",
+        "tang": 3,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Peace VIP Jacuzzi - Quận Bình Tân"
+      },
+      {
+        "id_phong": "145",
+        "id_loaiphong": "53",
+        "so_phong": "302",
+        "tang": 3,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Peace VIP Jacuzzi - Quận Bình Tân"
+      },
+      {
+        "id_phong": "146",
+        "id_loaiphong": "54",
+        "so_phong": "101",
+        "tang": 1,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Minimalist Mini Q1 - Quận 1"
+      },
+      {
+        "id_phong": "147",
+        "id_loaiphong": "54",
+        "so_phong": "102",
+        "tang": 1,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Minimalist Mini Q1 - Quận 1"
+      },
+      {
+        "id_phong": "148",
+        "id_loaiphong": "54",
+        "so_phong": "103",
+        "tang": 1,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Minimalist Mini Q1 - Quận 1"
+      },
+      {
+        "id_phong": "149",
+        "id_loaiphong": "55",
+        "so_phong": "201",
+        "tang": 2,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Hideaway Window Suite - Quận 1"
+      },
+      {
+        "id_phong": "150",
+        "id_loaiphong": "55",
+        "so_phong": "202",
+        "tang": 2,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Hideaway Window Suite - Quận 1"
+      },
+      {
+        "id_phong": "151",
+        "id_loaiphong": "56",
+        "so_phong": "101",
+        "tang": 1,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Chill Standard Mini - Quận Bình Thạnh"
+      },
+      {
+        "id_phong": "152",
+        "id_loaiphong": "56",
+        "so_phong": "102",
+        "tang": 1,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Chill Standard Mini - Quận Bình Thạnh"
+      },
+      {
+        "id_phong": "153",
+        "id_loaiphong": "56",
+        "so_phong": "103",
+        "tang": 1,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Chill Standard Mini - Quận Bình Thạnh"
+      },
+      {
+        "id_phong": "154",
+        "id_loaiphong": "57",
+        "so_phong": "201",
+        "tang": 2,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Chill Projector VIP - Quận Bình Thạnh"
+      },
+      {
+        "id_phong": "155",
+        "id_loaiphong": "57",
+        "so_phong": "202",
+        "tang": 2,
+        "trang_thai_phong": "TRONG",
+        "ghi_chu": "Chill Projector VIP - Quận Bình Thạnh"
       }
     ],
     "chi_tiet_dat_phong": [

@@ -33,5 +33,12 @@
     "don_gia": "2350000.00",
     "so_dem": 11,
     "thanh_tien": "25850000.00"
+  },
+  {
+    "id_dondat": "6",
+    "id_phong": "29",
+    "don_gia": "90000.00",
+    "so_dem": 2,
+    "thanh_tien": "180000.00"
   }
 ]

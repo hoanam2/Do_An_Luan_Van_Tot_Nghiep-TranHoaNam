@@ -8,7 +8,11 @@
     "ngay_tra_phong": "2026-08-11T17:00:00.000Z",
     "tong_tien": "4050000.00",
     "phi_hoa_hong": "405000.00",
-    "trang_thai_don": "HOAN_THANH"
+    "trang_thai_don": "HOAN_THANH",
+    "loai_dat_phong": "THEO_DEM",
+    "gio_nhan_phong": null,
+    "gio_tra_phong": null,
+    "so_gio": null
   },
   {
     "id_dondat": "2",
@@ -19,7 +23,11 @@
     "ngay_tra_phong": "2026-09-17T17:00:00.000Z",
     "tong_tien": "3300000.00",
     "phi_hoa_hong": "396000.00",
-    "trang_thai_don": "HOAN_THANH"
+    "trang_thai_don": "HOAN_THANH",
+    "loai_dat_phong": "THEO_DEM",
+    "gio_nhan_phong": null,
+    "gio_tra_phong": null,
+    "so_gio": null
   },
   {
     "id_dondat": "3",
@@ -30,7 +38,11 @@
     "ngay_tra_phong": "2026-10-06T17:00:00.000Z",
     "tong_tien": "2500000.00",
     "phi_hoa_hong": "250000.00",
-    "trang_thai_don": "DA_XAC_NHAN"
+    "trang_thai_don": "DA_HUY",
+    "loai_dat_phong": "THEO_DEM",
+    "gio_nhan_phong": null,
+    "gio_tra_phong": null,
+    "so_gio": null
   },
   {
     "id_dondat": "4",
@@ -41,7 +53,11 @@
     "ngay_tra_phong": "2026-11-25T17:00:00.000Z",
     "tong_tien": "2200000.00",
     "phi_hoa_hong": "264000.00",
-    "trang_thai_don": "DA_HUY"
+    "trang_thai_don": "DA_HUY",
+    "loai_dat_phong": "THEO_DEM",
+    "gio_nhan_phong": null,
+    "gio_tra_phong": null,
+    "so_gio": null
   },
   {
     "id_dondat": "5",
@@ -52,6 +68,25 @@
     "ngay_tra_phong": "2026-11-20T17:00:00.000Z",
     "tong_tien": "25850000.00",
     "phi_hoa_hong": "3102000.00",
-    "trang_thai_don": "CHO_XAC_NHAN"
+    "trang_thai_don": "CHO_XAC_NHAN",
+    "loai_dat_phong": "THEO_DEM",
+    "gio_nhan_phong": null,
+    "gio_tra_phong": null,
+    "so_gio": null
+  },
+  {
+    "id_dondat": "6",
+    "id_nguoidung": "4",
+    "id_khachsan": "7",
+    "id_khuyenmai": "1",
+    "ngay_nhan_phong": "2026-12-07T17:00:00.000Z",
+    "ngay_tra_phong": "2026-12-07T17:00:00.000Z",
+    "tong_tien": "162000.00",
+    "phi_hoa_hong": "16200.00",
+    "trang_thai_don": "DA_XAC_NHAN",
+    "loai_dat_phong": "THEO_GIO",
+    "gio_nhan_phong": "16:00",
+    "gio_tra_phong": "18:00",
+    "so_gio": 2
   }
 ]

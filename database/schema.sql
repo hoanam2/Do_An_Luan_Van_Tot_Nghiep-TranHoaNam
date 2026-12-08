@@ -1,6 +1,6 @@
 -- ============================================================================
 -- STAYWITHUS - SCHEMA CƠ SỞ DỮ LIỆU POSTGRESQL (hotel_booking_db)
--- Xuất tự động từ CSDL thực tế lúc: 2026-11-21T12:37:04.115Z
+-- Xuất tự động từ CSDL thực tế lúc: 2026-12-08T09:31:28.726Z
 -- Tổng số bảng: 18 | Hàm tùy chỉnh: 1
 -- ============================================================================
 
@@ -92,6 +92,8 @@ CREATE TABLE IF NOT EXISTS public.khach_san (
   hang_sao smallint,
   trang_thai_duyet character varying(30) DEFAULT 'CHO_DUYET'::character varying NOT NULL,
   embedding real[],
+  cho_phep_dat_theo_gio boolean DEFAULT false NOT NULL,
+  loai_hinh character varying(30) DEFAULT 'KHACH_SAN'::character varying NOT NULL,
   CONSTRAINT khach_san_hang_sao_check CHECK (((hang_sao >= 1) AND (hang_sao <= 5))),
   CONSTRAINT khach_san_pkey PRIMARY KEY (id_khachsan)
 );
@@ -153,7 +155,11 @@ CREATE TABLE IF NOT EXISTS public.don_dat_phong (
   tong_tien numeric(12,2) NOT NULL,
   phi_hoa_hong numeric(12,2) DEFAULT 0 NOT NULL,
   trang_thai_don character varying(30) DEFAULT 'CHO_XAC_NHAN'::character varying NOT NULL,
-  CONSTRAINT don_dat_phong_check CHECK ((ngay_tra_phong > ngay_nhan_phong)),
+  loai_dat_phong character varying(20) DEFAULT 'THEO_DEM'::character varying NOT NULL,
+  gio_nhan_phong character varying(5),
+  gio_tra_phong character varying(5),
+  so_gio integer,
+  CONSTRAINT don_dat_phong_check CHECK (((((loai_dat_phong)::text = 'THEO_DEM'::text) AND (ngay_tra_phong > ngay_nhan_phong)) OR (((loai_dat_phong)::text = 'THEO_GIO'::text) AND (ngay_tra_phong >= ngay_nhan_phong) AND (so_gio >= 1) AND (so_gio <= 12)))),
   CONSTRAINT don_dat_phong_phi_hoa_hong_check CHECK ((phi_hoa_hong >= (0)::numeric)),
   CONSTRAINT don_dat_phong_tong_tien_check CHECK ((tong_tien >= (0)::numeric)),
   CONSTRAINT don_dat_phong_pkey PRIMARY KEY (id_dondat)
@@ -179,7 +185,9 @@ CREATE TABLE IF NOT EXISTS public.loai_phong (
   gia_moi_dem numeric(12,2) NOT NULL,
   dien_tich double precision,
   mo_ta_lp text,
+  gia_theo_gio numeric(12,2),
   CONSTRAINT loai_phong_gia_moi_dem_check CHECK ((gia_moi_dem >= (0)::numeric)),
+  CONSTRAINT loai_phong_gia_theo_gio_check CHECK (((gia_theo_gio IS NULL) OR (gia_theo_gio >= (0)::numeric))),
   CONSTRAINT loai_phong_suc_chua_check CHECK ((suc_chua > 0)),
   CONSTRAINT loai_phong_pkey PRIMARY KEY (id_loaiphong)
 );

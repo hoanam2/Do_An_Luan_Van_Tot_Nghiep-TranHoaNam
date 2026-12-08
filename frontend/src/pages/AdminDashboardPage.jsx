@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import {
+  AlertTriangle,
   BarChart3,
   CreditCard,
   Eye,
   Gift,
   Lock,
   Plus,
+  RotateCcw,
   Sparkles,
   Ticket,
   Trash2,
@@ -13,7 +15,7 @@ import {
   Users,
 } from 'lucide-react';
 import apiClient, { getErrorMessage } from '../api/client';
-import { formatCurrency, formatDate, getStatusBadge } from '../utils/format';
+import { formatCurrency, formatDate, formatPaymentMethod, getStatusBadge } from '../utils/format';
 
 const ADMIN_TABS = [
   { id: 'overview', label: 'Tổng quan & Doanh thu', icon: BarChart3 },
@@ -196,11 +198,26 @@ export default function AdminDashboardPage() {
   };
 
   // --- QUẢN LÝ THANH TOÁN ---
-  const handleConfirmPayment = async (paymentId, status) => {
+  const handleConfirmPayment = async (payment, status) => {
+    const paymentId = typeof payment === 'object' ? payment.id_thanhtoan : payment;
+    if (status === 'DA_HOAN_TIEN') {
+      const msg =
+        typeof payment === 'object'
+          ? `Xác nhận ĐÃ HOÀN TIỀN ${formatCurrency(payment.so_tien)} cho khách "${payment.khach_hang?.ho_ten}" (Đơn #${payment.id_dondat})? Hệ thống sẽ gửi email thông báo hoàn tiền cho khách.`
+          : `Xác nhận hoàn tiền cho giao dịch #${paymentId}?`;
+      if (!window.confirm(msg)) return;
+    } else if (status === 'DA_THANH_TOAN') {
+      const msg =
+        typeof payment === 'object'
+          ? `Xác nhận đã thu ${formatCurrency(payment.so_tien)} cho Đơn #${payment.id_dondat}?`
+          : `Xác nhận đã thu tiền cho giao dịch #${paymentId}?`;
+      if (!window.confirm(msg)) return;
+    }
+
     setError('');
     try {
-      await apiClient.post(`/payments/${paymentId}/confirm`, { trang_thai_tt: status });
-      notify(`Đã cập nhật giao dịch #${paymentId} thành ${status}.`);
+      const res = await apiClient.post(`/payments/${paymentId}/confirm`, { trang_thai_tt: status });
+      notify(res.data?.message || `Đã cập nhật giao dịch #${paymentId} thành ${status}.`);
       await loadData();
     } catch (err) {
       setError(getErrorMessage(err));
@@ -239,8 +256,12 @@ export default function AdminDashboardPage() {
     }
   };
 
+  const pendingRefundPayments = payments.filter((p) => p.can_hoan_tien);
+
   const filteredPayments = payments.filter((p) => {
-    const okStatus = !payStatusFilter || p.trang_thai_tt === payStatusFilter;
+    const okStatus =
+      !payStatusFilter ||
+      (payStatusFilter === 'CAN_HOAN_TIEN' ? p.can_hoan_tien : p.trang_thai_tt === payStatusFilter);
     const okMethod = !payMethodFilter || p.phuong_thuc === payMethodFilter;
     return okStatus && okMethod;
   });
@@ -297,6 +318,41 @@ export default function AdminDashboardPage() {
 
       {error && <div className="alert alert-error">{error}</div>}
       {success && <div className="alert alert-success">{success}</div>}
+      {pendingRefundPayments.length > 0 && (
+        <div
+          className="alert"
+          style={{
+            background: '#fffbeb',
+            border: '1px solid #f59e0b',
+            color: '#92400e',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: 10,
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <AlertTriangle size={18} style={{ flexShrink: 0, color: '#d97706' }} />
+            <span>
+              <strong>Giao dịch chờ hoàn tiền:</strong> Có{' '}
+              <strong>{pendingRefundPayments.length}</strong> giao dịch đã thu tiền thuộc đơn{' '}
+              <strong>Đã hủy / Từ chối</strong> đang chờ xác nhận hoàn tiền cho khách hàng.
+            </span>
+          </div>
+          <button
+            type="button"
+            className="btn btn-outline btn-sm"
+            style={{ borderColor: '#d97706', color: '#92400e', background: '#fff' }}
+            onClick={() => {
+              setActiveTab('payments');
+              setPayStatusFilter('CAN_HOAN_TIEN');
+            }}
+          >
+            Xem giao dịch chờ hoàn tiền
+          </button>
+        </div>
+      )}
 
       {loading ? (
         <div className="card">Đang tải dữ liệu quản trị...</div>
@@ -575,15 +631,16 @@ export default function AdminDashboardPage() {
                   </select>
                   <select
                     className="select"
-                    style={{ width: 180 }}
+                    style={{ width: 220 }}
                     value={payStatusFilter}
                     onChange={(e) => setPayStatusFilter(e.target.value)}
                   >
                     <option value="">Tất cả trạng thái</option>
+                    <option value="CAN_HOAN_TIEN">⚠ Chờ hoàn tiền (Đơn hủy/từ chối)</option>
                     <option value="CHO_THANH_TOAN">Chờ thanh toán</option>
                     <option value="DA_THANH_TOAN">Đã thanh toán</option>
                     <option value="DA_HOAN_TIEN">Đã hoàn tiền</option>
-                    <option value="THAT_BAI">Thất bại</option>
+                    <option value="THAT_BAI">Đã hủy GD</option>
                   </select>
                 </div>
               </div>
@@ -605,6 +662,13 @@ export default function AdminDashboardPage() {
                   <tbody>
                     {filteredPayments.map((p) => {
                       const st = getStatusBadge(p.trang_thai_tt);
+                      const bst = getStatusBadge(p.trang_thai_don);
+                      const isBookingCanceledOrRejected = ['DA_HUY', 'TU_CHOI'].includes(
+                        String(p.trang_thai_don || '').toUpperCase()
+                      );
+                      const canCollect =
+                        p.trang_thai_tt === 'CHO_THANH_TOAN' && !isBookingCanceledOrRejected;
+
                       return (
                         <tr key={p.id_thanhtoan}>
                           <td>
@@ -614,8 +678,13 @@ export default function AdminDashboardPage() {
                             </div>
                           </td>
                           <td>
-                            <div>Đơn #{p.id_dondat}</div>
-                            <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>{p.ten_khachsan}</div>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                              <strong>Đơn #{p.id_dondat}</strong>
+                              <span className={`badge ${bst.cls}`}>{bst.label}</span>
+                            </div>
+                            <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 2 }}>
+                              {p.ten_khachsan}
+                            </div>
                           </td>
                           <td>
                             <div>{p.khach_hang?.ho_ten}</div>
@@ -624,7 +693,7 @@ export default function AdminDashboardPage() {
                             </div>
                           </td>
                           <td>
-                            <span className="badge badge-info">{p.phuong_thuc}</span>
+                            <span className="badge badge-info">{formatPaymentMethod(p.phuong_thuc)}</span>
                           </td>
                           <td>
                             <div style={{ fontWeight: 700 }}>{formatCurrency(p.so_tien)}</div>
@@ -643,24 +712,30 @@ export default function AdminDashboardPage() {
                             )}
                           </td>
                           <td>
-                            <span className={`badge ${st.cls}`}>{st.label}</span>
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: 4, alignItems: 'flex-start' }}>
+                              <span className={`badge ${st.cls}`}>{st.label}</span>
+                              {p.can_hoan_tien && (
+                                <span className="badge badge-warn">⚠ Chờ hoàn tiền</span>
+                              )}
+                            </div>
                           </td>
                           <td>
                             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                              {p.trang_thai_tt === 'CHO_THANH_TOAN' && (
+                              {canCollect && (
                                 <button
                                   className="btn btn-primary btn-sm"
-                                  onClick={() => handleConfirmPayment(p.id_thanhtoan, 'DA_THANH_TOAN')}
+                                  onClick={() => handleConfirmPayment(p, 'DA_THANH_TOAN')}
                                 >
                                   Xác nhận thu
                                 </button>
                               )}
-                              {p.trang_thai_tt === 'DA_THANH_TOAN' && (
+                              {p.can_hoan_tien && (
                                 <button
                                   className="btn btn-outline btn-sm"
-                                  onClick={() => handleConfirmPayment(p.id_thanhtoan, 'DA_HOAN_TIEN')}
+                                  style={{ borderColor: '#d97706', color: '#92400e', background: '#fffbeb' }}
+                                  onClick={() => handleConfirmPayment(p, 'DA_HOAN_TIEN')}
                                 >
-                                  Hoàn tiền
+                                  <RotateCcw size={13} /> Hoàn tiền
                                 </button>
                               )}
                             </div>

@@ -1,24 +1,26 @@
 import { useEffect, useState } from 'react';
-import { Building2, CheckCircle2, Handshake, Percent, Search, ShieldAlert, XCircle } from 'lucide-react';
+import { Building2, CheckCircle2, Clock, Handshake, Mail, Percent, Search, ShieldAlert, XCircle } from 'lucide-react';
 import apiClient, { getErrorMessage } from '../api/client';
-import { getStatusBadge } from '../utils/format';
+import { formatPropertyType, getStatusBadge } from '../utils/format';
 
 export default function AdminVendorsPage() {
   const [vendors, setVendors] = useState([]);
   const [hotels, setHotels] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
 
   const [statusFilter, setStatusFilter] = useState('');
   const [keyword, setKeyword] = useState('');
   const [selectedVendor, setSelectedVendor] = useState(null);
+  const [approvalModal, setApprovalModal] = useState(null); // { vendor, action: 'DA_DUYET' | 'TU_CHOI' | 'TAM_NGUNG', rate, reason }
   const [commissionDrafts, setCommissionDrafts] = useState({});
 
   const notify = (msg) => {
     setError('');
     setSuccess(msg);
-    setTimeout(() => setSuccess(''), 4000);
+    setTimeout(() => setSuccess(''), 6000);
   };
 
   const loadData = async () => {
@@ -52,15 +54,46 @@ export default function AdminVendorsPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [statusFilter]);
 
-  const handleUpdateVendor = async (vendorId, payload, message) => {
+  const handleUpdateVendor = async (vendorId, payload, fallbackMessage) => {
     setError('');
+    setSubmitting(true);
     try {
-      await apiClient.patch(`/vendors/${vendorId}/approval`, payload);
-      notify(message);
+      const res = await apiClient.patch(`/vendors/${vendorId}/approval`, payload);
+      notify(res.data?.message || fallbackMessage);
+      setApprovalModal(null);
       await loadData();
     } catch (err) {
       setError(getErrorMessage(err));
+    } finally {
+      setSubmitting(false);
     }
+  };
+
+  const openApprovalModal = (vendor, action) => {
+    setApprovalModal({
+      vendor,
+      action,
+      rate: String(commissionDrafts[vendor.id_ncc] ?? vendor.ty_le_chiet_khau ?? 10),
+      reason: '',
+    });
+  };
+
+  const submitApprovalModal = async (e) => {
+    e.preventDefault();
+    if (!approvalModal) return;
+    const { vendor, action, rate, reason } = approvalModal;
+    const payload = { trang_thai_duyet: action };
+    if (action === 'DA_DUYET') {
+      payload.ty_le_chiet_khau = Number(rate);
+    }
+    if (reason.trim()) {
+      payload.ly_do = reason.trim();
+    }
+    await handleUpdateVendor(
+      vendor.id_ncc,
+      payload,
+      `Đã cập nhật trạng thái cho "${vendor.ten_doanh_nghiep}".`
+    );
   };
 
   const handleApproveHotel = async (hotelId, status) => {
@@ -74,10 +107,11 @@ export default function AdminVendorsPage() {
     }
   };
 
+  const pendingVendors = vendors.filter((v) => v.trang_thai_duyet === 'CHO_DUYET');
   const stats = {
     total: vendors.length,
     approved: vendors.filter((v) => v.trang_thai_duyet === 'DA_DUYET').length,
-    pending: vendors.filter((v) => v.trang_thai_duyet === 'CHO_DUYET').length,
+    pending: pendingVendors.length,
     suspended: vendors.filter((v) => ['TU_CHOI', 'TAM_NGUNG'].includes(v.trang_thai_duyet)).length,
   };
 
@@ -104,29 +138,98 @@ export default function AdminVendorsPage() {
 
       {/* KPI đối tác */}
       <div className="kpi-grid">
-        <div className="kpi-card">
+        <div className="kpi-card" style={{ cursor: 'pointer' }} onClick={() => setStatusFilter('')}>
           <div className="kpi-label">Tổng đối tác NCC</div>
           <div className="kpi-value">{stats.total}</div>
         </div>
-        <div className="kpi-card">
+        <div className="kpi-card" style={{ cursor: 'pointer' }} onClick={() => setStatusFilter('DA_DUYET')}>
           <div className="kpi-label">Đang hợp tác (Đã duyệt)</div>
           <div className="kpi-value" style={{ color: '#16a34a' }}>
             {stats.approved}
           </div>
         </div>
-        <div className="kpi-card">
+        <div className="kpi-card" style={{ cursor: 'pointer' }} onClick={() => setStatusFilter('CHO_DUYET')}>
           <div className="kpi-label">Hồ sơ chờ phê duyệt</div>
           <div className="kpi-value" style={{ color: '#b45309' }}>
             {stats.pending}
           </div>
         </div>
-        <div className="kpi-card">
+        <div className="kpi-card" style={{ cursor: 'pointer' }} onClick={() => setStatusFilter('TU_CHOI')}>
           <div className="kpi-label">Từ chối / Tạm ngưng</div>
           <div className="kpi-value" style={{ color: '#dc2626' }}>
             {stats.suspended}
           </div>
         </div>
       </div>
+
+      {/* Khu vực nổi bật: Đơn đăng ký đối tác chờ duyệt */}
+      {pendingVendors.length > 0 && (
+        <div
+          className="card"
+          style={{
+            marginBottom: 20,
+            border: '1.5px solid #99f6e4',
+            background: '#f0fdfa',
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 12 }}>
+            <h2 style={{ fontSize: 16.5, fontWeight: 800, color: '#0f766e', display: 'flex', alignItems: 'center', gap: 8, margin: 0 }}>
+              <Clock size={18} /> Đơn đăng ký làm đối tác chờ duyệt ({pendingVendors.length})
+            </h2>
+            <span style={{ fontSize: 12.5, color: '#0f766e', display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+              <Mail size={14} /> Khi bấm Duyệt, hệ thống tự động gửi Email thông báo tới đối tác
+            </span>
+          </div>
+
+          <div style={{ display: 'grid', gap: 10 }}>
+            {pendingVendors.map((v) => (
+              <div
+                key={`pending-${v.id_ncc}`}
+                style={{
+                  background: '#ffffff',
+                  border: '1px solid var(--border)',
+                  borderRadius: 12,
+                  padding: '12px 16px',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: 14,
+                  flexWrap: 'wrap',
+                }}
+              >
+                <div>
+                  <div style={{ fontWeight: 800, fontSize: 15 }}>
+                    #{v.id_ncc} · {v.ten_doanh_nghiep}
+                  </div>
+                  <div style={{ fontSize: 13, color: 'var(--text-muted)', marginTop: 2 }}>
+                    Người đại diện: <strong>{v.nguoi_dung?.ho_ten || '—'}</strong> · Email nhận thông báo:{' '}
+                    <strong style={{ color: '#0f766e' }}>{v.nguoi_dung?.email || '—'}</strong>
+                  </div>
+                  <div style={{ fontSize: 12.5, color: 'var(--text-muted)', marginTop: 2 }}>
+                    MST: <strong>{v.ma_so_thue}</strong> · STK đối soát: <strong>{v.so_tai_khoan}</strong>
+                  </div>
+                </div>
+                <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                  <button
+                    type="button"
+                    className="btn btn-primary btn-sm"
+                    onClick={() => openApprovalModal(v, 'DA_DUYET')}
+                  >
+                    <CheckCircle2 size={14} /> Duyệt & Gửi Email
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-danger btn-sm"
+                    onClick={() => openApprovalModal(v, 'TU_CHOI')}
+                  >
+                    <XCircle size={14} /> Từ chối
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Bộ lọc tìm kiếm NCC */}
       <div className="card" style={{ marginBottom: 20 }}>
@@ -250,13 +353,7 @@ export default function AdminVendorsPage() {
                         {v.trang_thai_duyet !== 'DA_DUYET' && (
                           <button
                             className="btn btn-primary btn-sm"
-                            onClick={() =>
-                              handleUpdateVendor(
-                                v.id_ncc,
-                                { trang_thai_duyet: 'DA_DUYET' },
-                                `Đã phê duyệt hợp tác cho "${v.ten_doanh_nghiep}".`
-                              )
-                            }
+                            onClick={() => openApprovalModal(v, 'DA_DUYET')}
                           >
                             <CheckCircle2 size={13} /> Duyệt
                           </button>
@@ -264,13 +361,7 @@ export default function AdminVendorsPage() {
                         {v.trang_thai_duyet === 'DA_DUYET' && (
                           <button
                             className="btn btn-outline btn-sm"
-                            onClick={() =>
-                              handleUpdateVendor(
-                                v.id_ncc,
-                                { trang_thai_duyet: 'TAM_NGUNG' },
-                                `Đã tạm ngưng hợp tác với "${v.ten_doanh_nghiep}".`
-                              )
-                            }
+                            onClick={() => openApprovalModal(v, 'TAM_NGUNG')}
                           >
                             <ShieldAlert size={13} /> Tạm ngưng
                           </button>
@@ -278,13 +369,7 @@ export default function AdminVendorsPage() {
                         {v.trang_thai_duyet === 'CHO_DUYET' && (
                           <button
                             className="btn btn-danger btn-sm"
-                            onClick={() =>
-                              handleUpdateVendor(
-                                v.id_ncc,
-                                { trang_thai_duyet: 'TU_CHOI' },
-                                `Đã từ chối hồ sơ "${v.ten_doanh_nghiep}".`
-                              )
-                            }
+                            onClick={() => openApprovalModal(v, 'TU_CHOI')}
                           >
                             <XCircle size={13} /> Từ chối
                           </button>
@@ -298,6 +383,105 @@ export default function AdminVendorsPage() {
           </table>
         )}
       </div>
+
+      {/* Modal Xác nhận duyệt / Từ chối / Tạm ngưng & gửi Email thông báo */}
+      {approvalModal && (
+        <div className="modal-backdrop" onClick={() => !submitting && setApprovalModal(null)}>
+          <div className="modal-box" style={{ maxWidth: 520 }} onClick={(e) => e.stopPropagation()}>
+            <h2 style={{ fontSize: 18, fontWeight: 800, marginBottom: 6 }}>
+              {approvalModal.action === 'DA_DUYET'
+                ? 'Xác nhận phê duyệt Đối tác Nhà cung cấp'
+                : approvalModal.action === 'TU_CHOI'
+                ? 'Từ chối đơn đăng ký Đối tác'
+                : 'Tạm ngưng hợp tác Đối tác'}
+            </h2>
+            <p style={{ fontSize: 13.5, color: 'var(--text-muted)', marginBottom: 14 }}>
+              Doanh nghiệp: <strong>{approvalModal.vendor.ten_doanh_nghiep}</strong> (MST:{' '}
+              {approvalModal.vendor.ma_so_thue})
+            </p>
+
+            <div
+              className="alert alert-info"
+              style={{ display: 'flex', alignItems: 'flex-start', gap: 8, fontSize: 13, marginBottom: 14 }}
+            >
+              <Mail size={16} style={{ flexShrink: 0, marginTop: 2 }} />
+              <span>
+                {approvalModal.action === 'DA_DUYET' ? (
+                  <>
+                    Hệ thống sẽ kích hoạt quyền <strong>Nhà cung cấp (VENDOR)</strong> và tự động gửi{' '}
+                    <strong>Email thông báo đã duyệt</strong> đến{' '}
+                    <strong>{approvalModal.vendor.nguoi_dung?.email}</strong>.
+                  </>
+                ) : (
+                  <>
+                    Hệ thống sẽ tự động gửi <strong>Email thông báo kết quả</strong> đến{' '}
+                    <strong>{approvalModal.vendor.nguoi_dung?.email}</strong>.
+                  </>
+                )}
+              </span>
+            </div>
+
+            <form onSubmit={submitApprovalModal} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              {approvalModal.action === 'DA_DUYET' ? (
+                <div className="form-group" style={{ marginBottom: 0 }}>
+                  <label className="label">Tỷ lệ chiết khấu hoa hồng áp dụng (%)</label>
+                  <input
+                    type="number"
+                    min={0}
+                    max={100}
+                    step={0.5}
+                    className="input"
+                    required
+                    value={approvalModal.rate}
+                    onChange={(e) =>
+                      setApprovalModal((prev) => ({ ...prev, rate: e.target.value }))
+                    }
+                  />
+                </div>
+              ) : (
+                <div className="form-group" style={{ marginBottom: 0 }}>
+                  <label className="label">Lý do gửi kèm trong Email (tùy chọn)</label>
+                  <textarea
+                    className="textarea"
+                    rows={3}
+                    placeholder="Ví dụ: Mã số thuế chưa khớp giấy phép kinh doanh, vui lòng bổ sung và gửi lại..."
+                    value={approvalModal.reason}
+                    onChange={(e) =>
+                      setApprovalModal((prev) => ({ ...prev, reason: e.target.value }))
+                    }
+                  />
+                </div>
+              )}
+
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 6 }}>
+                <button
+                  type="button"
+                  className="btn btn-outline"
+                  disabled={submitting}
+                  onClick={() => setApprovalModal(null)}
+                >
+                  Hủy
+                </button>
+                <button
+                  type="submit"
+                  className={
+                    approvalModal.action === 'TU_CHOI' ? 'btn btn-danger' : 'btn btn-primary'
+                  }
+                  disabled={submitting}
+                >
+                  {submitting
+                    ? 'Đang xử lý & gửi email...'
+                    : approvalModal.action === 'DA_DUYET'
+                    ? 'Xác nhận Duyệt & Gửi Email'
+                    : approvalModal.action === 'TU_CHOI'
+                    ? 'Xác nhận Từ chối & Gửi Email'
+                    : 'Xác nhận Tạm ngưng & Gửi Email'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
 
       {/* Modal kiểm duyệt danh sách khách sạn thuộc đối tác (chỉ xem & duyệt/ẩn) */}
       {selectedVendor && (
@@ -333,6 +517,10 @@ export default function AdminVendorsPage() {
                         <td>#{h.id_khachsan}</td>
                         <td>
                           <strong>{h.ten_khachsan}</strong> ({h.hang_sao || '—'}★)
+                          <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 2 }}>
+                            {formatPropertyType(h.loai_hinh)}
+                            {h.cho_phep_dat_theo_gio ? ' · ⏱ Có đặt theo giờ' : ''}
+                          </div>
                         </td>
                         <td>{h.tinh_thanh}</td>
                         <td>

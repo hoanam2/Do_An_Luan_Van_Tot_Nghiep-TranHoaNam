@@ -1,0 +1,226 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model vai_tro {
+  id_vaitro    BigInt       @id @default(autoincrement())
+  ten_vaitro   String       @unique @db.VarChar(50)
+  mo_ta_vaitro String?      @db.VarChar(255)
+  nguoi_dung   nguoi_dung[]
+}
+
+model nguoi_dung {
+  id_nguoidung  BigInt          @id @default(autoincrement())
+  id_vaitro     BigInt
+  ho_ten        String          @db.VarChar(100)
+  email         String          @unique @db.VarChar(150)
+  mat_khau      String          @db.VarChar(255)
+  sdt           String?         @unique @db.VarChar(20)
+  avatar        String?         @db.VarChar(255)
+  trang_thai_tk String          @default("HOAT_DONG") @db.VarChar(30)
+  vai_tro       vai_tro         @relation(fields: [id_vaitro], references: [id_vaitro], onDelete: Restrict)
+  ho_so_ncc     ho_so_ncc?
+  don_dat_phong don_dat_phong[]
+  danh_gia      danh_gia[]
+}
+
+model ho_so_ncc {
+  id_ncc           BigInt      @id @default(autoincrement())
+  id_nguoidung     BigInt      @unique
+  ten_doanh_nghiep String      @db.VarChar(150)
+  ma_so_thue       String      @unique @db.VarChar(50)
+  so_tai_khoan     String      @db.VarChar(100)
+  ty_le_chiet_khau Decimal     @default(10.00) @db.Decimal(5, 2)
+  trang_thai_duyet String      @default("CHO_DUYET") @db.VarChar(30)
+  nguoi_dung       nguoi_dung  @relation(fields: [id_nguoidung], references: [id_nguoidung], onDelete: Cascade)
+  khach_san        khach_san[]
+}
+
+model dia_diem {
+  id_diadiem BigInt      @id @default(autoincrement())
+  tinh_thanh String      @db.VarChar(100)
+  quan_huyen String      @db.VarChar(100)
+  slug       String      @unique @db.VarChar(150)
+  khach_san  khach_san[]
+}
+
+model tien_ich {
+  id_tienich         BigInt               @id @default(autoincrement())
+  ten_tienich        String               @db.VarChar(100)
+  loai_tienich       String               @db.VarChar(50)
+  icon               String?              @db.VarChar(100)
+  khach_san_tien_ich khach_san_tien_ich[]
+}
+
+model khach_san {
+  id_khachsan        BigInt               @id @default(autoincrement())
+  id_ncc             BigInt
+  id_diadiem         BigInt
+  ten_khachsan       String               @db.VarChar(200)
+  dia_chi            String
+  mo_ta              String?
+  hang_sao              Int?                 @db.SmallInt
+  loai_hinh             String               @default("KHACH_SAN") @db.VarChar(30)
+  cho_phep_dat_theo_gio Boolean              @default(false)
+  trang_thai_duyet      String               @default("CHO_DUYET") @db.VarChar(30)
+  embedding          Float[]              @db.Real
+  ho_so_ncc          ho_so_ncc            @relation(fields: [id_ncc], references: [id_ncc], onDelete: Cascade)
+  dia_diem           dia_diem             @relation(fields: [id_diadiem], references: [id_diadiem], onDelete: Restrict)
+  khach_san_tien_ich khach_san_tien_ich[]
+  loai_phong         loai_phong[]
+  dich_vu            dich_vu[]
+  khuyen_mai         khuyen_mai[]
+  don_dat_phong      don_dat_phong[]
+  danh_gia           danh_gia[]
+}
+
+model khach_san_tien_ich {
+  id_khachsan BigInt
+  id_tienich  BigInt
+  khach_san   khach_san @relation(fields: [id_khachsan], references: [id_khachsan], onDelete: Cascade)
+  tien_ich    tien_ich  @relation(fields: [id_tienich], references: [id_tienich], onDelete: Cascade)
+
+  @@id([id_khachsan, id_tienich])
+}
+
+model loai_phong {
+  id_loaiphong  BigInt    @id @default(autoincrement())
+  id_khachsan   BigInt
+  ten_loaiphong String    @db.VarChar(150)
+  suc_chua      Int
+  gia_moi_dem   Decimal   @db.Decimal(12, 2)
+  gia_theo_gio  Decimal?  @db.Decimal(12, 2)
+  dien_tich     Float?
+  mo_ta_lp      String?
+  khach_san     khach_san @relation(fields: [id_khachsan], references: [id_khachsan], onDelete: Cascade)
+  phong         phong[]
+}
+
+model phong {
+  id_phong           BigInt               @id @default(autoincrement())
+  id_loaiphong       BigInt
+  so_phong           String               @db.VarChar(20)
+  tang               Int?
+  trang_thai_phong   String               @default("TRONG") @db.VarChar(30)
+  ghi_chu            String?              @db.VarChar(255)
+  loai_phong         loai_phong           @relation(fields: [id_loaiphong], references: [id_loaiphong], onDelete: Cascade)
+  chi_tiet_dat_phong chi_tiet_dat_phong[]
+}
+
+model dich_vu {
+  id_dichvu        BigInt             @id @default(autoincrement())
+  id_khachsan      BigInt
+  ten_dichvu       String             @db.VarChar(150)
+  gia_dichvu       Decimal            @db.Decimal(12, 2)
+  don_vi_tinh      String             @db.VarChar(50)
+  khach_san        khach_san          @relation(fields: [id_khachsan], references: [id_khachsan], onDelete: Cascade)
+  chi_tiet_dich_vu chi_tiet_dich_vu[]
+}
+
+model khuyen_mai {
+  id_khuyenmai  BigInt          @id @default(autoincrement())
+  ma_voucher    String          @unique @db.VarChar(50)
+  loai_giamgia  String          @db.VarChar(30)
+  gia_tri_giam  Decimal         @db.Decimal(12, 2)
+  ngay_batdau   DateTime        @db.Timestamptz(6)
+  ngay_ketthuc  DateTime        @db.Timestamptz(6)
+  id_khachsan   BigInt?
+  khach_san     khach_san?      @relation(fields: [id_khachsan], references: [id_khachsan], onDelete: Cascade)
+  don_dat_phong don_dat_phong[]
+}
+
+model su_kien_dac_quyen {
+  id_sukien      BigInt   @id @default(autoincrement())
+  tieu_de        String   @db.VarChar(200)
+  mo_ta          String
+  doi_tuong      String   @default("TAT_CA") @db.VarChar(60)
+  dac_quyen      String   @db.VarChar(255)
+  ma_voucher_kem String?  @db.VarChar(50)
+  ngay_batdau    DateTime @db.Timestamptz(6)
+  ngay_ketthuc   DateTime @db.Timestamptz(6)
+  trang_thai     String   @default("DANG_DIEN_RA") @db.VarChar(30)
+  ngay_tao       DateTime @default(now()) @db.Timestamptz(6)
+}
+
+model don_dat_phong {
+  id_dondat          BigInt               @id @default(autoincrement())
+  id_nguoidung       BigInt
+  id_khachsan        BigInt
+  id_khuyenmai       BigInt?
+  ngay_nhan_phong    DateTime             @db.Date
+  ngay_tra_phong     DateTime             @db.Date
+  loai_dat_phong     String               @default("THEO_DEM") @db.VarChar(20)
+  gio_nhan_phong     String?              @db.VarChar(5)
+  gio_tra_phong      String?              @db.VarChar(5)
+  so_gio             Int?
+  tong_tien          Decimal              @db.Decimal(12, 2)
+  phi_hoa_hong       Decimal              @default(0) @db.Decimal(12, 2)
+  trang_thai_don     String               @default("CHO_XAC_NHAN") @db.VarChar(30)
+  nguoi_dung         nguoi_dung           @relation(fields: [id_nguoidung], references: [id_nguoidung], onDelete: Restrict)
+  khach_san          khach_san            @relation(fields: [id_khachsan], references: [id_khachsan], onDelete: Restrict)
+  khuyen_mai         khuyen_mai?          @relation(fields: [id_khuyenmai], references: [id_khuyenmai], onDelete: SetNull)
+  chi_tiet_dat_phong chi_tiet_dat_phong[]
+  chi_tiet_dich_vu   chi_tiet_dich_vu[]
+  thanh_toan         thanh_toan[]
+}
+
+model chi_tiet_dat_phong {
+  id_dondat     BigInt
+  id_phong      BigInt
+  don_gia       Decimal       @db.Decimal(12, 2)
+  so_dem        Int
+  thanh_tien    Decimal       @db.Decimal(12, 2)
+  don_dat_phong don_dat_phong @relation(fields: [id_dondat], references: [id_dondat], onDelete: Cascade)
+  phong         phong         @relation(fields: [id_phong], references: [id_phong], onDelete: Restrict)
+
+  @@id([id_dondat, id_phong])
+}
+
+model chi_tiet_dich_vu {
+  id_dondat     BigInt
+  id_dichvu     BigInt
+  so_luong      Int
+  don_gia       Decimal       @db.Decimal(12, 2)
+  don_dat_phong don_dat_phong @relation(fields: [id_dondat], references: [id_dondat], onDelete: Cascade)
+  dich_vu       dich_vu       @relation(fields: [id_dichvu], references: [id_dichvu], onDelete: Restrict)
+
+  @@id([id_dondat, id_dichvu])
+}
+
+model thanh_toan {
+  id_thanhtoan  BigInt        @id @default(autoincrement())
+  id_dondat     BigInt
+  phuong_thuc   String        @db.VarChar(50)
+  so_tien       Decimal       @db.Decimal(12, 2)
+  ma_giao_dich  String?       @db.VarChar(100)
+  trang_thai_tt String        @default("CHO_THANH_TOAN") @db.VarChar(30)
+  don_dat_phong don_dat_phong @relation(fields: [id_dondat], references: [id_dondat], onDelete: Cascade)
+  hoa_don       hoa_don?
+}
+
+model hoa_don {
+  id_hoadon     BigInt     @id @default(autoincrement())
+  id_thanhtoan  BigInt     @unique
+  ma_so_thue    String     @db.VarChar(50)
+  ten_cong_ty   String     @db.VarChar(200)
+  email_nhan_hd String     @db.VarChar(150)
+  ngay_xuat     DateTime   @default(now()) @db.Timestamptz(6)
+  thanh_toan    thanh_toan @relation(fields: [id_thanhtoan], references: [id_thanhtoan], onDelete: Cascade)
+}
+
+model danh_gia {
+  id_danhgia       BigInt     @id @default(autoincrement())
+  id_nguoidung     BigInt
+  id_khachsan      BigInt
+  so_sao           Int        @db.SmallInt
+  noi_dung         String?
+  phan_hoi_ncc     String?
+  trang_thai_duyet String     @default("HIEN_THI") @db.VarChar(30)
+  nguoi_dung       nguoi_dung @relation(fields: [id_nguoidung], references: [id_nguoidung], onDelete: Cascade)
+  khach_san        khach_san  @relation(fields: [id_khachsan], references: [id_khachsan], onDelete: Cascade)
+}

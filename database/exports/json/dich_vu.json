@@ -89,5 +89,173 @@
     "ten_dichvu": "Ăn sáng tự chọn",
     "gia_dichvu": "120000.00",
     "don_vi_tinh": "Khách"
+  },
+  {
+    "id_dichvu": "14",
+    "id_khachsan": "8",
+    "ten_dichvu": "Combo Bắp nước xem phim tại phòng",
+    "gia_dichvu": "85000.00",
+    "don_vi_tinh": "Combo"
+  },
+  {
+    "id_dichvu": "15",
+    "id_khachsan": "8",
+    "ten_dichvu": "Trang trí nến & hoa cặp đôi",
+    "gia_dichvu": "180000.00",
+    "don_vi_tinh": "Lần"
+  },
+  {
+    "id_dichvu": "16",
+    "id_khachsan": "9",
+    "ten_dichvu": "Xe đưa tiễn sân bay Tân Sơn Nhất",
+    "gia_dichvu": "120000.00",
+    "don_vi_tinh": "Lượt"
+  },
+  {
+    "id_dichvu": "17",
+    "id_khachsan": "9",
+    "ten_dichvu": "Giặt ủi lấy nhanh 3 giờ",
+    "gia_dichvu": "90000.00",
+    "don_vi_tinh": "Kg"
+  },
+  {
+    "id_dichvu": "18",
+    "id_khachsan": "10",
+    "ten_dichvu": "Bộ gia vị & dụng cụ nấu ăn cao cấp",
+    "gia_dichvu": "60000.00",
+    "don_vi_tinh": "Bộ"
+  },
+  {
+    "id_dichvu": "19",
+    "id_khachsan": "10",
+    "ten_dichvu": "Phụ thu thú cưng nhỏ",
+    "gia_dichvu": "150000.00",
+    "don_vi_tinh": "Đêm"
+  },
+  {
+    "id_dichvu": "20",
+    "id_khachsan": "11",
+    "ten_dichvu": "Set tiệc nướng BBQ sân vườn (6 người)",
+    "gia_dichvu": "1450000.00",
+    "don_vi_tinh": "Set"
+  },
+  {
+    "id_dichvu": "21",
+    "id_khachsan": "11",
+    "ten_dichvu": "Bữa sáng nổi tại hồ bơi (Floating Breakfast)",
+    "gia_dichvu": "480000.00",
+    "don_vi_tinh": "Set"
+  },
+  {
+    "id_dichvu": "22",
+    "id_khachsan": "12",
+    "ten_dichvu": "Trà chiều kiểu Pháp cho 2 người",
+    "gia_dichvu": "320000.00",
+    "don_vi_tinh": "Set"
+  },
+  {
+    "id_dichvu": "23",
+    "id_khachsan": "12",
+    "ten_dichvu": "Massage tinh dầu thư giãn 60 phút",
+    "gia_dichvu": "450000.00",
+    "don_vi_tinh": "Người"
+  },
+  {
+    "id_dichvu": "24",
+    "id_khachsan": "13",
+    "ten_dichvu": "Dọn phòng tăng cường theo yêu cầu",
+    "gia_dichvu": "150000.00",
+    "don_vi_tinh": "Lần"
+  },
+  {
+    "id_dichvu": "25",
+    "id_khachsan": "13",
+    "ten_dichvu": "Thuê xe đạp dạo Phú Mỹ Hưng",
+    "gia_dichvu": "80000.00",
+    "don_vi_tinh": "Ngày"
+  },
+  {
+    "id_dichvu": "26",
+    "id_khachsan": "14",
+    "ten_dichvu": "Buffet tối Hải sản Tầng thượng",
+    "gia_dichvu": "890000.00",
+    "don_vi_tinh": "Người"
+  },
+  {
+    "id_dichvu": "27",
+    "id_khachsan": "14",
+    "ten_dichvu": "Đưa đón sân bay xe Mercedes E-Class",
+    "gia_dichvu": "650000.00",
+    "don_vi_tinh": "Lượt"
+  },
+  {
+    "id_dichvu": "28",
+    "id_khachsan": "15",
+    "ten_dichvu": "Thuê phòng họp nhỏ (tối đa 10 người)",
+    "gia_dichvu": "500000.00",
+    "don_vi_tinh": "Giờ"
+  },
+  {
+    "id_dichvu": "29",
+    "id_khachsan": "15",
+    "ten_dichvu": "Đưa đón sân bay Tân Sơn Nhất (4 chỗ)",
+    "gia_dichvu": "180000.00",
+    "don_vi_tinh": "Lượt"
+  },
+  {
+    "id_dichvu": "30",
+    "id_khachsan": "16",
+    "ten_dichvu": "Rượu vang đỏ & Trái cây lãng mạn",
+    "gia_dichvu": "350000.00",
+    "don_vi_tinh": "Set"
+  },
+  {
+    "id_dichvu": "31",
+    "id_khachsan": "16",
+    "ten_dichvu": "Trang trí bong bóng & hoa hồng sinh nhật",
+    "gia_dichvu": "290000.00",
+    "don_vi_tinh": "Gói"
+  },
+  {
+    "id_dichvu": "32",
+    "id_khachsan": "17",
+    "ten_dichvu": "Liệu trình Spa thảo mộc 90 phút",
+    "gia_dichvu": "750000.00",
+    "don_vi_tinh": "Người"
+  },
+  {
+    "id_dichvu": "33",
+    "id_khachsan": "17",
+    "ten_dichvu": "Du thuyền cano ngắm hoàng hôn sông Sài Gòn",
+    "gia_dichvu": "1200000.00",
+    "don_vi_tinh": "Chuyến"
+  },
+  {
+    "id_dichvu": "34",
+    "id_khachsan": "18",
+    "ten_dichvu": "Buffet sáng tiêu chuẩn quốc tế",
+    "gia_dichvu": "220000.00",
+    "don_vi_tinh": "Người"
+  },
+  {
+    "id_dichvu": "35",
+    "id_khachsan": "18",
+    "ten_dichvu": "In ấn & hỗ trợ tài liệu hội nghị",
+    "gia_dichvu": "100000.00",
+    "don_vi_tinh": "Gói"
+  },
+  {
+    "id_dichvu": "36",
+    "id_khachsan": "19",
+    "ten_dichvu": "Cocktail Rooftop Bar cho 2 người",
+    "gia_dichvu": "280000.00",
+    "don_vi_tinh": "Set"
+  },
+  {
+    "id_dichvu": "37",
+    "id_khachsan": "19",
+    "ten_dichvu": "Bữa sáng phục vụ tại phòng",
+    "gia_dichvu": "190000.00",
+    "don_vi_tinh": "Người"
   }
 ]

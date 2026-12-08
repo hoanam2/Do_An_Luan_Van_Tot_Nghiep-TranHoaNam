@@ -1,8 +1,27 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { BarChart3, Building2, CheckCircle2, ShieldCheck, Sparkles, TrendingUp } from 'lucide-react';
+import {
+  AlertTriangle,
+  BarChart3,
+  Building2,
+  Check,
+  CheckCircle2,
+  ShieldCheck,
+  Sparkles,
+  TrendingUp,
+  X,
+} from 'lucide-react';
 import apiClient, { getErrorMessage } from '../api/client';
 import { useAuth } from '../context/AuthContext';
+import PasswordInput from '../components/PasswordInput';
+import {
+  OTP_REGEX,
+  TAX_CODE_REGEX,
+  getPasswordChecks,
+  validateEmailAddress,
+  validateFullName,
+  validatePasswordStrength,
+} from '../utils/validation';
 
 const PENDING_PARTNER_OTP_KEY = 'staywithus_pending_otp_partner';
 
@@ -34,31 +53,136 @@ export default function PartnerRegisterPage() {
     ho_ten: user?.ho_ten || savedPending?.ho_ten || '',
     email: user?.email || savedPending?.email || '',
     mat_khau: '',
-    sdt: user?.sdt || savedPending?.sdt || '',
+    xac_nhan_mat_khau: '',
     ten_doanh_nghiep: '',
     ma_so_thue: '',
     so_tai_khoan: '',
   });
+  const [fieldErrors, setFieldErrors] = useState({});
   const [otp, setOtp] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [info, setInfo] = useState(
     !isLoggedInUser && savedPending
-      ? `Phiên xác thực OTP cho ${savedPending.email} vẫn đang được giữ. Hãy nhập mã OTP 6 số bạn nhận được.`
+      ? `Phiên xác thực OTP cho ${savedPending.email} vẫn đang được giữ. Hãy nhập mã OTP 6 số bạn nhận được qua Email.`
       : ''
   );
 
+  const passwordChecks = getPasswordChecks(form.mat_khau);
+
+  const updateField = (key, value) => {
+    setForm((prev) => ({ ...prev, [key]: value }));
+    if (key === 'ho_ten') {
+      const msg = String(value).trim() ? validateFullName(value, 'Họ tên người đại diện') : '';
+      setFieldErrors((prev) => ({ ...prev, ho_ten: msg }));
+      return;
+    }
+    if (key === 'email') {
+      const msg = String(value).trim() ? validateEmailAddress(value, 'Email quản trị đối tác') : '';
+      setFieldErrors((prev) => ({ ...prev, email: msg }));
+      return;
+    }
+    if (fieldErrors[key]) {
+      setFieldErrors((prev) => ({ ...prev, [key]: '' }));
+    }
+  };
+
+  const validatePartnerForm = () => {
+    const errs = {};
+    const missing = [];
+
+    if (!isLoggedInUser) {
+      const name = form.ho_ten.trim();
+      const email = form.email.trim();
+
+      if (!name) {
+        missing.push('Họ tên người đại diện');
+        errs.ho_ten = 'Thiếu họ tên người đại diện';
+      } else {
+        const nameErr = validateFullName(name, 'Họ tên người đại diện');
+        if (nameErr) errs.ho_ten = nameErr;
+      }
+
+      if (!email) {
+        missing.push('Email quản trị đối tác');
+        errs.email = 'Thiếu email quản trị đối tác';
+      } else {
+        const emailErr = validateEmailAddress(email, 'Email quản trị đối tác');
+        if (emailErr) errs.email = emailErr;
+      }
+
+      if (!form.mat_khau) {
+        missing.push('Mật khẩu');
+        errs.mat_khau = 'Thiếu mật khẩu';
+      } else {
+        const pwErr = validatePasswordStrength(form.mat_khau);
+        if (pwErr) errs.mat_khau = pwErr;
+      }
+
+      if (!form.xac_nhan_mat_khau) {
+        missing.push('Xác nhận mật khẩu');
+        errs.xac_nhan_mat_khau = 'Vui lòng nhập lại mật khẩu để xác nhận';
+      } else if (form.xac_nhan_mat_khau !== form.mat_khau) {
+        errs.xac_nhan_mat_khau = 'Mật khẩu xác nhận không khớp';
+      }
+    }
+
+    const biz = form.ten_doanh_nghiep.trim();
+    const tax = form.ma_so_thue.trim();
+    const bank = form.so_tai_khoan.trim();
+
+    if (!biz) {
+      missing.push('Tên doanh nghiệp');
+      errs.ten_doanh_nghiep = 'Thiếu tên doanh nghiệp';
+    } else if (biz.length < 2 || biz.length > 150) {
+      errs.ten_doanh_nghiep = 'Tên doanh nghiệp phải từ 2 đến 150 ký tự';
+    }
+
+    if (!tax) {
+      missing.push('Mã số thuế');
+      errs.ma_so_thue = 'Thiếu mã số thuế';
+    } else if (!TAX_CODE_REGEX.test(tax)) {
+      errs.ma_so_thue = 'Mã số thuế không hợp lệ (gồm 10 chữ số, hoặc 10 chữ số kèm "-XXX")';
+    }
+
+    if (!bank) {
+      missing.push('Số tài khoản ngân hàng');
+      errs.so_tai_khoan = 'Thiếu số tài khoản ngân hàng';
+    } else if (bank.length < 6 || bank.length > 100) {
+      errs.so_tai_khoan = 'Số tài khoản ngân hàng phải từ 6 đến 100 ký tự';
+    }
+
+    setFieldErrors(errs);
+
+    if (Object.keys(errs).length > 0) {
+      if (missing.length > 0) {
+        setError(
+          `Bạn đã nhập thiếu thông tin (${missing.join(', ')}). Vui lòng nhập đầy đủ và thử lại.`
+        );
+      } else if (Object.keys(errs).length === 1) {
+        setError(`${Object.values(errs)[0]}. Vui lòng kiểm tra và nhập lại.`);
+      } else {
+        setError('Thông tin chưa hợp lệ. Vui lòng kiểm tra các ô báo đỏ và nhập lại.');
+      }
+      return false;
+    }
+
+    return true;
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true);
     setError('');
     setInfo('');
+    if (!validatePartnerForm()) return;
+
+    setLoading(true);
     try {
       if (isLoggedInUser) {
         const res = await apiClient.post('/vendors/register', {
-          ten_doanh_nghiep: form.ten_doanh_nghiep,
-          ma_so_thue: form.ma_so_thue,
-          so_tai_khoan: form.so_tai_khoan,
+          ten_doanh_nghiep: form.ten_doanh_nghiep.trim(),
+          ma_so_thue: form.ma_so_thue.trim(),
+          so_tai_khoan: form.so_tai_khoan.trim(),
         });
         await refreshProfile();
         setInfo(
@@ -67,7 +191,13 @@ export default function PartnerRegisterPage() {
         );
       } else {
         const res = await apiClient.post('/auth/register', {
-          ...form,
+          ho_ten: form.ho_ten.trim(),
+          email: form.email.trim(),
+          mat_khau: form.mat_khau,
+          xac_nhan_mat_khau: form.xac_nhan_mat_khau,
+          ten_doanh_nghiep: form.ten_doanh_nghiep.trim(),
+          ma_so_thue: form.ma_so_thue.trim(),
+          so_tai_khoan: form.so_tai_khoan.trim(),
           vai_tro: 'VENDOR',
         });
         try {
@@ -75,7 +205,6 @@ export default function PartnerRegisterPage() {
             PENDING_PARTNER_OTP_KEY,
             JSON.stringify({
               email: form.email.trim(),
-              sdt: form.sdt.trim(),
               ho_ten: form.ho_ten.trim(),
               expiresAt: Date.now() + 10 * 60 * 1000,
             })
@@ -95,11 +224,17 @@ export default function PartnerRegisterPage() {
 
   const handleVerifyOtp = async (e) => {
     e.preventDefault();
-    setLoading(true);
     setError('');
+    if (!OTP_REGEX.test(otp.trim())) {
+      setFieldErrors({ otp: 'Mã OTP phải gồm đúng 6 chữ số' });
+      setError('Mã OTP không đúng định dạng (phải gồm đúng 6 chữ số). Vui lòng nhập lại.');
+      return;
+    }
+    setFieldErrors({});
+    setLoading(true);
     try {
       const res = await apiClient.post('/auth/verify-otp', {
-        email: form.email,
+        email: form.email.trim(),
         otp: otp.trim(),
       });
       localStorage.removeItem(PENDING_PARTNER_OTP_KEY);
@@ -228,7 +363,12 @@ export default function PartnerRegisterPage() {
                 : 'Điền thông tin doanh nghiệp / khách sạn. Hồ sơ sẽ được quản trị viên duyệt nhanh chóng.'}
             </p>
 
-            {error && <div className="alert alert-error">{error}</div>}
+            {error && (
+              <div className="alert alert-error" style={{ display: 'flex', gap: 8, alignItems: 'flex-start' }}>
+                <AlertTriangle size={18} style={{ flexShrink: 0, marginTop: 2 }} />
+                <span>{error}</span>
+              </div>
+            )}
             {info && <div className="alert alert-success">{info}</div>}
 
             {user && (user.vai_tro === 'VENDOR' || user.vai_tro === 'ADMIN') ? (
@@ -242,82 +382,119 @@ export default function PartnerRegisterPage() {
                 </Link>
               </div>
             ) : step === 1 ? (
-              <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              <form noValidate onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                 {!isLoggedInUser && (
                   <>
                     <div className="field">
-                      <label>Họ tên người đại diện</label>
+                      <label>Họ tên người đại diện *</label>
                       <input
-                        className="input"
-                        required
+                        className={`input ${fieldErrors.ho_ten ? 'input-error' : ''}`}
                         placeholder="Nguyễn Văn A"
                         value={form.ho_ten}
-                        onChange={(e) => setForm({ ...form, ho_ten: e.target.value })}
+                        onChange={(e) => updateField('ho_ten', e.target.value)}
                       />
+                      {fieldErrors.ho_ten && <span className="field-err-msg">{fieldErrors.ho_ten}</span>}
                     </div>
                     <div className="field">
-                      <label>Email quản trị đối tác</label>
+                      <label>Email quản trị đối tác *</label>
                       <input
                         type="email"
-                        className="input"
-                        required
+                        className={`input ${fieldErrors.email ? 'input-error' : ''}`}
                         placeholder="partner@hotel.vn"
                         value={form.email}
-                        onChange={(e) => setForm({ ...form, email: e.target.value })}
+                        onChange={(e) => updateField('email', e.target.value)}
                       />
+                      {fieldErrors.email && <span className="field-err-msg">{fieldErrors.email}</span>}
                     </div>
                     <div className="field">
-                      <label>Số điện thoại liên hệ</label>
-                      <input
-                        className="input"
-                        placeholder="090xxxxxxx"
-                        value={form.sdt}
-                        onChange={(e) => setForm({ ...form, sdt: e.target.value })}
-                      />
-                    </div>
-                    <div className="field">
-                      <label>Mật khẩu (tối thiểu 6 ký tự)</label>
-                      <input
-                        type="password"
-                        className="input"
-                        required
-                        minLength={6}
+                      <label>Mật khẩu *</label>
+                      <PasswordInput
+                        className={`input ${fieldErrors.mat_khau ? 'input-error' : ''}`}
+                        autoComplete="new-password"
+                        placeholder="VD: Partner@2026"
                         value={form.mat_khau}
-                        onChange={(e) => setForm({ ...form, mat_khau: e.target.value })}
+                        onChange={(e) => updateField('mat_khau', e.target.value)}
                       />
+                      {fieldErrors.mat_khau && <span className="field-err-msg">{fieldErrors.mat_khau}</span>}
+                      <div
+                        style={{
+                          marginTop: 6,
+                          padding: '8px 10px',
+                          borderRadius: 8,
+                          background: '#f8fafc',
+                          border: '1px solid #e2e8f0',
+                          display: 'grid',
+                          gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))',
+                          gap: '4px 10px',
+                          fontSize: 12,
+                        }}
+                      >
+                        {passwordChecks.map((rule) => (
+                          <div
+                            key={rule.key}
+                            style={{
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: 5,
+                              color: rule.passed ? '#0f766e' : '#64748b',
+                              fontWeight: rule.passed ? 600 : 400,
+                            }}
+                          >
+                            {rule.passed ? <Check size={13} /> : <X size={13} />}
+                            <span>{rule.label}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="field">
+                      <label>Xác nhận mật khẩu *</label>
+                      <PasswordInput
+                        className={`input ${fieldErrors.xac_nhan_mat_khau ? 'input-error' : ''}`}
+                        autoComplete="new-password"
+                        placeholder="Nhập lại mật khẩu"
+                        value={form.xac_nhan_mat_khau}
+                        onChange={(e) => updateField('xac_nhan_mat_khau', e.target.value)}
+                      />
+                      {fieldErrors.xac_nhan_mat_khau && (
+                        <span className="field-err-msg">{fieldErrors.xac_nhan_mat_khau}</span>
+                      )}
                     </div>
                   </>
                 )}
 
                 <div className="field">
-                  <label>Tên doanh nghiệp / Chuỗi khách sạn</label>
+                  <label>Tên doanh nghiệp / Chuỗi khách sạn *</label>
                   <input
-                    className="input"
-                    required
+                    className={`input ${fieldErrors.ten_doanh_nghiep ? 'input-error' : ''}`}
                     placeholder="Công ty TNHH Khách sạn Biển Xanh"
                     value={form.ten_doanh_nghiep}
-                    onChange={(e) => setForm({ ...form, ten_doanh_nghiep: e.target.value })}
+                    onChange={(e) => updateField('ten_doanh_nghiep', e.target.value)}
                   />
+                  {fieldErrors.ten_doanh_nghiep && (
+                    <span className="field-err-msg">{fieldErrors.ten_doanh_nghiep}</span>
+                  )}
                 </div>
                 <div className="field">
-                  <label>Mã số thuế doanh nghiệp</label>
+                  <label>Mã số thuế doanh nghiệp *</label>
                   <input
-                    className="input"
-                    required
+                    className={`input ${fieldErrors.ma_so_thue ? 'input-error' : ''}`}
                     placeholder="031xxxxxxx"
                     value={form.ma_so_thue}
-                    onChange={(e) => setForm({ ...form, ma_so_thue: e.target.value })}
+                    onChange={(e) => updateField('ma_so_thue', e.target.value)}
                   />
+                  {fieldErrors.ma_so_thue && <span className="field-err-msg">{fieldErrors.ma_so_thue}</span>}
                 </div>
                 <div className="field">
-                  <label>Số tài khoản ngân hàng nhận đối soát</label>
+                  <label>Số tài khoản ngân hàng nhận đối soát *</label>
                   <input
-                    className="input"
-                    required
+                    className={`input ${fieldErrors.so_tai_khoan ? 'input-error' : ''}`}
                     placeholder="VCB - 0071000xxxxxx"
                     value={form.so_tai_khoan}
-                    onChange={(e) => setForm({ ...form, so_tai_khoan: e.target.value })}
+                    onChange={(e) => updateField('so_tai_khoan', e.target.value)}
                   />
+                  {fieldErrors.so_tai_khoan && (
+                    <span className="field-err-msg">{fieldErrors.so_tai_khoan}</span>
+                  )}
                 </div>
 
                 <button className="btn btn-primary" type="submit" disabled={loading} style={{ marginTop: 6 }}>
@@ -329,18 +506,21 @@ export default function PartnerRegisterPage() {
                 </button>
               </form>
             ) : (
-              <form onSubmit={handleVerifyOtp} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+              <form noValidate onSubmit={handleVerifyOtp} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                 <div className="field">
                   <label>Mã OTP 6 chữ số</label>
                   <input
-                    className="input"
-                    required
+                    className={`input ${fieldErrors.otp ? 'input-error' : ''}`}
                     maxLength={6}
                     placeholder="123456"
                     style={{ fontSize: 22, letterSpacing: 6, textAlign: 'center', fontWeight: 800 }}
                     value={otp}
-                    onChange={(e) => setOtp(e.target.value)}
+                    onChange={(e) => {
+                      setOtp(e.target.value);
+                      if (fieldErrors.otp) setFieldErrors((prev) => ({ ...prev, otp: '' }));
+                    }}
                   />
+                  {fieldErrors.otp && <span className="field-err-msg">{fieldErrors.otp}</span>}
                 </div>
                 <button className="btn btn-primary" type="submit" disabled={loading}>
                   {loading ? 'Đang xác thực...' : 'Xác thực & Hoàn tất đăng ký Đối tác'}

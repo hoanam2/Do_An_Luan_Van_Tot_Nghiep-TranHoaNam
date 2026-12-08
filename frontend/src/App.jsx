@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { LocationProvider } from './context/LocationContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import AiChatWidget from './components/AiChatWidget';
@@ -7,6 +8,7 @@ import HomePage from './pages/HomePage';
 import HotelDetailPage from './pages/HotelDetailPage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
+import ForgotPasswordPage from './pages/ForgotPasswordPage';
 import PartnerRegisterPage from './pages/PartnerRegisterPage';
 import FlashSalePage from './pages/FlashSalePage';
 import PromotionsPage from './pages/PromotionsPage';
@@ -17,6 +19,7 @@ import MyVouchersPage from './pages/MyVouchersPage';
 import VendorDashboardPage from './pages/VendorDashboardPage';
 import AdminDashboardPage from './pages/AdminDashboardPage';
 import AdminVendorsPage from './pages/AdminVendorsPage';
+import ProfilePage from './pages/ProfilePage';
 
 function ProtectedRoute({ children, roles = [] }) {
   const { user, loading } = useAuth();
@@ -33,7 +36,8 @@ function ProtectedRoute({ children, roles = [] }) {
 export default function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
+      <LocationProvider>
+        <BrowserRouter>
         <div className="app-shell">
           <Navbar />
           <main className="app-main">
@@ -46,6 +50,7 @@ export default function App() {
               <Route path="/partner" element={<PartnerRegisterPage />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/register" element={<RegisterPage />} />
+              <Route path="/forgot-password" element={<ForgotPasswordPage />} />
               <Route
                 path="/checkout"
                 element={
@@ -94,13 +99,22 @@ export default function App() {
                   </ProtectedRoute>
                 }
               />
+              <Route
+                path="/profile"
+                element={
+                  <ProtectedRoute roles={['USER', 'VENDOR', 'ADMIN']}>
+                    <ProfilePage />
+                  </ProtectedRoute>
+                }
+              />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </main>
           <Footer />
           <AiChatWidget />
         </div>
-      </BrowserRouter>
+        </BrowserRouter>
+      </LocationProvider>
     </AuthProvider>
   );
 }

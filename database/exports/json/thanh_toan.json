@@ -29,7 +29,7 @@
     "phuong_thuc": "VNPAY",
     "so_tien": "2200000.00",
     "ma_giao_dich": "VNPA-1795239081456-D76D92",
-    "trang_thai_tt": "DA_THANH_TOAN"
+    "trang_thai_tt": "DA_HOAN_TIEN"
   },
   {
     "id_thanhtoan": "5",
@@ -46,5 +46,13 @@
     "so_tien": "25850000.00",
     "ma_giao_dich": "TIEN-1795243770807-D32385",
     "trang_thai_tt": "CHO_THANH_TOAN"
+  },
+  {
+    "id_thanhtoan": "7",
+    "id_dondat": "6",
+    "phuong_thuc": "MOMO",
+    "so_tien": "162000.00",
+    "ma_giao_dich": "MOMO-1796719000041-1C60B8",
+    "trang_thai_tt": "DA_THANH_TOAN"
   }
 ]

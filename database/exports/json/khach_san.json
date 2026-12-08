@@ -8,7 +8,9 @@
     "mo_ta": "Khu nghỉ dưỡng 5 sao sang trọng nằm trực diện bãi biển Mỹ Khê với hồ bơi vô cực hướng biển, spa cao cấp và nhà hàng buffet quốc tế. Lý tưởng cho cặp đôi nghỉ dưỡng và gia đình.",
     "hang_sao": 5,
     "trang_thai_duyet": "DA_DUYET",
-    "embedding": null
+    "embedding": null,
+    "cho_phep_dat_theo_gio": false,
+    "loai_hinh": "RESORT"
   },
   {
     "id_khachsan": "2",
@@ -19,7 +21,9 @@
     "mo_ta": "Khách sạn 4 sao phong cách hiện đại ngay trung tâm Quận 1, cách chợ Bến Thành 3 phút đi bộ. Có phòng họp chuyên nghiệp, quầy bar tầng thượng ngắm toàn cảnh thành phố.",
     "hang_sao": 4,
     "trang_thai_duyet": "DA_DUYET",
-    "embedding": null
+    "embedding": null,
+    "cho_phep_dat_theo_gio": false,
+    "loai_hinh": "BOUTIQUE"
   },
   {
     "id_khachsan": "3",
@@ -30,7 +34,9 @@
     "mo_ta": "Biệt thự nghỉ dưỡng 4 sao ẩn mình giữa rừng thông yên tĩnh, không khí se lạnh, thiết kế gỗ ấm cúng lãng mạn cực kỳ phù hợp cho cặp đôi, gia đình nhỏ và thân thiện với thú cưng.",
     "hang_sao": 4,
     "trang_thai_duyet": "DA_DUYET",
-    "embedding": null
+    "embedding": null,
+    "cho_phep_dat_theo_gio": false,
+    "loai_hinh": "VILLA"
   },
   {
     "id_khachsan": "4",
@@ -41,7 +47,9 @@
     "mo_ta": "Thiên đường nghỉ dưỡng 5 sao bên bờ biển Phú Quốc với bãi cát trắng riêng, hồ bơi vô cực ngắm hoàng hôn tuyệt đẹp, spa thảo mộc và khu vui chơi trẻ em.",
     "hang_sao": 5,
     "trang_thai_duyet": "DA_DUYET",
-    "embedding": null
+    "embedding": null,
+    "cho_phep_dat_theo_gio": false,
+    "loai_hinh": "RESORT"
   },
   {
     "id_khachsan": "5",
@@ -52,7 +60,9 @@
     "mo_ta": "Khách sạn 4 sao mang phong cách Đông Dương tinh tế giữa lòng phố cổ Hà Nội, cách Hồ Hoàn Kiếm chỉ 200m, thuận tiện khám phá ẩm thực và văn hóa thủ đô.",
     "hang_sao": 4,
     "trang_thai_duyet": "DA_DUYET",
-    "embedding": null
+    "embedding": null,
+    "cho_phep_dat_theo_gio": false,
+    "loai_hinh": "KHACH_SAN"
   },
   {
     "id_khachsan": "6",
@@ -63,6 +73,177 @@
     "mo_ta": "Khách sạn 3 sao giá tốt ngay mặt tiền đường biển Trần Phú, phòng sạch sẽ sáng sủa, có hồ bơi ngoài trời và nhân viên thân thiện. Phù hợp du lịch tiết kiệm cùng bạn bè, gia đình.",
     "hang_sao": 3,
     "trang_thai_duyet": "DA_DUYET",
-    "embedding": null
+    "embedding": null,
+    "cho_phep_dat_theo_gio": true,
+    "loai_hinh": "KHACH_SAN_MINI"
+  },
+  {
+    "id_khachsan": "7",
+    "id_ncc": "4",
+    "id_diadiem": "1",
+    "ten_khachsan": "Cozy Corner Mini Hotel Quận 1",
+    "dia_chi": "45/12 Bùi Thị Xuân, Phường Phạm Ngũ Lão, Quận 1, TP. Hồ Chí Minh",
+    "mo_ta": "Khách sạn mini 2 sao sạch sẽ, riêng tư ngay trung tâm Quận 1. Hỗ trợ thuê linh hoạt theo các mốc giờ (2 giờ, 3 giờ, 4 giờ, 6 giờ) lẫn thuê qua đêm với mức giá tiết kiệm, lễ tân hỗ trợ 24/7.",
+    "hang_sao": 2,
+    "trang_thai_duyet": "DA_DUYET",
+    "embedding": null,
+    "cho_phep_dat_theo_gio": true,
+    "loai_hinh": "KHACH_SAN_MINI"
+  },
+  {
+    "id_khachsan": "8",
+    "id_ncc": "4",
+    "id_diadiem": "14",
+    "ten_khachsan": "Lumi Nest Mini Hotel Quận 10",
+    "dia_chi": "218/14 Tô Hiến Thành, Phường 15, Quận 10, TP. Hồ Chí Minh",
+    "mo_ta": "Khách sạn mini phong cách rạp chiếu phim tại phòng với máy chiếu 4K Netflix, không gian ấm cúng riêng tư ngay trung tâm Quận 10. Hỗ trợ thuê linh hoạt theo giờ (2h, 3h, 4h, 6h) và qua đêm giá tiết kiệm.",
+    "hang_sao": 2,
+    "trang_thai_duyet": "DA_DUYET",
+    "embedding": null,
+    "cho_phep_dat_theo_gio": true,
+    "loai_hinh": "KHACH_SAN_MINI"
+  },
+  {
+    "id_khachsan": "9",
+    "id_ncc": "4",
+    "id_diadiem": "15",
+    "ten_khachsan": "AeroRest Transit Hotel Tân Sơn Nhất",
+    "dia_chi": "56 Trường Sơn, Phường 2, Quận Tân Bình, TP. Hồ Chí Minh",
+    "mo_ta": "Khách sạn mini cách sân bay Tân Sơn Nhất chỉ 3 phút di chuyển, lý tưởng cho khách nghỉ ngắn theo giờ chờ nối chuyến, công tác nhanh hoặc bay sáng sớm. Check-in nhanh 24/7.",
+    "hang_sao": 2,
+    "trang_thai_duyet": "DA_DUYET",
+    "embedding": null,
+    "cho_phep_dat_theo_gio": true,
+    "loai_hinh": "KHACH_SAN_MINI"
+  },
+  {
+    "id_khachsan": "10",
+    "id_ncc": "4",
+    "id_diadiem": "12",
+    "ten_khachsan": "Lumina Studio & Loft Bình Thạnh",
+    "dia_chi": "92 Nguyễn Hữu Cảnh, Phường 22, Quận Bình Thạnh, TP. Hồ Chí Minh",
+    "mo_ta": "Homestay & Studio phong cách tối giản gần Landmark 81, ban công đón gió sông Sài Gòn, có bếp nhỏ tiện nghi và góc làm việc sáng tạo. Hỗ trợ thuê theo giờ lẫn lưu trú dài ngày.",
+    "hang_sao": 3,
+    "trang_thai_duyet": "DA_DUYET",
+    "embedding": null,
+    "cho_phep_dat_theo_gio": true,
+    "loai_hinh": "HOMESTAY"
+  },
+  {
+    "id_khachsan": "11",
+    "id_ncc": "2",
+    "id_diadiem": "3",
+    "ten_khachsan": "Thảo Điền River Garden Villa",
+    "dia_chi": "28 Xuân Thủy, Phường Thảo Điền, TP. Thủ Đức, TP. Hồ Chí Minh",
+    "mo_ta": "Villa nguyên căn sân vườn nhiệt đới giữa lòng Thảo Điền yên tĩnh, có hồ bơi riêng, khu tiệc nướng BBQ ngoài trời và chấp nhận thú cưng. Lý tưởng cho gia đình hoặc nhóm bạn staycation cuối tuần.",
+    "hang_sao": 5,
+    "trang_thai_duyet": "DA_DUYET",
+    "embedding": null,
+    "cho_phep_dat_theo_gio": false,
+    "loai_hinh": "VILLA"
+  },
+  {
+    "id_khachsan": "12",
+    "id_ncc": "2",
+    "id_diadiem": "2",
+    "ten_khachsan": "Maison Indochine Boutique Quận 3",
+    "dia_chi": "142 Võ Văn Tần, Phường Võ Thị Sáu, Quận 3, TP. Hồ Chí Minh",
+    "mo_ta": "Boutique Hotel mang phong cách Đông Dương tinh tế nằm trên con đường rợp bóng cây cổ thụ Quận 3. Không gian yên tĩnh, lãng mạn với bồn tắm nằm cổ điển, rất được các cặp đôi yêu thích.",
+    "hang_sao": 4,
+    "trang_thai_duyet": "DA_DUYET",
+    "embedding": null,
+    "cho_phep_dat_theo_gio": true,
+    "loai_hinh": "BOUTIQUE"
+  },
+  {
+    "id_khachsan": "13",
+    "id_ncc": "2",
+    "id_diadiem": "11",
+    "ten_khachsan": "Crescent Lake Serviced Residence Quận 7",
+    "dia_chi": "105 Tôn Dật Tiên, Phú Mỹ Hưng, Quận 7, TP. Hồ Chí Minh",
+    "mo_ta": "Căn hộ dịch vụ cao cấp ngay khu đô thị Phú Mỹ Hưng, cách Hồ Bán Nguyệt và Crescent Mall 2 phút đi bộ. Không gian rộng rãi, yên tĩnh, đầy đủ máy giặt, bếp nấu, phù hợp gia đình và chuyên gia.",
+    "hang_sao": 4,
+    "trang_thai_duyet": "DA_DUYET",
+    "embedding": null,
+    "cho_phep_dat_theo_gio": true,
+    "loai_hinh": "HOMESTAY"
+  },
+  {
+    "id_khachsan": "14",
+    "id_ncc": "3",
+    "id_diadiem": "1",
+    "ten_khachsan": "Saigon Royal Landmark Hotel Quận 1",
+    "dia_chi": "88 Đồng Khởi, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh",
+    "mo_ta": "Khách sạn 5 sao sang trọng ngay trục đường Đồng Khởi trung tâm Quận 1, sở hữu hồ bơi vô cực tầng thượng ngắm toàn cảnh sông Sài Gòn, nhà hàng buffet quốc tế và hệ thống phòng hội nghị đẳng cấp.",
+    "hang_sao": 5,
+    "trang_thai_duyet": "DA_DUYET",
+    "embedding": null,
+    "cho_phep_dat_theo_gio": false,
+    "loai_hinh": "KHACH_SAN"
+  },
+  {
+    "id_khachsan": "15",
+    "id_ncc": "3",
+    "id_diadiem": "13",
+    "ten_khachsan": "Royal Airport Business Hotel Phú Nhuận",
+    "dia_chi": "185 Nguyễn Văn Trỗi, Phường 10, Quận Phú Nhuận, TP. Hồ Chí Minh",
+    "mo_ta": "Khách sạn 4 sao chuyên phục vụ khách công tác nằm trên trục Nguyễn Văn Trỗi kết nối trực tiếp sân bay Tân Sơn Nhất và Quận 1. Có phòng họp chuyên nghiệp và hỗ trợ gói nghỉ trưa theo giờ linh hoạt.",
+    "hang_sao": 4,
+    "trang_thai_duyet": "DA_DUYET",
+    "embedding": null,
+    "cho_phep_dat_theo_gio": true,
+    "loai_hinh": "KHACH_SAN"
+  },
+  {
+    "id_khachsan": "16",
+    "id_ncc": "3",
+    "id_diadiem": "2",
+    "ten_khachsan": "Velvet Corner Love & Chill Hotel Quận 3",
+    "dia_chi": "312 Lê Văn Sỹ, Phường 14, Quận 3, TP. Hồ Chí Minh",
+    "mo_ta": "Boutique Hotel thiết kế lãng mạn dành riêng cho các cặp đôi tại Quận 3, nổi bật với bồn tắm đôi sục Jacuzzi, đèn LED đổi màu ấm áp và thủ tục nhận phòng riêng tư cực nhanh theo giờ hoặc qua đêm.",
+    "hang_sao": 3,
+    "trang_thai_duyet": "DA_DUYET",
+    "embedding": null,
+    "cho_phep_dat_theo_gio": true,
+    "loai_hinh": "BOUTIQUE"
+  },
+  {
+    "id_khachsan": "17",
+    "id_ncc": "1",
+    "id_diadiem": "3",
+    "ten_khachsan": "Saigon Riverside Oasis Resort & Spa",
+    "dia_chi": "15 Nguyễn Văn Hưởng, Phường Thảo Điền, TP. Thủ Đức, TP. Hồ Chí Minh",
+    "mo_ta": "Khu nghỉ dưỡng 5 sao ven sông Sài Gòn xanh mát như ốc đảo tách biệt khỏi ồn ào phố thị. Sở hữu hồ bơi tràn bờ sát sông, Spa trị liệu cao cấp và nhà hàng ẩm thực Á - Âu.",
+    "hang_sao": 5,
+    "trang_thai_duyet": "DA_DUYET",
+    "embedding": null,
+    "cho_phep_dat_theo_gio": false,
+    "loai_hinh": "RESORT"
+  },
+  {
+    "id_khachsan": "18",
+    "id_ncc": "1",
+    "id_diadiem": "11",
+    "ten_khachsan": "Southside Executive Hotel Phú Mỹ Hưng",
+    "dia_chi": "799 Nguyễn Văn Linh, Phường Tân Phú, Quận 7, TP. Hồ Chí Minh",
+    "mo_ta": "Khách sạn 4 sao hiện đại nằm ngay sát Trung tâm Hội chợ & Triển lãm SECC Quận 7. Tiện lợi cho khách tham dự hội nghị, triển lãm thương mại và gia đình du lịch khu Nam Sài Gòn.",
+    "hang_sao": 4,
+    "trang_thai_duyet": "DA_DUYET",
+    "embedding": null,
+    "cho_phep_dat_theo_gio": false,
+    "loai_hinh": "KHACH_SAN"
+  },
+  {
+    "id_khachsan": "19",
+    "id_ncc": "1",
+    "id_diadiem": "12",
+    "ten_khachsan": "Skyline View Boutique Bình Thạnh",
+    "dia_chi": "158 Điện Biên Phủ, Phường 17, Quận Bình Thạnh, TP. Hồ Chí Minh",
+    "mo_ta": "Boutique Hotel 4 sao với tầm nhìn triệu đô hướng Landmark 81 và cầu Thủ Thiêm, sở hữu quầy bar sân thượng cực chill về đêm. Hỗ trợ cả đặt phòng theo giờ nghỉ trưa lẫn lưu trú qua đêm.",
+    "hang_sao": 4,
+    "trang_thai_duyet": "DA_DUYET",
+    "embedding": null,
+    "cho_phep_dat_theo_gio": true,
+    "loai_hinh": "BOUTIQUE"
   }
 ]

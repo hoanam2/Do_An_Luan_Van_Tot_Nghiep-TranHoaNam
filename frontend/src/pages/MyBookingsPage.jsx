@@ -1,16 +1,40 @@
 import { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
-import { CreditCard, FileText, Star, XCircle } from 'lucide-react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import {
+  BedDouble,
+  Building2,
+  CreditCard,
+  FileText,
+  Hourglass,
+  Star,
+  XCircle,
+} from 'lucide-react';
 import apiClient, { getErrorMessage } from '../api/client';
-import { formatCurrency, formatDate, getStatusBadge } from '../utils/format';
+import AccountSidebar from '../components/AccountSidebar';
+import BookingDetailView from '../components/BookingDetailView';
+import BookingReviewModal from '../components/BookingReviewModal';
+import { useAuth } from '../context/AuthContext';
+import {
+  formatCurrency,
+  formatDayMonth,
+  formatPaymentMethod,
+  getHotelCover,
+  getStatusBadge,
+} from '../utils/format';
 
 export default function MyBookingsPage() {
   const navigate = useNavigate();
   const location = useLocation();
+  const { user } = useAuth();
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(() => location.state?.paymentSuccess || '');
+
+  // Xem chi tiết đơn (mở ngay cột phải giống Hình 2 & 3)
+  const [selectedBooking, setSelectedBooking] = useState(null);
+  const [detailData, setDetailData] = useState(null);
+  const [loadingDetail, setLoadingDetail] = useState(false);
 
   // Modal hóa đơn VAT
   const [invoiceModal, setInvoiceModal] = useState(null);
@@ -20,9 +44,24 @@ export default function MyBookingsPage() {
     email_nhan_hd: '',
   });
 
-  // Modal đánh giá (chỉ mở cho đơn đã hoàn thành hoặc hết thời gian lưu trú)
+  // Modal đánh giá (giống Hình 1)
   const [reviewModal, setReviewModal] = useState(null);
-  const [reviewForm, setReviewForm] = useState({ so_sao: 5, noi_dung: '' });
+  const [submittingReview, setSubmittingReview] = useState(false);
+
+  const openBookingDetail = async (booking) => {
+    setSelectedBooking(booking);
+    setDetailData(null);
+    setLoadingDetail(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    try {
+      const res = await apiClient.get(`/bookings/${booking.id_dondat}`);
+      setDetailData(res.data?.data || null);
+    } catch {
+      // Vẫn hiển thị được dữ liệu tóm tắt từ booking
+    } finally {
+      setLoadingDetail(false);
+    }
+  };
 
   const loadBookings = async () => {
     setLoading(true);
@@ -41,13 +80,20 @@ export default function MyBookingsPage() {
     loadBookings();
   }, []);
 
-  const handleCancel = async (bookingId) => {
-    if (!window.confirm(`Xác nhận hủy đơn đặt phòng #${bookingId}?`)) return;
+  const handleCancel = async (booking) => {
+    const isAlreadyPaid = booking.trang_thai_thanh_toan === 'DA_THANH_TOAN';
+    const confirmMsg = isAlreadyPaid
+      ? `Đơn #${booking.id_dondat} đã được thanh toán (${formatCurrency(
+          booking.tong_tien
+        )}). Khi hủy đơn, giao dịch sẽ được chuyển sang danh sách Chờ hoàn tiền từ Nhà cung cấp / Quản trị viên. Xác nhận hủy đơn?`
+      : `Xác nhận hủy đơn đặt phòng #${booking.id_dondat}?`;
+
+    if (!window.confirm(confirmMsg)) return;
     setError('');
     setSuccess('');
     try {
-      await apiClient.patch(`/bookings/${bookingId}/cancel`);
-      setSuccess(`Đã hủy đơn đặt phòng #${bookingId}.`);
+      const res = await apiClient.patch(`/bookings/${booking.id_dondat}/cancel`);
+      setSuccess(res.data?.message || `Đã hủy đơn đặt phòng #${booking.id_dondat}.`);
       loadBookings();
     } catch (err) {
       setError(getErrorMessage(err));
@@ -90,138 +136,243 @@ export default function MyBookingsPage() {
     }
   };
 
-  const handleSubmitReview = async (e) => {
-    e.preventDefault();
+  const handleSubmitReview = async ({ so_sao, noi_dung }) => {
     if (!reviewModal) return;
     setError('');
     setSuccess('');
+    setSubmittingReview(true);
     try {
       await apiClient.post('/reviews', {
         id_khachsan: reviewModal.id_khachsan,
-        so_sao: Number(reviewForm.so_sao),
-        noi_dung: reviewForm.noi_dung.trim(),
+        so_sao: Number(so_sao),
+        noi_dung,
       });
+      const reviewedName = reviewModal.ten_khachsan;
+      const reviewedId = reviewModal.id_dondat;
       setReviewModal(null);
-      setReviewForm({ so_sao: 5, noi_dung: '' });
-      setSuccess(`Cảm ơn bạn đã gửi đánh giá cho "${reviewModal.ten_khachsan}"!`);
-      loadBookings();
+      setSuccess(`Cảm ơn bạn đã gửi đánh giá cho "${reviewedName}"!`);
+      await loadBookings();
+      if (selectedBooking && selectedBooking.id_dondat === reviewedId) {
+        setSelectedBooking((prev) => (prev ? { ...prev, da_danh_gia: true, co_the_danh_gia: false } : prev));
+      }
     } catch (err) {
       setError(getErrorMessage(err));
+    } finally {
+      setSubmittingReview(false);
     }
+  };
+
+  const handleComingSoon = (msg) => {
+    setError('');
+    setSuccess(msg);
+    setTimeout(() => setSuccess(''), 3500);
+  };
+
+  const getFooterNote = (b) => {
+    if (b.trang_thai_don === 'DA_HUY') {
+      if (b.trang_thai_thanh_toan === 'DA_HOAN_TIEN') {
+        return 'Đơn đặt phòng đã hủy và khoản thanh toán đã được hoàn trả.';
+      }
+      if (b.can_hoan_tien || b.trang_thai_thanh_toan === 'DA_THANH_TOAN') {
+        return 'Đơn đặt phòng đã hủy · Khoản thanh toán đang ở danh sách chờ hoàn tiền.';
+      }
+      return 'Đơn đặt phòng đã được hủy theo yêu cầu.';
+    }
+    if (b.trang_thai_don === 'TU_CHOI') {
+      return 'Đơn đặt phòng không được khách sạn tiếp nhận.';
+    }
+    if (b.co_the_danh_gia && !b.da_danh_gia) {
+      return 'Trải nghiệm lưu trú của bạn thế nào?';
+    }
+    if (b.trang_thai_don === 'HOAN_THANH' || b.da_danh_gia) {
+      return 'Đơn đặt phòng đã hoàn tất, cảm ơn bạn đã lựa chọn StayWithUs!';
+    }
+    if (b.trang_thai_thanh_toan !== 'DA_THANH_TOAN') {
+      return 'Vui lòng hoàn tất thanh toán trực tuyến hoặc thanh toán tại quầy lễ tân khi nhận phòng.';
+    }
+    return 'Đơn đặt phòng đã được xác nhận thanh toán. Chúc bạn có kỳ lưu trú tuyệt vời!';
   };
 
   return (
     <div className="container section">
-      <div className="section-header">
-        <div>
-          <h1 className="section-title">Đơn đặt phòng của tôi</h1>
-          <p style={{ fontSize: 14, color: 'var(--text-muted)' }}>
-            Quản lý lịch lưu trú, thanh toán mã QR trực tuyến và xuất hóa đơn điện tử VAT.
-          </p>
-        </div>
-      </div>
+      <div className="mb-layout">
+        {/* CỘT TRÁI: SIDEBAR TÀI KHOẢN STICKY GIỐNG HÌNH 3 */}
+        <AccountSidebar onComingSoon={handleComingSoon} />
 
-      {error && <div className="alert alert-error">{error}</div>}
-      {success && <div className="alert alert-success">{success}</div>}
+        {/* CỘT PHẢI: DANH SÁCH THẺ ĐƠN HOẶC CHI TIẾT ĐƠN ĐẶT PHÒNG */}
+        <div className="mb-content">
+          {error && <div className="alert alert-error">{error}</div>}
+          {success && <div className="alert alert-success">{success}</div>}
 
-      <div className="card table-wrap">
-        {loading ? (
-          <p>Đang tải danh sách đơn...</p>
-        ) : bookings.length === 0 ? (
-          <p style={{ color: 'var(--text-muted)' }}>Bạn chưa có đơn đặt phòng nào.</p>
-        ) : (
-          <table className="table">
-            <thead>
-              <tr>
-                <th>Mã đơn</th>
-                <th>Khách sạn</th>
-                <th>Thời gian</th>
-                <th>Tổng tiền</th>
-                <th>Trạng thái đơn</th>
-                <th>Thanh toán</th>
-                <th>Thao tác</th>
-              </tr>
-            </thead>
-            <tbody>
+          {selectedBooking ? (
+            <BookingDetailView
+              booking={selectedBooking}
+              detailData={detailData}
+              loadingDetail={loadingDetail}
+              user={user}
+              onBack={() => {
+                setSelectedBooking(null);
+                setDetailData(null);
+              }}
+              onOpenReview={(b) => setReviewModal(b)}
+              onOpenInvoice={(b) => openInvoiceModal(b)}
+              onCancel={async (b) => {
+                await handleCancel(b);
+                setSelectedBooking(null);
+              }}
+              onPayNow={(b) => navigate(`/checkout?bookingId=${b.id_dondat}`)}
+            />
+          ) : (
+            <>
+              <h1 className="mb-page-title">Đơn đặt phòng của tôi</h1>
+
+              {loading ? (
+            <div className="mb-card" style={{ color: 'var(--text-muted)' }}>
+              Đang tải danh sách đơn đặt phòng...
+            </div>
+          ) : bookings.length === 0 ? (
+            <div className="mb-card" style={{ textAlign: 'center', padding: 36 }}>
+              <p style={{ color: 'var(--text-muted)', marginBottom: 14 }}>
+                Bạn chưa có đơn đặt phòng nào.
+              </p>
+              <Link to="/" className="btn btn-primary btn-sm">
+                Khám phá khách sạn ngay
+              </Link>
+            </div>
+          ) : (
+            <div className="mb-cards-list">
               {bookings.map((b) => {
                 const st = getStatusBadge(b.trang_thai_don);
                 const pst = getStatusBadge(b.trang_thai_thanh_toan);
+                const isHourly = b.loai_dat_phong === 'THEO_GIO';
+                const isCanceledOrRejected = ['DA_HUY', 'TU_CHOI'].includes(b.trang_thai_don);
                 const canPay =
                   ['CHO_XAC_NHAN', 'DA_XAC_NHAN'].includes(b.trang_thai_don) &&
                   b.trang_thai_thanh_toan !== 'DA_THANH_TOAN';
                 const canCancel = ['CHO_XAC_NHAN', 'DA_XAC_NHAN'].includes(b.trang_thai_don);
-                const isPaid = b.trang_thai_thanh_toan === 'DA_THANH_TOAN';
+                const canIssueVat =
+                  b.trang_thai_thanh_toan === 'DA_THANH_TOAN' && !isCanceledOrRejected;
+                const canReview = Boolean(b.co_the_danh_gia && !b.da_danh_gia);
+
+                const stayLabel = isHourly
+                  ? `Theo giờ | ${b.gio_nhan_phong || '09:00'} - ${b.gio_tra_phong || '11:00'}, ${formatDayMonth(
+                      b.ngay_nhan_phong
+                    )}`
+                  : `Qua đêm | ${formatDayMonth(b.ngay_nhan_phong)} → ${formatDayMonth(
+                      b.ngay_tra_phong
+                    )}`;
 
                 return (
-                  <tr key={b.id_dondat}>
-                    <td>
-                      <strong>#{b.id_dondat}</strong>
-                    </td>
-                    <td>
-                      <div style={{ fontWeight: 700 }}>{b.ten_khachsan}</div>
-                      <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>{b.so_phong} phòng</div>
-                    </td>
-                    <td>
-                      {formatDate(b.ngay_nhan_phong)} → {formatDate(b.ngay_tra_phong)}
-                    </td>
-                    <td style={{ fontWeight: 700, color: 'var(--primary)' }}>
-                      {formatCurrency(b.tong_tien)}
-                    </td>
-                    <td>
+                  <article className="mb-card" key={b.id_dondat}>
+                    {/* Hàng trên cùng: Mã đặt phòng + Trạng thái */}
+                    <div className="mb-card-head">
+                      <span className="mb-code-pill">Mã đặt phòng: #{b.id_dondat}</span>
                       <span className={`badge ${st.cls}`}>{st.label}</span>
-                    </td>
-                    <td>
-                      <span className={`badge ${pst.cls}`}>{pst.label}</span>
-                    </td>
-                    <td>
-                      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                        {canPay && (
+                    </div>
+
+                    {/* Khối giữa nền xám nhạt: Ảnh + Thông tin lưu trú | Tổng tiền + Thanh toán + Chi tiết */}
+                    <div className="mb-card-body">
+                      <div className="mb-card-left">
+                        <img
+                          src={getHotelCover(b.id_khachsan)}
+                          alt={b.ten_khachsan}
+                          className="mb-thumb"
+                        />
+                        <div className="mb-info-lines">
+                          <div className="mb-stay-line">
+                            <Hourglass size={14} />
+                            <span>{stayLabel}</span>
+                          </div>
+                          <div className="mb-room-line">
+                            <BedDouble size={14} />
+                            <span>
+                              {b.ten_loaiphong || `${b.so_phong || 1} phòng lưu trú`}
+                            </span>
+                          </div>
+                          <div className="mb-hotel-line">
+                            <Building2 size={14} />
+                            <span>{b.ten_khachsan}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="mb-card-right">
+                        <div className="mb-price">{formatCurrency(b.tong_tien)}</div>
+                        <div className="mb-pay-status">
+                          {b.phuong_thuc_thanh_toan && (
+                            <span className="mb-pay-method-pill">
+                              {formatPaymentMethod(b.phuong_thuc_thanh_toan)}
+                            </span>
+                          )}
+                          <span className={b.trang_thai_thanh_toan === 'DA_THANH_TOAN' ? 'mb-paid-txt' : 'mb-unpaid-txt'}>
+                            {b.can_hoan_tien ? 'Chờ hoàn tiền' : pst.label}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          className="mb-details-link"
+                          onClick={() => openBookingDetail(b)}
+                        >
+                          Chi tiết
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Hàng chân thẻ: Ghi chú trạng thái + Các nút thao tác */}
+                    <div className="mb-card-foot">
+                      <span className="mb-foot-note">{getFooterNote(b)}</span>
+                      <div className="mb-foot-actions">
+                        {canIssueVat && (
                           <button
-                            className="btn btn-primary btn-sm"
-                            onClick={() => navigate(`/checkout?bookingId=${b.id_dondat}`)}
-                          >
-                            <CreditCard size={14} /> Thanh toán
-                          </button>
-                        )}
-                        {isPaid && (
-                          <button
+                            type="button"
                             className="btn btn-outline btn-sm"
                             onClick={() => openInvoiceModal(b)}
                           >
                             <FileText size={14} /> Hóa đơn VAT
                           </button>
                         )}
-                        {b.co_the_danh_gia && !b.da_danh_gia && (
-                          <button
-                            className="btn btn-outline btn-sm"
-                            style={{ borderColor: '#f59e0b', color: '#b45309', background: '#fffbeb' }}
-                            onClick={() => {
-                              setReviewForm({ so_sao: 5, noi_dung: '' });
-                              setReviewModal(b);
-                            }}
-                          >
-                            <Star size={14} fill="#f59e0b" color="#f59e0b" /> Đánh giá
-                          </button>
-                        )}
-                        {b.da_danh_gia && (
-                          <span className="badge badge-success">✓ Đã đánh giá</span>
-                        )}
                         {canCancel && (
                           <button
-                            className="btn btn-danger btn-sm"
-                            onClick={() => handleCancel(b.id_dondat)}
+                            type="button"
+                            className="btn btn-outline btn-sm"
+                            style={{ color: '#dc2626', borderColor: '#fecaca' }}
+                            onClick={() => handleCancel(b)}
                           >
-                            <XCircle size={14} /> Hủy
+                            <XCircle size={14} /> Hủy đơn
+                          </button>
+                        )}
+                        {canPay && (
+                          <button
+                            type="button"
+                            className="btn btn-primary btn-sm"
+                            onClick={() => navigate(`/checkout?bookingId=${b.id_dondat}`)}
+                          >
+                            <CreditCard size={14} />{' '}
+                            {b.phuong_thuc_thanh_toan === 'TIEN_MAT'
+                              ? 'Thanh toán Online'
+                              : 'Thanh toán'}
+                          </button>
+                        )}
+                        {canReview && (
+                          <button
+                            type="button"
+                            className="btn btn-primary btn-sm"
+                            style={{ minWidth: 112 }}
+                            onClick={() => setReviewModal(b)}
+                          >
+                            <Star size={14} /> Đánh giá
                           </button>
                         )}
                       </div>
-                    </td>
-                  </tr>
+                    </div>
+                  </article>
                 );
               })}
-            </tbody>
-          </table>
-        )}
+            </div>
+          )}
+            </>
+          )}
+        </div>
       </div>
 
       {/* Modal Xuất Hóa đơn VAT */}
@@ -260,11 +411,17 @@ export default function MyBookingsPage() {
                   className="input"
                   required
                   value={invoiceForm.email_nhan_hd}
-                  onChange={(e) => setInvoiceForm({ ...invoiceForm, email_nhan_hd: e.target.value })}
+                  onChange={(e) =>
+                    setInvoiceForm({ ...invoiceForm, email_nhan_hd: e.target.value })
+                  }
                 />
               </div>
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 6 }}>
-                <button type="button" className="btn btn-outline" onClick={() => setInvoiceModal(null)}>
+                <button
+                  type="button"
+                  className="btn btn-outline"
+                  onClick={() => setInvoiceModal(null)}
+                >
                   Hủy
                 </button>
                 <button type="submit" className="btn btn-primary">
@@ -276,58 +433,13 @@ export default function MyBookingsPage() {
         </div>
       )}
 
-      {/* Modal Đánh giá khách sạn sau khi hoàn thành / hết hạn lưu trú */}
-      {reviewModal && (
-        <div className="modal-backdrop" onClick={() => setReviewModal(null)}>
-          <div className="modal-box" onClick={(e) => e.stopPropagation()}>
-            <h2 style={{ fontSize: 20, fontWeight: 800, marginBottom: 6 }}>
-              Đánh giá trải nghiệm lưu trú
-            </h2>
-            <p style={{ fontSize: 13.5, color: 'var(--text-muted)', marginBottom: 14 }}>
-              Đơn #{reviewModal.id_dondat} · <strong>{reviewModal.ten_khachsan}</strong>
-            </p>
-            <form
-              onSubmit={handleSubmitReview}
-              style={{ display: 'flex', flexDirection: 'column', gap: 12 }}
-            >
-              <div className="field">
-                <label>Mức độ hài lòng (1 - 5 sao)</label>
-                <div style={{ display: 'flex', gap: 8 }}>
-                  {[1, 2, 3, 4, 5].map((s) => (
-                    <button
-                      key={s}
-                      type="button"
-                      className={`btn btn-sm ${reviewForm.so_sao >= s ? 'btn-primary' : 'btn-outline'}`}
-                      onClick={() => setReviewForm({ ...reviewForm, so_sao: s })}
-                    >
-                      {s} ★
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div className="field">
-                <label>Nhận xét của bạn</label>
-                <textarea
-                  rows={3}
-                  className="textarea"
-                  required
-                  placeholder="Phòng sạch sẽ, nhân viên nhiệt tình, vị trí thuận tiện..."
-                  value={reviewForm.noi_dung}
-                  onChange={(e) => setReviewForm({ ...reviewForm, noi_dung: e.target.value })}
-                />
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
-                <button type="button" className="btn btn-outline" onClick={() => setReviewModal(null)}>
-                  Đóng
-                </button>
-                <button type="submit" className="btn btn-primary">
-                  Gửi đánh giá
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
+      {/* Modal Đánh giá khách sạn 3 tiêu chí (giống Hình 1) */}
+      <BookingReviewModal
+        booking={reviewModal}
+        submitting={submittingReview}
+        onClose={() => setReviewModal(null)}
+        onSubmit={handleSubmitReview}
+      />
     </div>
   );
 }

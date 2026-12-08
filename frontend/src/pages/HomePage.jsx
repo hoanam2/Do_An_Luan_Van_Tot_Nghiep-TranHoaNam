@@ -1,141 +1,51 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
-  Briefcase,
   Check,
   ChevronLeft,
   ChevronRight,
   Clock,
   Flame,
   Gift,
-  Heart,
   MapPin,
-  PawPrint,
   Percent,
   QrCode,
   Search,
   SlidersHorizontal,
   Sparkles,
   Star,
-  Umbrella,
-  Waves,
-  Zap,
+  Tag,
 } from 'lucide-react';
 import apiClient, { getErrorMessage } from '../api/client';
+import BookingTimePicker from '../components/BookingTimePicker';
+import BookingTypeDropdown from '../components/BookingTypeDropdown';
+import HeroSaleBanner from '../components/HeroSaleBanner';
+import NewHotelsSection from '../components/NewHotelsSection';
 import { useAuth } from '../context/AuthContext';
-import { formatCurrency, getDefaultDates, getHotelCover } from '../utils/format';
-
-const AI_PROMPTS = [
-  'Resort 5 sao gần biển Đà Nẵng có hồ bơi vô cực',
-  'Khách sạn yên tĩnh ở Đà Lạt cho cặp đôi dưới 2 triệu',
-  'Khách sạn trung tâm Quận 1 tiện đi công tác có phòng họp',
-  'Khách sạn gần biển Nha Trang giá tốt cho gia đình 4 người',
-];
-
-const QUICK_CATEGORIES = [
-  { id: 'all', label: 'Tất cả phòng', icon: Sparkles, type: 'reset', badge: null },
-  { id: 'couple', label: 'Cặp đôi lãng mạn', icon: Heart, type: 'ai', badge: 'HOT', query: 'Khách sạn yên tĩnh lãng mạn cho cặp đôi nghỉ dưỡng' },
-  { id: 'beach', label: 'Gần biển view đẹp', icon: Waves, type: 'ai', badge: 'NEW', query: 'Khách sạn gần biển hướng biển có view đẹp' },
-  { id: 'luxury', label: 'Khách sạn 5 sao', icon: Star, type: 'filter', badge: null, patch: { hang_sao: '5' } },
-  { id: 'budget', label: 'Giá tốt dưới 1.5tr', icon: Zap, type: 'filter', badge: 'DEAL', patch: { max_price: '1500000' } },
-  { id: 'resort', label: 'Hồ bơi & Spa', icon: Umbrella, type: 'ai', badge: null, query: 'Resort có hồ bơi vô cực và spa thư giãn' },
-  { id: 'business', label: 'Công tác trung tâm', icon: Briefcase, type: 'ai', badge: null, query: 'Khách sạn trung tâm Quận 1 hoặc Hoàn Kiếm tiện đi công tác có phòng họp' },
-  { id: 'pet', label: 'Thân thiện thú cưng', icon: PawPrint, type: 'ai', badge: 'NEW', query: 'Khách sạn hoặc villa cho phép mang theo thú cưng' },
-];
-
-const DAILY_DEALS = [
-  {
-    id: 'deal-1',
-    kicker: 'MỜI BẠN ĐẶT PHÒNG',
-    headline: 'GIẢM NGAY 10%',
-    sub: 'Ưu đãi bạn mới — Áp dụng mọi hạng phòng',
-    pill: 'MÃ: WELCOME10',
-    code: 'WELCOME10',
-    image: 'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80',
-    theme: 'deal-theme-teal',
-  },
-  {
-    id: 'deal-2',
-    kicker: 'DEAL ĐẬM CUỐI TUẦN',
-    headline: 'GIẢM 200K',
-    sub: 'Nghỉ dưỡng Đà Nẵng, Phú Quốc & Đà Lạt siêu hời',
-    pill: 'MÃ: GIAM200K',
-    code: 'GIAM200K',
-    image: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=900&q=80',
-    theme: 'deal-theme-emerald',
-  },
-  {
-    id: 'deal-3',
-    kicker: 'TRỢ LÝ GEMINI AI',
-    headline: 'TÌM PHÒNG CHUẨN GU',
-    sub: 'Gợi ý thông minh theo ngân sách & tiện ích bạn thích',
-    pill: 'KHÁM PHÁ AI',
-    action: 'ai',
-    image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80',
-    theme: 'deal-theme-midnight',
-  },
-  {
-    id: 'deal-4',
-    kicker: 'ĐẶT SỚM GIÁ TỐT',
-    headline: 'TIẾT KIỆM 20%',
-    sub: 'Khách sạn 4–5 sao có hồ bơi vô cực & buffet sáng',
-    pill: 'XEM 5 SAO',
-    action: 'luxury',
-    image: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80',
-    theme: 'deal-theme-ocean',
-  },
-];
-
-const ONGOING_PROMO_CARDS = [
-  {
-    id: 'promo-beach',
-    brand: 'STAYWITHUS · BIỂN HÈ',
-    title: 'Deal biển siêu hot',
-    highlightPrefix: 'Giảm đến',
-    highlightValue: '200K',
-    note: 'Áp dụng đơn từ 1 đêm · Mã GIAM200K',
-    code: 'GIAM200K',
-    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=700&q=80',
-    variant: 'promo-card-split',
-  },
-  {
-    id: 'promo-explore',
-    brand: 'STAYWITHUS · KHÁM PHÁ',
-    title: 'Thả ga du lịch\nkhám phá',
-    highlightPrefix: 'Giảm ngay',
-    highlightValue: '10%',
-    note: 'Nhập mã WELCOME10 khi thanh toán',
-    code: 'WELCOME10',
-    image: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=700&q=80',
-    variant: 'promo-card-curve',
-  },
-  {
-    id: 'promo-elite',
-    brand: 'ĐỐI TÁC ĐỘC QUYỀN',
-    title: 'BEST 5-STAR HOTELS',
-    highlightPrefix: 'ƯU ĐÃI LÊN ĐẾN',
-    highlightValue: '500K',
-    note: 'Grand Ocean Bay · Emerald Pearl · Pine Hill',
-    action: 'luxury',
-    image: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=700&q=80',
-    variant: 'promo-card-luxury',
-  },
-];
-
-const DESTINATION_PHOTOS = {
-  'Đà Nẵng': 'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=700&q=80',
-  'TP. Hồ Chí Minh': 'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=700&q=80',
-  'Lâm Đồng': 'https://images.unsplash.com/photo-1558005530-a7958896ec60?auto=format&fit=crop&w=700&q=80',
-  'Kiên Giang': 'https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?auto=format&fit=crop&w=700&q=80',
-  'Hà Nội': 'https://images.unsplash.com/photo-1509030450996-dd1a26dda07a?auto=format&fit=crop&w=700&q=80',
-  'Khánh Hòa': 'https://images.unsplash.com/photo-1537956965359-7573183d1f57?auto=format&fit=crop&w=700&q=80',
-};
+import { useUserLocation } from '../context/LocationContext';
+import {
+  AI_PROMPTS,
+  DAILY_DEALS,
+  DESTINATION_PHOTOS,
+  ONGOING_PROMO_CARDS,
+  QUICK_CATEGORIES,
+} from '../data/homeContent';
+import {
+  computeHourlyCheckoutTime,
+  formatCurrency,
+  formatPropertyType,
+  getDefaultDates,
+  getDefaultHourlySlot,
+  getHotelCover,
+  PROPERTY_TYPE_OPTIONS,
+} from '../utils/format';
 
 const pad2 = (n) => String(n).padStart(2, '0');
 
 export default function HomePage() {
   const navigate = useNavigate();
   const { user } = useAuth();
+  const { selectedCity, selectCity } = useUserLocation();
   const defaultDates = getDefaultDates();
   const catRailRef = useRef(null);
   const dealsRailRef = useRef(null);
@@ -161,10 +71,15 @@ export default function HomePage() {
   // Bộ đếm ngược Flash Sale (2 giờ 45 phút)
   const [countdownSec, setCountdownSec] = useState(2 * 3600 + 45 * 60 + 18);
 
+  const defaultHourly = getDefaultHourlySlot();
+  const [stayPreset, setStayPreset] = useState('THEO_DEM'); // 'THEO_DEM' | '2' | '3' | '4' | '6'
+  const [hourlyDate, setHourlyDate] = useState(defaultHourly.date);
+  const [hourlyStart, setHourlyStart] = useState(defaultHourly.startTime);
+
   const [filters, setFilters] = useState({
     keyword: '',
     id_diadiem: '',
-    hang_sao: '',
+    loai_hinh: '',
     max_price: '',
     ngay_nhan_phong: defaultDates.checkIn,
     ngay_tra_phong: defaultDates.checkOut,
@@ -186,13 +101,22 @@ export default function HomePage() {
   const minutes = Math.floor((countdownSec % 3600) / 60);
   const seconds = countdownSec % 60;
 
+  const isVendor = user?.vai_tro === 'VENDOR';
+  const isAdmin = user?.vai_tro === 'ADMIN';
+
   const loadInitialData = async () => {
     setLoading(true);
     setError('');
     try {
+      const cityParam =
+        !isVendor && selectedCity && selectedCity !== 'ALL'
+          ? { tinh_thanh: selectedCity }
+          : {};
       const [locRes, hotelRes] = await Promise.all([
         apiClient.get('/categories/locations').catch(() => ({ data: { data: [] } })),
-        apiClient.get('/hotels', { params: { sort_by: 'rating_desc', limit: 24 } }),
+        isVendor
+          ? apiClient.get('/hotels/vendor/my-hotels')
+          : apiClient.get('/hotels', { params: { sort_by: 'rating_desc', limit: 50, ...cityParam } }),
       ]);
       setLocations(locRes.data?.data || []);
       const list = hotelRes.data?.data || [];
@@ -207,17 +131,43 @@ export default function HomePage() {
 
   useEffect(() => {
     loadInitialData();
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user?.vai_tro, user?.ho_so_ncc?.id_ncc, selectedCity]);
 
-  const fetchStandardHotels = async (customFilters = filters) => {
+  const fetchStandardHotels = async (customFilters = filters, presetOverride = stayPreset) => {
+    const isHourlySearch = presetOverride !== 'THEO_DEM';
     setLoading(true);
     setError('');
     setAiMeta(null);
     try {
-      const params = {};
+      if (isVendor) {
+        const res = await apiClient.get('/hotels/vendor/my-hotels');
+        const kw = String(customFilters.keyword || '').trim().toLowerCase();
+        const own = (res.data?.data || []).filter((h) => {
+          const matchKw =
+            !kw ||
+            h.ten_khachsan?.toLowerCase().includes(kw) ||
+            h.tinh_thanh?.toLowerCase().includes(kw) ||
+            h.dia_chi?.toLowerCase().includes(kw);
+          const matchLoc = !customFilters.id_diadiem || Number(h.id_diadiem) === Number(customFilters.id_diadiem);
+          const matchProp = !customFilters.loai_hinh || String(h.loai_hinh || 'KHACH_SAN') === customFilters.loai_hinh;
+          const matchHourly = !isHourlySearch || Boolean(h.cho_phep_dat_theo_gio);
+          return matchKw && matchLoc && matchProp && matchHourly;
+        });
+        setHotels(own);
+        return;
+      }
+      const params = { limit: 50 };
       Object.entries(customFilters).forEach(([k, v]) => {
+        if (isHourlySearch && (k === 'ngay_nhan_phong' || k === 'ngay_tra_phong')) return;
         if (v !== '' && v !== null && v !== undefined) params[k] = v;
       });
+      if (!params.tinh_thanh && selectedCity && selectedCity !== 'ALL') {
+        params.tinh_thanh = selectedCity;
+      }
+      if (isHourlySearch) {
+        params.cho_phep_dat_theo_gio = 'true';
+      }
       const res = await apiClient.get('/hotels', { params });
       setHotels(res.data?.data || []);
     } catch (err) {
@@ -235,11 +185,17 @@ export default function HomePage() {
     try {
       const res = await apiClient.post('/ai/search', {
         query: q,
-        limit: 9,
+        limit: 12,
         ngay_nhan_phong: filters.ngay_nhan_phong || null,
         ngay_tra_phong: filters.ngay_tra_phong || null,
       });
-      setHotels(res.data?.data || []);
+      let list = res.data?.data || [];
+      if (isVendor) {
+        list = list.filter((h) => Number(h.id_ncc) === Number(user?.ho_so_ncc?.id_ncc));
+      } else if (selectedCity && selectedCity !== 'ALL') {
+        list = list.filter((h) => String(h.tinh_thanh || '').toLowerCase() === selectedCity.toLowerCase());
+      }
+      setHotels(list);
       setAiMeta({
         mode: res.data?.mode,
         extracted_filters: res.data?.extracted_filters,
@@ -300,18 +256,18 @@ export default function HomePage() {
   };
 
   const handleDestinationClick = (tinhThanh) => {
+    selectCity(tinhThanh);
     const next = {
       ...filters,
       keyword: '',
       id_diadiem: '',
-      tinh_thanh: tinhThanh,
+      tinh_thanh: '',
       hang_sao: '',
       max_price: '',
     };
     setFilters(next);
     setMode('standard');
     setActiveCat('all');
-    fetchStandardHotels(next);
     document.getElementById('hotel-results')?.scrollIntoView({ behavior: 'smooth' });
   };
 
@@ -330,19 +286,23 @@ export default function HomePage() {
   // Top 4 khách sạn cho mục Flash Sale (tính giá gốc giả lập +18% để hiển thị mức giảm sinh động)
   const flashSaleHotels = allHotels.slice(0, 4);
 
+  // Khu vực "Khách sạn mới" (Ảnh 2): ưu tiên khách sạn mới nhất (id_khachsan giảm dần)
+  const newHotels = [...allHotels].sort((a, b) => Number(b.id_khachsan) - Number(a.id_khachsan)).slice(0, 8);
+
   return (
     <div>
-      {/* 1. HERO + FLOATING SEARCH BAR (GO2JOY STYLE - EMERALD TEAL THEME) */}
-      <section className="hero hero-go2joy">
-        <div className="container">
-          <div className="hero-eyebrow">
-            <Sparkles size={14} /> Đặt phòng linh hoạt · Flash Sale mỗi ngày </div>
-          <h1 className="hero-title">Chọn phòng ưng ý, giá hời tức thì cùng StayWithUs</h1>
-          <p className="hero-sub">
-            Săn ưu đãi chớp nhoáng, lưu mã giảm giá độc quyền và tìm khách sạn bằng tiếng Việt tự
-            nhiên chỉ trong vài giây.
-          </p>
-
+      {/* 1. HERO SALE BANNER + FLOATING SEARCH BAR (CHUẨN ẢNH MẪU) */}
+      <section className="hero-sale-wrap">
+        <HeroSaleBanner
+          onCopyDeal={(code) => handleCopyVoucher(code)}
+          onSelectCard={(query) => {
+            setMode('ai');
+            setAiQuery(query);
+            runAiSearch(query);
+            document.getElementById('hotel-results')?.scrollIntoView({ behavior: 'smooth' });
+          }}
+        />
+        <div className="container hero-search-float">
           <div className="search-box">
             <div className="search-tabs">
               <button
@@ -361,71 +321,76 @@ export default function HomePage() {
 
             {mode === 'standard' ? (
               <form
-                className="search-grid"
+                className="home-search-bar"
                 onSubmit={(e) => {
                   e.preventDefault();
-                  fetchStandardHotels();
+                  fetchStandardHotels(filters, stayPreset);
                   document.getElementById('hotel-results')?.scrollIntoView({ behavior: 'smooth' });
                 }}
               >
-                <div className="field">
-                  <label>Bạn muốn đi đâu?</label>
+                <div className="hsb-cell hsb-dest">
+                  <label>Điểm đến / Khách sạn</label>
                   <input
-                    className="input"
-                    placeholder="Đà Nẵng, Đà Lạt, tên khách sạn..."
+                    placeholder="Tìm khách sạn, quận, địa điểm..."
                     value={filters.keyword}
-                    onChange={(e) => setFilters({ ...filters, keyword: e.target.value, tinh_thanh: '' })}
-                  />
-                </div>
-                <div className="field">
-                  <label>Khu vực</label>
-                  <select
-                    className="select"
-                    value={filters.id_diadiem}
                     onChange={(e) =>
-                      setFilters({ ...filters, id_diadiem: e.target.value, tinh_thanh: '' })
+                      setFilters({ ...filters, keyword: e.target.value, tinh_thanh: '' })
                     }
-                  >
-                    <option value="">Tất cả địa điểm</option>
-                    {locations.map((loc) => (
-                      <option key={loc.id_diadiem} value={loc.id_diadiem}>
-                        {loc.tinh_thanh} — {loc.quan_huyen} ({loc.so_khach_san})
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div className="field">
-                  <label>Nhận phòng</label>
-                  <input
-                    type="date"
-                    className="input"
-                    value={filters.ngay_nhan_phong}
-                    onChange={(e) => setFilters({ ...filters, ngay_nhan_phong: e.target.value })}
                   />
                 </div>
-                <div className="field">
-                  <label>Trả phòng</label>
-                  <input
-                    type="date"
-                    className="input"
-                    value={filters.ngay_tra_phong}
-                    onChange={(e) => setFilters({ ...filters, ngay_tra_phong: e.target.value })}
+
+                <span className="hsb-sep" />
+
+                <div className="hsb-type">
+                  <BookingTypeDropdown
+                    label="Loại đặt phòng"
+                    value={stayPreset === 'THEO_DEM' ? 'QUA_DEM' : 'THEO_GIO'}
+                    options={[
+                      { value: 'THEO_GIO', label: 'Theo giờ' },
+                      { value: 'QUA_DEM', label: 'Qua đêm' },
+                      { value: 'THEO_NGAY', label: 'Theo ngày' },
+                    ]}
+                    onChange={(val) => {
+                      const nextPreset = val === 'THEO_GIO' ? '2' : 'THEO_DEM';
+                      setStayPreset(nextPreset);
+                      fetchStandardHotels(filters, nextPreset);
+                    }}
                   />
                 </div>
-                <div className="field">
-                  <label>Hạng sao</label>
-                  <select
-                    className="select"
-                    value={filters.hang_sao}
-                    onChange={(e) => setFilters({ ...filters, hang_sao: e.target.value })}
-                  >
-                    <option value="">Tất cả</option>
-                    <option value="5">5 sao</option>
-                    <option value="4">4 sao</option>
-                    <option value="3">3 sao</option>
-                  </select>
+
+                <span className="hsb-sep" />
+
+                <div className="hsb-time">
+                  <BookingTimePicker
+                    bookingMode={stayPreset === 'THEO_DEM' ? 'THEO_DEM' : 'THEO_GIO'}
+                    checkIn={filters.ngay_nhan_phong}
+                    checkOut={filters.ngay_tra_phong}
+                    hourlyDate={hourlyDate}
+                    hourlyStart={hourlyStart}
+                    hourlyHours={stayPreset === 'THEO_DEM' ? 2 : Number(stayPreset)}
+                    align="right"
+                    onApply={(vals) => {
+                      if (vals.bookingMode === 'THEO_GIO') {
+                        setHourlyDate(vals.hourlyDate);
+                        setHourlyStart(vals.hourlyStart);
+                        const nextPreset = String(vals.hourlyHours);
+                        setStayPreset(nextPreset);
+                        fetchStandardHotels(filters, nextPreset);
+                      } else {
+                        const nextFilters = {
+                          ...filters,
+                          ngay_nhan_phong: vals.checkIn,
+                          ngay_tra_phong: vals.checkOut,
+                        };
+                        setFilters(nextFilters);
+                        setStayPreset('THEO_DEM');
+                        fetchStandardHotels(nextFilters, 'THEO_DEM');
+                      }
+                    }}
+                  />
                 </div>
-                <button className="btn btn-primary" type="submit" style={{ height: 42 }}>
+
+                <button className="btn btn-primary hsb-submit" type="submit">
                   <Search size={16} /> Tìm phòng
                 </button>
               </form>
@@ -470,6 +435,51 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* 2. THÔNG BÁO CHẾ ĐỘ XEM CHO VENDOR / ADMIN */}
+      {(isVendor || isAdmin) && (
+        <div className="container" style={{ marginTop: 18 }}>
+          {isVendor ? (
+            <div
+              className="alert alert-info"
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                flexWrap: 'wrap',
+                gap: 10,
+                marginBottom: 0,
+              }}
+            >
+              <span>
+                <strong>Chế độ Nhà cung cấp:</strong> Bạn chỉ xem các khách sạn của mình và không thực hiện đặt phòng.
+              </span>
+              <Link to="/vendor" className="btn btn-primary btn-sm">
+                + Thêm / Quản lý khách sạn tại Kênh NCC
+              </Link>
+            </div>
+          ) : (
+            <div
+              className="alert alert-info"
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                flexWrap: 'wrap',
+                gap: 10,
+                marginBottom: 0,
+              }}
+            >
+              <span>
+                <strong>Chế độ xem Quản trị viên:</strong> Bạn đang xem giao diện website (tài khoản Admin không được đặt phòng).
+              </span>
+              <Link to="/admin" className="btn btn-outline btn-sm">
+                Về Cổng Quản trị
+              </Link>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* 2. THANH DANH MỤC THẺ VUÔNG KIỂU GO2JOY (CÓ NÚT TRƯỢT TRÁI/PHẢI, ẨN SCROLLBAR) */}
       <section className="category-strip">
@@ -763,19 +773,21 @@ export default function HomePage() {
               <div className="flash-grid">
                 {flashSaleHotels.map((hotel, i) => {
                   const discountPct = [18, 15, 20, 12][i % 4];
-                  const salePrice = Number(hotel.gia_thap_nhat) || 950000;
-                  const originalPrice = Math.round(salePrice / (1 - discountPct / 100));
+                  const isHourly = Boolean(hotel.cho_phep_dat_theo_gio && hotel.gia_theo_gio_thap_nhat);
+                  const salePrice = isHourly ? Number(hotel.gia_theo_gio_thap_nhat) * 2 : null;
+                  const originalPrice = salePrice ? Math.round(salePrice / (1 - discountPct / 100)) : null;
+                  const targetUrl = isHourly
+                    ? `/hotels/${hotel.id_khachsan}?bookingMode=THEO_GIO&checkIn=${hourlyDate}&startTime=${encodeURIComponent(
+                        hourlyStart
+                      )}&hours=2`
+                    : `/hotels/${hotel.id_khachsan}?bookingMode=THEO_DEM&checkIn=${filters.ngay_nhan_phong}&checkOut=${filters.ngay_tra_phong}`;
                   return (
-                    <Link
-                      key={hotel.id_khachsan}
-                      to={`/hotels/${hotel.id_khachsan}?checkIn=${filters.ngay_nhan_phong}&checkOut=${filters.ngay_tra_phong}`}
-                      className="flash-card"
-                    >
+                    <Link key={hotel.id_khachsan} to={targetUrl} className="flash-card">
                       <div className="flash-cover">
-                        <img src={getHotelCover(hotel.id_khachsan)} alt={hotel.ten_khachsan} />
+                        <img src={getHotelCover(hotel.id_khachsan, hotel)} alt={hotel.ten_khachsan} />
                         <span className="flash-discount-pill">⚡ -{discountPct}%</span>
                         <span className="flash-star-pill">
-                          <Star size={12} fill="#f59e0b" color="#f59e0b" /> {hotel.hang_sao || 4}★
+                          {formatPropertyType(hotel.loai_hinh)}
                         </span>
                       </div>
                       <div className="flash-body">
@@ -784,12 +796,24 @@ export default function HomePage() {
                           <MapPin size={13} /> {hotel.quan_huyen}, {hotel.tinh_thanh}
                         </div>
                         <div className="flash-price-row">
-                          <div>
-                            <div className="price-strike">{formatCurrency(originalPrice)}</div>
-                            <div className="price-text" style={{ fontSize: 17 }}>
-                              {formatCurrency(salePrice)}
+                          {isHourly ? (
+                            <div>
+                              <div className="price-strike">{formatCurrency(originalPrice)}</div>
+                              <div className="price-text" style={{ fontSize: 16.5, whiteSpace: 'nowrap' }}>
+                                {formatCurrency(salePrice)}{' '}
+                                <span style={{ fontSize: 12, fontWeight: 500, color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
+                                  / 2 giờ
+                                </span>
+                              </div>
                             </div>
-                          </div>
+                          ) : (
+                            <div>
+                              <div className="price-text" style={{ fontSize: 14.5 }}>
+                                Xem giá chi tiết
+                              </div>
+                              <div className="price-unit">Theo ngày / Qua đêm</div>
+                            </div>
+                          )}
                           <span className="badge badge-primary">Còn phòng</span>
                         </div>
                       </div>
@@ -800,6 +824,24 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+      )}
+
+      {/* 4.5. KHÁCH SẠN MỚI (HIỆN GIÁ THEO GIỜ / QUA ĐÊM, KHÔNG HIỆN HẠNG SAO) */}
+      {!isVendor && (
+        <NewHotelsSection
+          hotels={newHotels}
+          hourlyDate={hourlyDate}
+          hourlyStart={hourlyStart}
+          checkIn={filters.ngay_nhan_phong}
+          checkOut={filters.ngay_tra_phong}
+          onViewAll={() => {
+            const next = { ...filters, sort_by: 'newest', loai_hinh: '', keyword: '', id_diadiem: '' };
+            setFilters(next);
+            setStayPreset('THEO_DEM');
+            fetchStandardHotels(next, 'THEO_DEM');
+            document.getElementById('hotel-results')?.scrollIntoView({ behavior: 'smooth' });
+          }}
+        />
       )}
 
       {/* 5. ĐIỂM ĐẾN PHỔ BIẾN (POPULAR DESTINATIONS) */}
@@ -870,21 +912,40 @@ export default function HomePage() {
                 </button>
               )}
               {!aiMeta && (
-                <select
-                  className="select"
-                  style={{ width: 210 }}
-                  value={filters.sort_by}
-                  onChange={(e) => {
-                    const next = { ...filters, sort_by: e.target.value };
-                    setFilters(next);
-                    fetchStandardHotels(next);
-                  }}
-                >
-                  <option value="rating_desc">Đánh giá cao nhất</option>
-                  <option value="price_asc">Giá thấp đến cao</option>
-                  <option value="price_desc">Giá cao đến thấp</option>
-                  <option value="stars_desc">Hạng sao cao nhất</option>
-                </select>
+                <>
+                  <select
+                    className="select"
+                    style={{ width: 195 }}
+                    value={filters.loai_hinh}
+                    onChange={(e) => {
+                      const next = { ...filters, loai_hinh: e.target.value };
+                      setFilters(next);
+                      fetchStandardHotels(next, stayPreset);
+                    }}
+                  >
+                    <option value="">Tất cả loại hình</option>
+                    {PROPERTY_TYPE_OPTIONS.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                  <select
+                    className="select"
+                    style={{ width: 210 }}
+                    value={filters.sort_by}
+                    onChange={(e) => {
+                      const next = { ...filters, sort_by: e.target.value };
+                      setFilters(next);
+                      fetchStandardHotels(next);
+                    }}
+                  >
+                    <option value="rating_desc">Đánh giá cao nhất</option>
+                    <option value="price_asc">Giá thấp đến cao</option>
+                    <option value="price_desc">Giá cao đến thấp</option>
+                    <option value="newest">Mới nhất</option>
+                  </select>
+                </>
               )}
             </div>
           </div>
@@ -920,13 +981,21 @@ export default function HomePage() {
               {hotels.map((hotel) => (
                 <div className="hotel-card" key={hotel.id_khachsan}>
                   <div className="hotel-cover">
-                    <img src={getHotelCover(hotel.id_khachsan)} alt={hotel.ten_khachsan} />
+                    <img src={getHotelCover(hotel.id_khachsan, hotel)} alt={hotel.ten_khachsan} />
                     <div className="cover-badge-top">
                       <span className="pill-dark">
                         <Star size={13} fill="#f59e0b" color="#f59e0b" />
-                        {hotel.hang_sao || 3} sao · {Number(hotel.diem_danh_gia || 0).toFixed(1)} (
-                        {hotel.so_luot_danh_gia || 0})
+                        {Number(hotel.diem_danh_gia || 0).toFixed(1)} ({hotel.so_luot_danh_gia || 0}) ·{' '}
+                        {formatPropertyType(hotel.loai_hinh)}
                       </span>
+                      {hotel.cho_phep_dat_theo_gio && (
+                        <span
+                          className="pill-ai"
+                          style={{ background: '#0f766e', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                        >
+                          <Clock size={12} /> Theo giờ & Qua đêm
+                        </span>
+                      )}
                       {hotel.similarity_score > 0 && (
                         <span className="pill-ai">
                           AI {Math.round(hotel.similarity_score * 100)}% khớp
@@ -965,14 +1034,42 @@ export default function HomePage() {
 
                     <div className="hotel-footer">
                       <div>
-                        <div className="price-text">{formatCurrency(hotel.gia_thap_nhat)}</div>
-                        <div className="price-unit">/ đêm · Xác nhận tức thì</div>
+                        {hotel.cho_phep_dat_theo_gio && hotel.gia_theo_gio_thap_nhat ? (
+                          <div className="price-text" style={{ whiteSpace: 'nowrap' }}>
+                            {formatCurrency(
+                              Number(hotel.gia_theo_gio_thap_nhat) *
+                                (stayPreset !== 'THEO_DEM' ? Number(stayPreset) : 2)
+                            )}{' '}
+                            <span style={{ fontSize: 12.5, fontWeight: 500, color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
+                              / {stayPreset !== 'THEO_DEM' ? stayPreset : 2} giờ
+                            </span>
+                          </div>
+                        ) : (
+                          <>
+                            <div className="price-text" style={{ fontSize: 15 }}>
+                              {isVendor
+                                ? `${hotel.so_loai_phong || 0} loại · ${hotel.tong_so_phong || 0} phòng`
+                                : 'Xem giá chi tiết'}
+                            </div>
+                            <div className="price-unit">
+                              {isVendor
+                                ? hotel.trang_thai_duyet || 'Khách sạn của bạn'
+                                : 'Đặt theo ngày / Qua đêm'}
+                            </div>
+                          </>
+                        )}
                       </div>
                       <Link
-                        to={`/hotels/${hotel.id_khachsan}?checkIn=${filters.ngay_nhan_phong}&checkOut=${filters.ngay_tra_phong}`}
+                        to={
+                          hotel.cho_phep_dat_theo_gio && hotel.gia_theo_gio_thap_nhat
+                            ? `/hotels/${hotel.id_khachsan}?bookingMode=THEO_GIO&checkIn=${hourlyDate}&startTime=${encodeURIComponent(
+                                hourlyStart
+                              )}&hours=${stayPreset !== 'THEO_DEM' ? stayPreset : 2}`
+                            : `/hotels/${hotel.id_khachsan}?bookingMode=THEO_DEM&checkIn=${filters.ngay_nhan_phong}&checkOut=${filters.ngay_tra_phong}`
+                        }
                         className="btn btn-primary btn-sm"
                       >
-                        Đặt phòng
+                        {isVendor ? 'Xem trang KS' : isAdmin ? 'Xem giao diện' : 'Xem chi tiết'}
                       </Link>
                     </div>
                   </div>

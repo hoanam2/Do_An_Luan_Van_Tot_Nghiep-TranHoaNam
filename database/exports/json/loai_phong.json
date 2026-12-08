@@ -6,7 +6,8 @@
     "suc_chua": 2,
     "gia_moi_dem": "1850000.00",
     "dien_tich": 42,
-    "mo_ta_lp": "Ban công riêng hướng biển Mỹ Khê, giường King, bồn tắm nằm."
+    "mo_ta_lp": "Ban công riêng hướng biển Mỹ Khê, giường King, bồn tắm nằm.",
+    "gia_theo_gio": null
   },
   {
     "id_loaiphong": "2",
@@ -15,7 +16,8 @@
     "suc_chua": 4,
     "gia_moi_dem": "3400000.00",
     "dien_tich": 75,
-    "mo_ta_lp": "2 phòng ngủ rộng rãi, phòng khách riêng, miễn phí buffet sáng 4 khách."
+    "mo_ta_lp": "2 phòng ngủ rộng rãi, phòng khách riêng, miễn phí buffet sáng 4 khách.",
+    "gia_theo_gio": null
   },
   {
     "id_loaiphong": "3",
@@ -24,7 +26,8 @@
     "suc_chua": 2,
     "gia_moi_dem": "1250000.00",
     "dien_tich": 28,
-    "mo_ta_lp": "Phòng tiêu chuẩn đầy đủ tiện nghi công tác, bàn làm việc rộng."
+    "mo_ta_lp": "Phòng tiêu chuẩn đầy đủ tiện nghi công tác, bàn làm việc rộng.",
+    "gia_theo_gio": null
   },
   {
     "id_loaiphong": "4",
@@ -33,7 +36,8 @@
     "suc_chua": 2,
     "gia_moi_dem": "1950000.00",
     "dien_tich": 40,
-    "mo_ta_lp": "Tầng cao nhìn ra trung tâm thành phố, tặng kèm đồ uống tầng thượng."
+    "mo_ta_lp": "Tầng cao nhìn ra trung tâm thành phố, tặng kèm đồ uống tầng thượng.",
+    "gia_theo_gio": null
   },
   {
     "id_loaiphong": "5",
@@ -42,7 +46,8 @@
     "suc_chua": 2,
     "gia_moi_dem": "1100000.00",
     "dien_tich": 32,
-    "mo_ta_lp": "Ban công ngắm đồi thông săn mây buổi sáng, máy sưởi ấm áp."
+    "mo_ta_lp": "Ban công ngắm đồi thông săn mây buổi sáng, máy sưởi ấm áp.",
+    "gia_theo_gio": null
   },
   {
     "id_loaiphong": "6",
@@ -51,7 +56,8 @@
     "suc_chua": 4,
     "gia_moi_dem": "2350000.00",
     "dien_tich": 65,
-    "mo_ta_lp": "Nguyên căn riêng tư có lò sưởi và sân vườn BBQ ngoài trời."
+    "mo_ta_lp": "Nguyên căn riêng tư có lò sưởi và sân vườn BBQ ngoài trời.",
+    "gia_theo_gio": null
   },
   {
     "id_loaiphong": "7",
@@ -60,7 +66,8 @@
     "suc_chua": 2,
     "gia_moi_dem": "2650000.00",
     "dien_tich": 50,
-    "mo_ta_lp": "Bungalow sát biển riêng tư, ngắm hoàng hôn trực diện."
+    "mo_ta_lp": "Bungalow sát biển riêng tư, ngắm hoàng hôn trực diện.",
+    "gia_theo_gio": null
   },
   {
     "id_loaiphong": "8",
@@ -69,7 +76,8 @@
     "suc_chua": 4,
     "gia_moi_dem": "4500000.00",
     "dien_tich": 110,
-    "mo_ta_lp": "Hồ bơi riêng trong khuôn viên villa, dịch vụ quản gia 24/7."
+    "mo_ta_lp": "Hồ bơi riêng trong khuôn viên villa, dịch vụ quản gia 24/7.",
+    "gia_theo_gio": null
   },
   {
     "id_loaiphong": "9",
@@ -78,7 +86,8 @@
     "suc_chua": 2,
     "gia_moi_dem": "1350000.00",
     "dien_tich": 30,
-    "mo_ta_lp": "Nội thất Indochine sang trọng, cửa sổ nhìn ra phố cổ."
+    "mo_ta_lp": "Nội thất Indochine sang trọng, cửa sổ nhìn ra phố cổ.",
+    "gia_theo_gio": null
   },
   {
     "id_loaiphong": "10",
@@ -87,7 +96,8 @@
     "suc_chua": 2,
     "gia_moi_dem": "690000.00",
     "dien_tich": 25,
-    "mo_ta_lp": "Phòng gọn gàng thoáng mát, cách bãi biển 1 phút băng qua đường."
+    "mo_ta_lp": "Phòng gọn gàng thoáng mát, cách bãi biển 1 phút băng qua đường.",
+    "gia_theo_gio": "170000.00"
   },
   {
     "id_loaiphong": "11",
@@ -96,6 +106,267 @@
     "suc_chua": 4,
     "gia_moi_dem": "1150000.00",
     "dien_tich": 40,
-    "mo_ta_lp": "2 giường lớn cho nhóm bạn hoặc gia đình 4 người."
+    "mo_ta_lp": "2 giường lớn cho nhóm bạn hoặc gia đình 4 người.",
+    "gia_theo_gio": "290000.00"
+  },
+  {
+    "id_loaiphong": "12",
+    "id_khachsan": "7",
+    "ten_loaiphong": "Standard Mini Room (Theo giờ & Qua đêm)",
+    "suc_chua": 2,
+    "gia_moi_dem": "450000.00",
+    "dien_tich": 20,
+    "mo_ta_lp": "Phòng tiêu chuẩn ấm cúng, giường Queen, Smart TV, nhận phòng nhanh theo mốc 2h/3h hoặc qua đêm.",
+    "gia_theo_gio": "90000.00"
+  },
+  {
+    "id_loaiphong": "13",
+    "id_khachsan": "7",
+    "ten_loaiphong": "Deluxe Balcony Mini (Theo giờ & Qua đêm)",
+    "suc_chua": 2,
+    "gia_moi_dem": "620000.00",
+    "dien_tich": 26,
+    "mo_ta_lp": "Phòng mini có ban công thoáng mát, bồn tắm đứng, phù hợp nghỉ trưa 2-3 giờ hoặc lưu trú qua đêm.",
+    "gia_theo_gio": "120000.00"
+  },
+  {
+    "id_loaiphong": "14",
+    "id_khachsan": "8",
+    "ten_loaiphong": "Cine Mini Room (Máy chiếu Netflix)",
+    "suc_chua": 2,
+    "gia_moi_dem": "290000.00",
+    "dien_tich": 20,
+    "mo_ta_lp": "Phòng mini sạch đẹp có máy chiếu 4K, tài khoản Netflix sẵn, giường Queen êm ái.",
+    "gia_theo_gio": "70000.00"
+  },
+  {
+    "id_loaiphong": "15",
+    "id_khachsan": "8",
+    "ten_loaiphong": "VIP Cine Window (Có cửa sổ & Ghế lười)",
+    "suc_chua": 2,
+    "gia_moi_dem": "420000.00",
+    "dien_tich": 26,
+    "mo_ta_lp": "Phòng rộng có cửa sổ thoáng, ghế lười xem phim và bồn tắm đứng nước nóng.",
+    "gia_theo_gio": "95000.00"
+  },
+  {
+    "id_loaiphong": "16",
+    "id_khachsan": "9",
+    "ten_loaiphong": "Transit Standard Room",
+    "suc_chua": 2,
+    "gia_moi_dem": "340000.00",
+    "dien_tich": 19,
+    "mo_ta_lp": "Phòng cách âm tốt gần sân bay, bàn làm việc gọn gàng, phù hợp nghỉ trưa hoặc nối chuyến.",
+    "gia_theo_gio": "80000.00"
+  },
+  {
+    "id_loaiphong": "17",
+    "id_khachsan": "9",
+    "ten_loaiphong": "Transit Twin (2 Giường đơn)",
+    "suc_chua": 2,
+    "gia_moi_dem": "460000.00",
+    "dien_tich": 25,
+    "mo_ta_lp": "Phòng 2 giường đơn tiện cho đồng nghiệp đi công tác hoặc gia đình nhỏ.",
+    "gia_theo_gio": "105000.00"
+  },
+  {
+    "id_loaiphong": "18",
+    "id_khachsan": "10",
+    "ten_loaiphong": "Cozy Studio Ban Công",
+    "suc_chua": 2,
+    "gia_moi_dem": "580000.00",
+    "dien_tich": 32,
+    "mo_ta_lp": "Căn studio ngập tràn ánh sáng tự nhiên, có bếp từ, tủ lạnh và ban công thoáng.",
+    "gia_theo_gio": "120000.00"
+  },
+  {
+    "id_loaiphong": "19",
+    "id_khachsan": "10",
+    "ten_loaiphong": "Duplex Loft View Landmark",
+    "suc_chua": 4,
+    "gia_moi_dem": "920000.00",
+    "dien_tich": 48,
+    "mo_ta_lp": "Căn hộ gác lửng trần cao ngắm Landmark 81 về đêm, phù hợp nhóm bạn hoặc cặp đôi.",
+    "gia_theo_gio": "185000.00"
+  },
+  {
+    "id_loaiphong": "20",
+    "id_khachsan": "11",
+    "ten_loaiphong": "Garden Pool Villa 2 Phòng Ngủ",
+    "suc_chua": 4,
+    "gia_moi_dem": "2450000.00",
+    "dien_tich": 140,
+    "mo_ta_lp": "Biệt thự 2 phòng ngủ sân vườn xanh mát, hồ bơi riêng tư và phòng bếp đầy đủ.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "21",
+    "id_khachsan": "11",
+    "ten_loaiphong": "Grand Riverfront Villa 4 Phòng Ngủ",
+    "suc_chua": 8,
+    "gia_moi_dem": "4200000.00",
+    "dien_tich": 260,
+    "mo_ta_lp": "Biệt thự lớn ven sông Sài Gòn cho đại gia đình, có khu BBQ và bàn ăn ngoài trời.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "22",
+    "id_khachsan": "12",
+    "ten_loaiphong": "Indochine Deluxe King",
+    "suc_chua": 2,
+    "gia_moi_dem": "980000.00",
+    "dien_tich": 34,
+    "mo_ta_lp": "Nội thất gỗ trầm ấm, gạch bông nghệ thuật, ban công nhìn ra hàng cây xanh Quận 3.",
+    "gia_theo_gio": "210000.00"
+  },
+  {
+    "id_loaiphong": "23",
+    "id_khachsan": "12",
+    "ten_loaiphong": "Heritage Bathtub Suite",
+    "suc_chua": 2,
+    "gia_moi_dem": "1450000.00",
+    "dien_tich": 46,
+    "mo_ta_lp": "Suite lãng mạn có bồn tắm nằm sứ cổ điển, phòng khách nhỏ và máy pha cà phê espresso.",
+    "gia_theo_gio": "290000.00"
+  },
+  {
+    "id_loaiphong": "24",
+    "id_khachsan": "13",
+    "ten_loaiphong": "1BR Executive Apartment",
+    "suc_chua": 2,
+    "gia_moi_dem": "950000.00",
+    "dien_tich": 52,
+    "mo_ta_lp": "Căn hộ 1 phòng ngủ riêng biệt, phòng khách sofa lớn, bếp nấu và máy giặt sấy.",
+    "gia_theo_gio": "190000.00"
+  },
+  {
+    "id_loaiphong": "25",
+    "id_khachsan": "13",
+    "ten_loaiphong": "2BR Family Lake View",
+    "suc_chua": 4,
+    "gia_moi_dem": "1520000.00",
+    "dien_tich": 78,
+    "mo_ta_lp": "Căn hộ 2 phòng ngủ hướng hồ Bán Nguyệt, lý tưởng cho gia đình 4 người nghỉ dưỡng.",
+    "gia_theo_gio": "280000.00"
+  },
+  {
+    "id_loaiphong": "26",
+    "id_khachsan": "14",
+    "ten_loaiphong": "Royal Premier City View",
+    "suc_chua": 2,
+    "gia_moi_dem": "2150000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Phòng cao cấp kính chạm sàn ngắm trung tâm Quận 1, bao gồm buffet sáng 5 sao.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "27",
+    "id_khachsan": "14",
+    "ten_loaiphong": "Presidential River Suite",
+    "suc_chua": 3,
+    "gia_moi_dem": "3400000.00",
+    "dien_tich": 75,
+    "mo_ta_lp": "Suite sang trọng hướng sông Sài Gòn, phòng khách tiếp khách riêng và đặc quyền Executive Lounge.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "28",
+    "id_khachsan": "15",
+    "ten_loaiphong": "Business Deluxe King",
+    "suc_chua": 2,
+    "gia_moi_dem": "890000.00",
+    "dien_tich": 30,
+    "mo_ta_lp": "Bàn làm việc rộng chuẩn công thái học, Wi-Fi tốc độ cao, cách âm tốt.",
+    "gia_theo_gio": "180000.00"
+  },
+  {
+    "id_loaiphong": "29",
+    "id_khachsan": "15",
+    "ten_loaiphong": "Executive Corner Suite",
+    "suc_chua": 2,
+    "gia_moi_dem": "1320000.00",
+    "dien_tich": 44,
+    "mo_ta_lp": "Phòng góc 2 mặt kính thoáng rộng, có khu vực tiếp khách và máy pha cà phê.",
+    "gia_theo_gio": "260000.00"
+  },
+  {
+    "id_loaiphong": "30",
+    "id_khachsan": "16",
+    "ten_loaiphong": "Romantic Velvet Room",
+    "suc_chua": 2,
+    "gia_moi_dem": "550000.00",
+    "dien_tich": 26,
+    "mo_ta_lp": "Phòng thiết kế ánh sáng ấm cúng, Smart TV 55 inch, giường tròn hoặc giường King êm ái.",
+    "gia_theo_gio": "125000.00"
+  },
+  {
+    "id_loaiphong": "31",
+    "id_khachsan": "16",
+    "ten_loaiphong": "Jacuzzi Couple Suite",
+    "suc_chua": 2,
+    "gia_moi_dem": "790000.00",
+    "dien_tich": 36,
+    "mo_ta_lp": "Trang bị bồn tắm sục Jacuzzi đôi, loa Bluetooth và không gian riêng tư tuyệt đối.",
+    "gia_theo_gio": "165000.00"
+  },
+  {
+    "id_loaiphong": "32",
+    "id_khachsan": "17",
+    "ten_loaiphong": "Tropical Garden Bungalow",
+    "suc_chua": 2,
+    "gia_moi_dem": "2200000.00",
+    "dien_tich": 48,
+    "mo_ta_lp": "Bungalow mái lá hiện đại giữa khu vườn nhiệt đới yên bình, hiên gỗ thư giãn riêng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "33",
+    "id_khachsan": "17",
+    "ten_loaiphong": "Riverfront Pool Suite",
+    "suc_chua": 3,
+    "gia_moi_dem": "3500000.00",
+    "dien_tich": 68,
+    "mo_ta_lp": "Suite hướng thẳng sông Sài Gòn, bồn tắm ngoài trời và đặc quyền Spa giảm 20%.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "34",
+    "id_khachsan": "18",
+    "ten_loaiphong": "Superior Business Room",
+    "suc_chua": 2,
+    "gia_moi_dem": "850000.00",
+    "dien_tich": 28,
+    "mo_ta_lp": "Phòng tiêu chuẩn 4 sao hiện đại, gần SECC, Wi-Fi tốc độ cao và bàn làm việc lớn.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "35",
+    "id_khachsan": "18",
+    "ten_loaiphong": "Family Connecting Room",
+    "suc_chua": 4,
+    "gia_moi_dem": "1480000.00",
+    "dien_tich": 54,
+    "mo_ta_lp": "Phòng gia đình 2 giường lớn thông nhau, phù hợp gia đình 4 người.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "36",
+    "id_khachsan": "19",
+    "ten_loaiphong": "Skyline Deluxe Room",
+    "suc_chua": 2,
+    "gia_moi_dem": "960000.00",
+    "dien_tich": 32,
+    "mo_ta_lp": "Cửa kính lớn ngắm thành phố lung linh về đêm, thiết kế trẻ trung hiện đại.",
+    "gia_theo_gio": "195000.00"
+  },
+  {
+    "id_loaiphong": "37",
+    "id_khachsan": "19",
+    "ten_loaiphong": "Landmark Panorama Suite",
+    "suc_chua": 2,
+    "gia_moi_dem": "1550000.00",
+    "dien_tich": 48,
+    "mo_ta_lp": "Suite tầng cao nhìn trực diện Landmark 81, có bồn tắm kính ngắm view cực đẹp.",
+    "gia_theo_gio": "295000.00"
   }
 ]

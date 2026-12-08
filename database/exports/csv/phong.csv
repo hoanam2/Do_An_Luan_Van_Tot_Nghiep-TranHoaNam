@@ -27,3 +27,76 @@
 26,10,203,2,TRONG,Phòng tiêu chuẩn đầy đủ tiện nghi
 27,11,301,3,TRONG,Phòng tiêu chuẩn đầy đủ tiện nghi
 28,11,302,3,TRONG,Phòng tiêu chuẩn đầy đủ tiện nghi
+29,12,101,1,TRONG,Phòng mini tiêu chuẩn
+30,12,102,1,TRONG,Phòng mini tiêu chuẩn
+31,12,103,1,TRONG,Phòng mini cửa sổ thoáng
+32,12,104,1,TRONG,Phòng mini yên tĩnh
+33,13,201,2,TRONG,Có ban công nhỏ
+34,13,202,2,TRONG,Có ban công nhỏ
+35,13,203,2,TRONG,Góc yên tĩnh tầng 2
+36,14,101,1,TRONG,Cine Mini Room (Máy chiếu Netflix) - Quận 10
+37,14,102,1,TRONG,Cine Mini Room (Máy chiếu Netflix) - Quận 10
+38,14,103,1,TRONG,Cine Mini Room (Máy chiếu Netflix) - Quận 10
+39,14,104,1,TRONG,Cine Mini Room (Máy chiếu Netflix) - Quận 10
+40,15,201,2,TRONG,VIP Cine Window (Có cửa sổ & Ghế lười) - Quận 10
+41,15,202,2,TRONG,VIP Cine Window (Có cửa sổ & Ghế lười) - Quận 10
+42,15,203,2,TRONG,VIP Cine Window (Có cửa sổ & Ghế lười) - Quận 10
+43,16,101,1,TRONG,Transit Standard Room - Quận Tân Bình
+44,16,102,1,TRONG,Transit Standard Room - Quận Tân Bình
+45,16,103,1,TRONG,Transit Standard Room - Quận Tân Bình
+46,16,104,1,TRONG,Transit Standard Room - Quận Tân Bình
+47,17,201,2,TRONG,Transit Twin (2 Giường đơn) - Quận Tân Bình
+48,17,202,2,TRONG,Transit Twin (2 Giường đơn) - Quận Tân Bình
+49,17,203,2,TRONG,Transit Twin (2 Giường đơn) - Quận Tân Bình
+50,18,S01,1,TRONG,Cozy Studio Ban Công - Quận Bình Thạnh
+51,18,S02,1,TRONG,Cozy Studio Ban Công - Quận Bình Thạnh
+52,18,S03,1,TRONG,Cozy Studio Ban Công - Quận Bình Thạnh
+53,19,L01,1,TRONG,Duplex Loft View Landmark - Quận Bình Thạnh
+54,19,L02,1,TRONG,Duplex Loft View Landmark - Quận Bình Thạnh
+55,19,L03,1,TRONG,Duplex Loft View Landmark - Quận Bình Thạnh
+56,20,V01,1,TRONG,Garden Pool Villa 2 Phòng Ngủ - TP. Thủ Đức
+57,20,V02,1,TRONG,Garden Pool Villa 2 Phòng Ngủ - TP. Thủ Đức
+58,21,V03,1,TRONG,Grand Riverfront Villa 4 Phòng Ngủ - TP. Thủ Đức
+59,21,V04,1,TRONG,Grand Riverfront Villa 4 Phòng Ngủ - TP. Thủ Đức
+60,22,301,3,TRONG,Indochine Deluxe King - Quận 3
+61,22,302,3,TRONG,Indochine Deluxe King - Quận 3
+62,22,303,3,TRONG,Indochine Deluxe King - Quận 3
+63,23,401,4,TRONG,Heritage Bathtub Suite - Quận 3
+64,23,402,4,TRONG,Heritage Bathtub Suite - Quận 3
+65,24,A101,1,TRONG,1BR Executive Apartment - Quận 7
+66,24,A102,1,TRONG,1BR Executive Apartment - Quận 7
+67,24,A103,1,TRONG,1BR Executive Apartment - Quận 7
+68,25,A201,2,TRONG,2BR Family Lake View - Quận 7
+69,25,A202,2,TRONG,2BR Family Lake View - Quận 7
+70,26,1201,1,TRONG,Royal Premier City View - Quận 1
+71,26,1202,1,TRONG,Royal Premier City View - Quận 1
+72,26,1203,1,TRONG,Royal Premier City View - Quận 1
+73,27,1801,1,TRONG,Presidential River Suite - Quận 1
+74,27,1802,1,TRONG,Presidential River Suite - Quận 1
+75,28,501,5,TRONG,Business Deluxe King - Quận Phú Nhuận
+76,28,502,5,TRONG,Business Deluxe King - Quận Phú Nhuận
+77,28,503,5,TRONG,Business Deluxe King - Quận Phú Nhuận
+78,28,504,5,TRONG,Business Deluxe King - Quận Phú Nhuận
+79,29,601,6,TRONG,Executive Corner Suite - Quận Phú Nhuận
+80,29,602,6,TRONG,Executive Corner Suite - Quận Phú Nhuận
+81,30,201,2,TRONG,Romantic Velvet Room - Quận 3
+82,30,202,2,TRONG,Romantic Velvet Room - Quận 3
+83,30,203,2,TRONG,Romantic Velvet Room - Quận 3
+84,31,301,3,TRONG,Jacuzzi Couple Suite - Quận 3
+85,31,302,3,TRONG,Jacuzzi Couple Suite - Quận 3
+86,32,B01,1,TRONG,Tropical Garden Bungalow - TP. Thủ Đức
+87,32,B02,1,TRONG,Tropical Garden Bungalow - TP. Thủ Đức
+88,32,B03,1,TRONG,Tropical Garden Bungalow - TP. Thủ Đức
+89,33,R01,1,TRONG,Riverfront Pool Suite - TP. Thủ Đức
+90,33,R02,1,TRONG,Riverfront Pool Suite - TP. Thủ Đức
+91,34,401,4,TRONG,Superior Business Room - Quận 7
+92,34,402,4,TRONG,Superior Business Room - Quận 7
+93,34,403,4,TRONG,Superior Business Room - Quận 7
+94,34,404,4,TRONG,Superior Business Room - Quận 7
+95,35,501,5,TRONG,Family Connecting Room - Quận 7
+96,35,502,5,TRONG,Family Connecting Room - Quận 7
+97,36,701,7,TRONG,Skyline Deluxe Room - Quận Bình Thạnh
+98,36,702,7,TRONG,Skyline Deluxe Room - Quận Bình Thạnh
+99,36,703,7,TRONG,Skyline Deluxe Room - Quận Bình Thạnh
+100,37,801,8,TRONG,Landmark Panorama Suite - Quận Bình Thạnh
+101,37,802,8,TRONG,Landmark Panorama Suite - Quận Bình Thạnh

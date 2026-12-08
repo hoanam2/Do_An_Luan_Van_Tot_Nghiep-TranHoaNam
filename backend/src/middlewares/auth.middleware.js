@@ -1,41 +1,6 @@
 const jwt = require('jsonwebtoken');
-const db = require('../config/db');
-
-/**
- * Chuẩn hóa tên vai trò trong hệ thống.
- * Hỗ trợ ánh xạ linh hoạt nếu bảng vai_tro lưu tiếng Anh hoặc tiếng Việt.
- */
-const ROLES = Object.freeze({
-  USER: 'USER',
-  VENDOR: 'VENDOR',
-  ADMIN: 'ADMIN',
-});
-
-const ROLE_ALIAS_MAP = {
-  USER: ROLES.USER,
-  CUSTOMER: ROLES.USER,
-  KHACH_HANG: ROLES.USER,
-  'KHACH HANG': ROLES.USER,
-  'KHÁCH HÀNG': ROLES.USER,
-
-  VENDOR: ROLES.VENDOR,
-  SUPPLIER: ROLES.VENDOR,
-  NHA_CUNG_CAP: ROLES.VENDOR,
-  'NHA CUNG CAP': ROLES.VENDOR,
-  'NHÀ CUNG CẤP': ROLES.VENDOR,
-  CHU_KHACH_SAN: ROLES.VENDOR,
-
-  ADMIN: ROLES.ADMIN,
-  QUAN_TRI: ROLES.ADMIN,
-  QUAN_TRI_VIEN: ROLES.ADMIN,
-  'QUẢN TRỊ VIÊN': ROLES.ADMIN,
-};
-
-const normalizeRole = (rawRole) => {
-  if (!rawRole) return '';
-  const key = String(rawRole).trim().toUpperCase();
-  return ROLE_ALIAS_MAP[key] || key;
-};
+const { prisma } = require('../config/prisma');
+const { ROLES, ROLE_ALIAS_MAP, normalizeRole } = require('../constants');
 
 const extractBearerToken = (req) => {
   const authHeader = req.headers.authorization || req.headers.Authorization;
@@ -53,37 +18,20 @@ const loadUserFromToken = async (token) => {
   }
 
   const decoded = jwt.verify(token, process.env.JWT_SECRET);
-  const userId = decoded.id_nguoidung;
+  const userId = BigInt(decoded.id_nguoidung);
 
-  const result = await db.query(
-    `SELECT
-       nd.id_nguoidung,
-       nd.id_vaitro,
-       nd.ho_ten,
-       nd.email,
-       nd.sdt,
-       nd.avatar,
-       nd.trang_thai_tk,
-       vt.ten_vaitro,
-       ncc.id_ncc,
-       ncc.ten_doanh_nghiep,
-       ncc.ma_so_thue,
-       ncc.so_tai_khoan,
-       ncc.ty_le_chiet_khau,
-       ncc.trang_thai_duyet AS trang_thai_ncc
-     FROM nguoi_dung nd
-     INNER JOIN vai_tro vt ON nd.id_vaitro = vt.id_vaitro
-     LEFT JOIN ho_so_ncc ncc ON ncc.id_nguoidung = nd.id_nguoidung
-     WHERE nd.id_nguoidung = $1
-     LIMIT 1`,
-    [userId]
-  );
+  const row = await prisma.nguoi_dung.findUnique({
+    where: { id_nguoidung: userId },
+    include: {
+      vai_tro: true,
+      ho_so_ncc: true,
+    },
+  });
 
-  if (result.rowCount === 0) {
+  if (!row) {
     return null;
   }
 
-  const row = result.rows[0];
   return {
     id_nguoidung: Number(row.id_nguoidung),
     id_vaitro: Number(row.id_vaitro),
@@ -91,17 +39,17 @@ const loadUserFromToken = async (token) => {
     email: row.email,
     sdt: row.sdt,
     avatar: row.avatar,
-    ten_vaitro: row.ten_vaitro,
-    vai_tro: normalizeRole(row.ten_vaitro),
+    ten_vaitro: row.vai_tro.ten_vaitro,
+    vai_tro: normalizeRole(row.vai_tro.ten_vaitro),
     trang_thai_tk: row.trang_thai_tk,
-    ho_so_ncc: row.id_ncc
+    ho_so_ncc: row.ho_so_ncc
       ? {
-          id_ncc: Number(row.id_ncc),
-          ten_doanh_nghiep: row.ten_doanh_nghiep,
-          ma_so_thue: row.ma_so_thue,
-          so_tai_khoan: row.so_tai_khoan,
-          ty_le_chiet_khau: Number(row.ty_le_chiet_khau),
-          trang_thai_duyet: row.trang_thai_ncc,
+          id_ncc: Number(row.ho_so_ncc.id_ncc),
+          ten_doanh_nghiep: row.ho_so_ncc.ten_doanh_nghiep,
+          ma_so_thue: row.ho_so_ncc.ma_so_thue,
+          so_tai_khoan: row.ho_so_ncc.so_tai_khoan,
+          ty_le_chiet_khau: Number(row.ho_so_ncc.ty_le_chiet_khau),
+          trang_thai_duyet: row.ho_so_ncc.trang_thai_duyet,
         }
       : null,
   };

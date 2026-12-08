@@ -14,6 +14,7 @@ router.get('/invoices/:id', authenticate, paymentController.getInvoiceById);
 // Thanh toán
 router.post('/', authenticate, paymentController.createPayment);
 router.get('/booking/:bookingId', authenticate, paymentController.listPaymentsByBooking);
+router.post('/booking/:bookingId/collect-cash', authenticate, paymentController.collectCashAtCounter);
 router.post('/:id/confirm', authenticate, paymentController.confirmPayment);
 router.post('/:paymentId/invoice', authenticate, paymentController.createInvoice);
 

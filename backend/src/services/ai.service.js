@@ -1,101 +1,66 @@
-const db = require('../config/db');
+const { prisma } = require('../config/prisma');
 const { generateText, createEmbedding, validateVector } = require('../config/gemini');
 
-let embeddingColumnReady = false;
+const ensureEmbeddingColumn = async () => true;
 
 /**
- * Đảm bảo bảng khach_san đã có cột embedding REAL[] để lưu vector từ Gemini
- * và sử dụng trực tiếp với hàm cosine_similarity(REAL[], REAL[]) trong PostgreSQL.
+ * Tính độ tương đồng Cosin giữa 2 vector số thực.
  */
-const ensureEmbeddingColumn = async () => {
-  if (embeddingColumnReady) return true;
-
-  const checkRes = await db.query(
-    `SELECT EXISTS (
-       SELECT 1
-       FROM information_schema.columns
-       WHERE table_schema = 'public'
-         AND table_name = 'khach_san'
-         AND column_name = 'embedding'
-     ) AS has_col`
-  );
-
-  if (!checkRes.rows[0]?.has_col) {
-    await db.query('ALTER TABLE khach_san ADD COLUMN IF NOT EXISTS embedding REAL[]');
+const computeCosineSimilarity = (a, b) => {
+  if (!Array.isArray(a) || !Array.isArray(b) || a.length === 0 || a.length !== b.length) return 0;
+  let dot = 0;
+  let normA = 0;
+  let normB = 0;
+  for (let i = 0; i < a.length; i += 1) {
+    dot += a[i] * b[i];
+    normA += a[i] * a[i];
+    normB += b[i] * b[i];
   }
-
-  embeddingColumnReady = true;
-  return true;
+  if (normA === 0 || normB === 0) return 0;
+  return dot / (Math.sqrt(normA) * Math.sqrt(normB));
 };
 
-/**
- * Tổng hợp hồ sơ ngữ nghĩa giàu thông tin của một khách sạn để tạo vector embedding.
- */
 const buildHotelSemanticText = (hotel) => {
+  const amenities = (hotel.khach_san_tien_ich || []).map((x) => x.tien_ich.ten_tienich).join(', ');
+  const roomTypes = (hotel.loai_phong || [])
+    .map((lp) => `${lp.ten_loaiphong} (sức chứa ${lp.suc_chua} người, giá ${Number(lp.gia_moi_dem)} VND)`)
+    .join('; ');
+  const prices = (hotel.loai_phong || []).map((lp) => Number(lp.gia_moi_dem));
+  const minPrice = prices.length > 0 ? Math.min(...prices) : 0;
+  const maxPrice = prices.length > 0 ? Math.max(...prices) : 0;
+  const services = (hotel.dich_vu || []).map((dv) => dv.ten_dichvu).join(', ');
+
   const parts = [
     `Tên khách sạn: ${hotel.ten_khachsan}`,
     hotel.hang_sao ? `Hạng sao: ${hotel.hang_sao} sao` : '',
-    `Địa điểm: ${hotel.quan_huyen}, ${hotel.tinh_thanh}`,
+    `Địa điểm: ${hotel.dia_diem.quan_huyen}, ${hotel.dia_diem.tinh_thanh}`,
     `Địa chỉ: ${hotel.dia_chi}`,
     hotel.mo_ta ? `Mô tả: ${hotel.mo_ta}` : '',
-    hotel.danh_sach_tien_ich ? `Tiện ích nổi bật: ${hotel.danh_sach_tien_ich}` : '',
-    hotel.danh_sach_loai_phong ? `Các loại phòng: ${hotel.danh_sach_loai_phong}` : '',
-    hotel.gia_thap_nhat
-      ? `Giá phòng mỗi đêm từ ${Number(hotel.gia_thap_nhat).toLocaleString('vi-VN')} đến ${Number(hotel.gia_cao_nhat || hotel.gia_thap_nhat).toLocaleString('vi-VN')} VNĐ`
+    amenities ? `Tiện ích nổi bật: ${amenities}` : '',
+    roomTypes ? `Các loại phòng: ${roomTypes}` : '',
+    minPrice
+      ? `Giá phòng mỗi đêm từ ${minPrice.toLocaleString('vi-VN')} đến ${maxPrice.toLocaleString('vi-VN')} VNĐ`
       : '',
-    hotel.danh_sach_dich_vu ? `Dịch vụ đi kèm: ${hotel.danh_sach_dich_vu}` : '',
+    services ? `Dịch vụ đi kèm: ${services}` : '',
   ];
 
   return parts.filter(Boolean).join('. ');
 };
 
-/**
- * Lấy dữ liệu tổng hợp của 1 hoặc tất cả khách sạn để sinh vector embedding.
- */
 const fetchHotelsForEmbedding = async (hotelId = null) => {
-  const params = [];
-  let whereClause = '';
-  if (hotelId) {
-    params.push(Number(hotelId));
-    whereClause = 'WHERE ks.id_khachsan = $1';
-  }
-
-  const result = await db.query(
-    `SELECT
-       ks.id_khachsan,
-       ks.ten_khachsan,
-       ks.dia_chi,
-       ks.mo_ta,
-       ks.hang_sao,
-       dd.tinh_thanh,
-       dd.quan_huyen,
-       (SELECT string_agg(ti.ten_tienich, ', ')
-        FROM khach_san_tien_ich ksti
-        INNER JOIN tien_ich ti ON ti.id_tienich = ksti.id_tienich
-        WHERE ksti.id_khachsan = ks.id_khachsan) AS danh_sach_tien_ich,
-       (SELECT string_agg(lp.ten_loaiphong || ' (sức chứa ' || lp.suc_chua || ' người, giá ' || lp.gia_moi_dem || ' VND)', '; ')
-        FROM loai_phong lp
-        WHERE lp.id_khachsan = ks.id_khachsan) AS danh_sach_loai_phong,
-       (SELECT MIN(lp.gia_moi_dem) FROM loai_phong lp WHERE lp.id_khachsan = ks.id_khachsan) AS gia_thap_nhat,
-       (SELECT MAX(lp.gia_moi_dem) FROM loai_phong lp WHERE lp.id_khachsan = ks.id_khachsan) AS gia_cao_nhat,
-       (SELECT string_agg(dv.ten_dichvu, ', ')
-        FROM dich_vu dv
-        WHERE dv.id_khachsan = ks.id_khachsan) AS danh_sach_dich_vu
-     FROM khach_san ks
-     INNER JOIN dia_diem dd ON dd.id_diadiem = ks.id_diadiem
-     ${whereClause}
-     ORDER BY ks.id_khachsan ASC`,
-    params
-  );
-
-  return result.rows;
+  return prisma.khach_san.findMany({
+    where: hotelId ? { id_khachsan: BigInt(hotelId) } : {},
+    include: {
+      dia_diem: true,
+      khach_san_tien_ich: { include: { tien_ich: true } },
+      loai_phong: true,
+      dich_vu: true,
+    },
+    orderBy: { id_khachsan: 'asc' },
+  });
 };
 
-/**
- * Tạo và lưu vector embedding REAL[] cho một khách sạn cụ thể vào khach_san.embedding.
- */
 const syncSingleHotelEmbedding = async (hotelId) => {
-  await ensureEmbeddingColumn();
   const rows = await fetchHotelsForEmbedding(hotelId);
   if (rows.length === 0) {
     const err = new Error('Không tìm thấy khách sạn để tạo embedding.');
@@ -104,13 +69,12 @@ const syncSingleHotelEmbedding = async (hotelId) => {
   }
 
   const hotel = rows[0];
-  const semanticText = buildHotelSemanticText(hotel);
-  const vector = validateVector(await createEmbedding(semanticText));
+  const vector = validateVector(await createEmbedding(buildHotelSemanticText(hotel)));
 
-  await db.query(
-    'UPDATE khach_san SET embedding = $1::real[] WHERE id_khachsan = $2',
-    [vector, hotel.id_khachsan]
-  );
+  await prisma.khach_san.update({
+    where: { id_khachsan: hotel.id_khachsan },
+    data: { embedding: vector },
+  });
 
   return {
     id_khachsan: Number(hotel.id_khachsan),
@@ -119,34 +83,22 @@ const syncSingleHotelEmbedding = async (hotelId) => {
   };
 };
 
-/**
- * Đồng bộ vector embedding cho tất cả khách sạn (hoặc chỉ những khách sạn chưa có vector).
- */
 const syncAllHotelEmbeddings = async ({ onlyMissing = false } = {}) => {
-  await ensureEmbeddingColumn();
-
   const allHotels = await fetchHotelsForEmbedding();
-  let targetHotels = allHotels;
-
-  if (onlyMissing) {
-    const missingRes = await db.query(
-      'SELECT id_khachsan FROM khach_san WHERE embedding IS NULL'
-    );
-    const missingIds = new Set(missingRes.rows.map((r) => Number(r.id_khachsan)));
-    targetHotels = allHotels.filter((h) => missingIds.has(Number(h.id_khachsan)));
-  }
+  const targetHotels = onlyMissing
+    ? allHotels.filter((h) => !Array.isArray(h.embedding) || h.embedding.length === 0)
+    : allHotels;
 
   const synced = [];
   const failed = [];
 
   for (const hotel of targetHotels) {
     try {
-      const text = buildHotelSemanticText(hotel);
-      const vector = validateVector(await createEmbedding(text));
-      await db.query(
-        'UPDATE khach_san SET embedding = $1::real[] WHERE id_khachsan = $2',
-        [vector, hotel.id_khachsan]
-      );
+      const vector = validateVector(await createEmbedding(buildHotelSemanticText(hotel)));
+      await prisma.khach_san.update({
+        where: { id_khachsan: hotel.id_khachsan },
+        data: { embedding: vector },
+      });
       synced.push({
         id_khachsan: Number(hotel.id_khachsan),
         ten_khachsan: hotel.ten_khachsan,
@@ -170,10 +122,6 @@ const syncAllHotelEmbeddings = async ({ onlyMissing = false } = {}) => {
   };
 };
 
-/**
- * Dùng Gemini phân tích câu truy vấn ngôn ngữ tự nhiên tiếng Việt thành bộ lọc có cấu trúc.
- * Ví dụ: "Khách sạn 4 sao ở Đà Nẵng gần biển có hồ bơi giá dưới 2 triệu cho 2 người"
- */
 const extractFiltersFromNaturalQuery = async (userQuery) => {
   try {
     const prompt = `Phân tích câu tìm kiếm khách sạn sau của người dùng và trả về JSON thuần đúng cấu trúc:
@@ -202,9 +150,18 @@ Câu truy vấn: "${userQuery}"`;
     return {
       tinh_thanh: parsed.tinh_thanh || null,
       hang_sao_min: Number.isInteger(Number(parsed.hang_sao_min)) ? Number(parsed.hang_sao_min) : null,
-      min_price: Number.isFinite(Number(parsed.min_price)) && Number(parsed.min_price) > 0 ? Number(parsed.min_price) : null,
-      max_price: Number.isFinite(Number(parsed.max_price)) && Number(parsed.max_price) > 0 ? Number(parsed.max_price) : null,
-      so_khach: Number.isInteger(Number(parsed.so_khach)) && Number(parsed.so_khach) > 0 ? Number(parsed.so_khach) : null,
+      min_price:
+        Number.isFinite(Number(parsed.min_price)) && Number(parsed.min_price) > 0
+          ? Number(parsed.min_price)
+          : null,
+      max_price:
+        Number.isFinite(Number(parsed.max_price)) && Number(parsed.max_price) > 0
+          ? Number(parsed.max_price)
+          : null,
+      so_khach:
+        Number.isInteger(Number(parsed.so_khach)) && Number(parsed.so_khach) > 0
+          ? Number(parsed.so_khach)
+          : null,
       semantic_query: parsed.semantic_query || userQuery,
     };
   } catch (_err) {
@@ -220,8 +177,7 @@ Câu truy vấn: "${userQuery}"`;
 };
 
 /**
- * Tìm kiếm khách sạn lai (Hybrid Semantic Search):
- * Kết hợp bộ lọc SQL chuẩn + xếp hạng độ tương đồng bằng hàm PostgreSQL cosine_similarity(REAL[], REAL[]).
+ * Tìm kiếm khách sạn lai (Hybrid Semantic Search) bằng Prisma ORM + Gemini AI Embedding.
  */
 const runSemanticHotelSearch = async ({
   queryText,
@@ -231,9 +187,9 @@ const runSemanticHotelSearch = async ({
   ngay_tra_phong = null,
   overrideFilters = {},
 }) => {
-  await ensureEmbeddingColumn();
-
-  const hasGeminiKey = Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== 'your_gemini_api_key');
+  const hasGeminiKey = Boolean(
+    process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== 'your_gemini_api_key'
+  );
 
   let extracted = {
     tinh_thanh: null,
@@ -268,156 +224,141 @@ const runSemanticHotelSearch = async ({
     so_khach: overrideFilters.so_khach ?? extracted.so_khach,
   };
 
-  // Kiểm tra có khách sạn nào đã có embedding chưa
-  let useVectorSql = false;
-  if (queryVector) {
-    const embCheck = await db.query(
-      `SELECT EXISTS (
-         SELECT 1 FROM khach_san
-         WHERE trang_thai_duyet = 'DA_DUYET' AND embedding IS NOT NULL
-       ) AS has_embeddings`
-    );
-    useVectorSql = Boolean(embCheck.rows[0]?.has_embeddings);
-    if (!useVectorSql) {
-      searchMode = 'FILTER_FALLBACK_NO_EMBEDDINGS_YET';
-    }
-  }
-
-  const conditions = [`ks.trang_thai_duyet = 'DA_DUYET'`];
-  const params = [];
-
-  let similaritySelect = '0::float8 AS similarity_score';
-  let orderClause = 'diem_danh_gia DESC, ks.hang_sao DESC NULLS LAST, ks.id_khachsan DESC';
-
-  if (useVectorSql) {
-    params.push(queryVector);
-    const vecParam = `$${params.length}::real[]`;
-    similaritySelect = `CASE WHEN ks.embedding IS NOT NULL THEN ROUND(cosine_similarity(ks.embedding, ${vecParam})::numeric, 4)::float8 ELSE 0::float8 END AS similarity_score`;
-    conditions.push(`(ks.embedding IS NOT NULL AND cosine_similarity(ks.embedding, ${vecParam}) >= $${params.length + 1})`);
-    params.push(Number(minSimilarity));
-    orderClause = 'similarity_score DESC, diem_danh_gia DESC, ks.id_khachsan DESC';
-  } else if (queryText && !filters.tinh_thanh) {
-    params.push(`%${String(queryText).trim()}%`);
-    const kw = `$${params.length}`;
-    conditions.push(
-      `(ks.ten_khachsan ILIKE ${kw} OR ks.mo_ta ILIKE ${kw} OR ks.dia_chi ILIKE ${kw} OR dd.tinh_thanh ILIKE ${kw} OR dd.quan_huyen ILIKE ${kw})`
-    );
-  }
+  const andConditions = [{ trang_thai_duyet: 'DA_DUYET' }];
 
   if (filters.tinh_thanh) {
-    params.push(`%${String(filters.tinh_thanh).trim()}%`);
-    conditions.push(`(dd.tinh_thanh ILIKE $${params.length} OR dd.quan_huyen ILIKE $${params.length})`);
+    const loc = String(filters.tinh_thanh).trim();
+    andConditions.push({
+      OR: [
+        { dia_diem: { tinh_thanh: { contains: loc, mode: 'insensitive' } } },
+        { dia_diem: { quan_huyen: { contains: loc, mode: 'insensitive' } } },
+      ],
+    });
   }
 
   if (filters.hang_sao_min) {
-    params.push(Number(filters.hang_sao_min));
-    conditions.push(`ks.hang_sao >= $${params.length}`);
+    andConditions.push({ hang_sao: { gte: Number(filters.hang_sao_min) } });
   }
-
   if (filters.min_price) {
-    params.push(Number(filters.min_price));
-    conditions.push(
-      `EXISTS (SELECT 1 FROM loai_phong lp WHERE lp.id_khachsan = ks.id_khachsan AND lp.gia_moi_dem >= $${params.length})`
-    );
+    andConditions.push({ loai_phong: { some: { gia_moi_dem: { gte: Number(filters.min_price) } } } });
   }
-
   if (filters.max_price) {
-    params.push(Number(filters.max_price));
-    conditions.push(
-      `EXISTS (SELECT 1 FROM loai_phong lp WHERE lp.id_khachsan = ks.id_khachsan AND lp.gia_moi_dem <= $${params.length})`
-    );
+    andConditions.push({ loai_phong: { some: { gia_moi_dem: { lte: Number(filters.max_price) } } } });
   }
 
   if (ngay_nhan_phong && ngay_tra_phong) {
-    params.push(ngay_nhan_phong, ngay_tra_phong);
-    const checkInParam = `$${params.length - 1}`;
-    const checkOutParam = `$${params.length}`;
-    let capCond = '';
-    if (filters.so_khach) {
-      params.push(Number(filters.so_khach));
-      capCond = `AND lp.suc_chua >= $${params.length}`;
-    }
-    conditions.push(
-      `EXISTS (
-        SELECT 1 FROM loai_phong lp
-        INNER JOIN phong p ON p.id_loaiphong = lp.id_loaiphong
-        WHERE lp.id_khachsan = ks.id_khachsan
-          ${capCond}
-          AND UPPER(p.trang_thai_phong) NOT IN ('BAO_TRI', 'TAM_NGUNG')
-          AND NOT EXISTS (
-            SELECT 1 FROM chi_tiet_dat_phong ctdp
-            INNER JOIN don_dat_phong ddp ON ddp.id_dondat = ctdp.id_dondat
-            WHERE ctdp.id_phong = p.id_phong
-              AND UPPER(ddp.trang_thai_don) NOT IN ('DA_HUY', 'TU_CHOI')
-              AND ddp.ngay_nhan_phong < ${checkOutParam}::date
-              AND ddp.ngay_tra_phong > ${checkInParam}::date
-          )
-      )`
-    );
+    andConditions.push({
+      loai_phong: {
+        some: {
+          ...(filters.so_khach ? { suc_chua: { gte: Number(filters.so_khach) } } : {}),
+          phong: {
+            some: {
+              trang_thai_phong: { notIn: ['BAO_TRI', 'TAM_NGUNG'] },
+              chi_tiet_dat_phong: {
+                none: {
+                  don_dat_phong: {
+                    trang_thai_don: { notIn: ['DA_HUY', 'TU_CHOI'] },
+                    ngay_nhan_phong: { lt: new Date(`${ngay_tra_phong}T00:00:00.000Z`) },
+                    ngay_tra_phong: { gt: new Date(`${ngay_nhan_phong}T00:00:00.000Z`) },
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+    });
   } else if (filters.so_khach) {
-    params.push(Number(filters.so_khach));
-    conditions.push(
-      `EXISTS (SELECT 1 FROM loai_phong lp WHERE lp.id_khachsan = ks.id_khachsan AND lp.suc_chua >= $${params.length})`
-    );
+    andConditions.push({ loai_phong: { some: { suc_chua: { gte: Number(filters.so_khach) } } } });
   }
 
-  params.push(Math.min(30, Math.max(1, Number(limit) || 6)));
-  const limitParam = `$${params.length}`;
+  const hotels = await prisma.khach_san.findMany({
+    where: { AND: andConditions },
+    include: {
+      dia_diem: true,
+      loai_phong: { select: { gia_moi_dem: true } },
+      danh_gia: { where: { trang_thai_duyet: 'HIEN_THI' }, select: { so_sao: true } },
+      khach_san_tien_ich: {
+        include: { tien_ich: true },
+        orderBy: { tien_ich: { ten_tienich: 'asc' } },
+      },
+    },
+  });
 
-  const sql = `
-    SELECT
-      ks.id_khachsan,
-      ks.ten_khachsan,
-      ks.dia_chi,
-      ks.mo_ta,
-      ks.hang_sao,
-      dd.tinh_thanh,
-      dd.quan_huyen,
-      ${similaritySelect},
-      COALESCE(lp_stats.gia_thap_nhat, 0)::numeric AS gia_thap_nhat,
-      COALESCE(lp_stats.gia_cao_nhat, 0)::numeric AS gia_cao_nhat,
-      COALESCE(dg_stats.diem_danh_gia, 0)::numeric(3,2) AS diem_danh_gia,
-      COALESCE(dg_stats.so_luot_danh_gia, 0)::int AS so_luot_danh_gia,
-      COALESCE(ti_agg.tien_ich, '[]'::json) AS tien_ich
-    FROM khach_san ks
-    INNER JOIN dia_diem dd ON dd.id_diadiem = ks.id_diadiem
-    LEFT JOIN LATERAL (
-      SELECT MIN(gia_moi_dem) AS gia_thap_nhat, MAX(gia_moi_dem) AS gia_cao_nhat
-      FROM loai_phong WHERE id_khachsan = ks.id_khachsan
-    ) lp_stats ON TRUE
-    LEFT JOIN LATERAL (
-      SELECT ROUND(AVG(so_sao)::numeric, 2) AS diem_danh_gia, COUNT(*)::int AS so_luot_danh_gia
-      FROM danh_gia WHERE id_khachsan = ks.id_khachsan AND trang_thai_duyet = 'HIEN_THI'
-    ) dg_stats ON TRUE
-    LEFT JOIN LATERAL (
-      SELECT json_agg(ti.ten_tienich ORDER BY ti.ten_tienich) AS tien_ich
-      FROM khach_san_tien_ich ksti
-      INNER JOIN tien_ich ti ON ti.id_tienich = ksti.id_tienich
-      WHERE ksti.id_khachsan = ks.id_khachsan
-    ) ti_agg ON TRUE
-    WHERE ${conditions.join(' AND ')}
-    ORDER BY ${orderClause}
-    LIMIT ${limitParam}
-  `;
+  const hasAnyEmbeddings = hotels.some((h) => Array.isArray(h.embedding) && h.embedding.length > 0);
+  const useVector = Boolean(queryVector && hasAnyEmbeddings);
+  if (queryVector && !hasAnyEmbeddings) {
+    searchMode = 'FILTER_FALLBACK_NO_EMBEDDINGS_YET';
+  }
 
-  const result = await db.query(sql, params);
+  const kwLower = String(queryText || '').trim().toLowerCase();
+  const maxResults = Math.min(30, Math.max(1, Number(limit) || 6));
+
+  let results = hotels.map((h) => {
+    const prices = h.loai_phong.map((lp) => Number(lp.gia_moi_dem));
+    const reviewCount = h.danh_gia.length;
+    const avgRating =
+      reviewCount > 0
+        ? Math.round((h.danh_gia.reduce((s, r) => s + r.so_sao, 0) / reviewCount) * 100) / 100
+        : 0;
+    const simScore =
+      useVector && Array.isArray(h.embedding) && h.embedding.length === queryVector.length
+        ? Math.round(computeCosineSimilarity(h.embedding, queryVector) * 10000) / 10000
+        : 0;
+
+    return {
+      id_khachsan: Number(h.id_khachsan),
+      ten_khachsan: h.ten_khachsan,
+      dia_chi: h.dia_chi,
+      mo_ta: h.mo_ta,
+      hang_sao: h.hang_sao,
+      tinh_thanh: h.dia_diem.tinh_thanh,
+      quan_huyen: h.dia_diem.quan_huyen,
+      similarity_score: simScore,
+      gia_thap_nhat: prices.length > 0 ? Math.min(...prices) : 0,
+      gia_cao_nhat: prices.length > 0 ? Math.max(...prices) : 0,
+      diem_danh_gia: avgRating,
+      so_luot_danh_gia: reviewCount,
+      tien_ich: h.khach_san_tien_ich.map((x) => x.tien_ich.ten_tienich),
+    };
+  });
+
+  if (useVector) {
+    results = results
+      .filter((r) => r.similarity_score >= Number(minSimilarity))
+      .sort(
+        (a, b) =>
+          b.similarity_score - a.similarity_score ||
+          b.diem_danh_gia - a.diem_danh_gia ||
+          b.id_khachsan - a.id_khachsan
+      );
+  } else {
+    if (kwLower && !filters.tinh_thanh) {
+      const matched = results.filter((r) =>
+        `${r.ten_khachsan} ${r.mo_ta || ''} ${r.dia_chi} ${r.tinh_thanh} ${r.quan_huyen} ${r.tien_ich.join(' ')}`
+          .toLowerCase()
+          .includes(kwLower)
+      );
+      if (matched.length > 0) results = matched;
+    }
+    results.sort(
+      (a, b) =>
+        b.diem_danh_gia - a.diem_danh_gia ||
+        (b.hang_sao || 0) - (a.hang_sao || 0) ||
+        b.id_khachsan - a.id_khachsan
+    );
+  }
 
   return {
     mode: searchMode,
     extracted_filters: filters,
-    hotels: result.rows.map((r) => ({
-      ...r,
-      id_khachsan: Number(r.id_khachsan),
-      gia_thap_nhat: Number(r.gia_thap_nhat),
-      gia_cao_nhat: Number(r.gia_cao_nhat),
-      diem_danh_gia: Number(r.diem_danh_gia),
-      similarity_score: Number(r.similarity_score || 0),
-    })),
+    hotels: results.slice(0, maxResults),
   };
 };
 
 module.exports = {
   ensureEmbeddingColumn,
+  computeCosineSimilarity,
   buildHotelSemanticText,
   syncSingleHotelEmbedding,
   syncAllHotelEmbeddings,

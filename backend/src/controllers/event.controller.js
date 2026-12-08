@@ -1,43 +1,41 @@
-const db = require('../config/db');
-const { ROLES } = require('../middlewares/auth.middleware');
+const { prisma } = require('../config/prisma');
+const { ROLES } = require('../constants');
 
-let eventsTableReady = false;
+let eventsSeeded = false;
 
-/**
- * Tự động khởi tạo bảng su_kien_dac_quyen (idempotent) phục vụ quản trị sự kiện đặc quyền khách hàng.
- */
-const ensureEventsTable = async () => {
-  if (eventsTableReady) return true;
-
-  await db.query(`
-    CREATE TABLE IF NOT EXISTS su_kien_dac_quyen (
-      id_sukien BIGSERIAL PRIMARY KEY,
-      tieu_de VARCHAR(200) NOT NULL,
-      mo_ta TEXT NOT NULL,
-      doi_tuong VARCHAR(60) NOT NULL DEFAULT 'TAT_CA',
-      dac_quyen VARCHAR(255) NOT NULL,
-      ma_voucher_kem VARCHAR(50),
-      ngay_batdau TIMESTAMPTZ NOT NULL,
-      ngay_ketthuc TIMESTAMPTZ NOT NULL,
-      trang_thai VARCHAR(30) NOT NULL DEFAULT 'DANG_DIEN_RA',
-      ngay_tao TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-      CHECK (ngay_ketthuc > ngay_batdau)
-    )
-  `);
-
-  // Khởi tạo 2 sự kiện đặc quyền mẫu nếu bảng đang trống
-  const countRes = await db.query('SELECT COUNT(*)::int AS c FROM su_kien_dac_quyen');
-  if (countRes.rows[0].c === 0) {
-    await db.query(
-      `INSERT INTO su_kien_dac_quyen (tieu_de, mo_ta, doi_tuong, dac_quyen, ma_voucher_kem, ngay_batdau, ngay_ketthuc, trang_thai)
-       VALUES
-         ('Đêm Hội Thành Viên StayWithUs', 'Ưu đãi độc quyền tặng mã giảm giá và miễn phí nhận phòng sớm cho khách hàng đăng nhập tài khoản StayWithUs.', 'THANH_VIEN', 'Giảm 10% tổng đơn + Ưu tiên nhận phòng sớm 2 giờ', 'WELCOME10', NOW() - INTERVAL '1 day', NOW() + INTERVAL '180 days', 'DANG_DIEN_RA'),
-         ('Tuần Lễ Nghỉ Dưỡng Biển Hè VIP', 'Sự kiện đặc quyền áp dụng cho các khu nghỉ dưỡng biển 4-5 sao tại Đà Nẵng, Phú Quốc và Nha Trang.', 'KHACH_VIP', 'Giảm trực tiếp 200.000đ + Miễn phí nâng hạng phòng nếu còn trống', 'GIAM200K', NOW() - INTERVAL '1 day', NOW() + INTERVAL '120 days', 'DANG_DIEN_RA')`
-    );
+const ensureSampleEvents = async () => {
+  if (eventsSeeded) return;
+  const count = await prisma.su_kien_dac_quyen.count();
+  if (count === 0) {
+    const now = Date.now();
+    await prisma.su_kien_dac_quyen.createMany({
+      data: [
+        {
+          tieu_de: 'Đêm Hội Thành Viên StayWithUs',
+          mo_ta:
+            'Ưu đãi độc quyền tặng mã giảm giá và miễn phí nhận phòng sớm cho khách hàng đăng nhập tài khoản StayWithUs.',
+          doi_tuong: 'THANH_VIEN',
+          dac_quyen: 'Giảm 10% tổng đơn + Ưu tiên nhận phòng sớm 2 giờ',
+          ma_voucher_kem: 'WELCOME10',
+          ngay_batdau: new Date(now - 24 * 60 * 60 * 1000),
+          ngay_ketthuc: new Date(now + 180 * 24 * 60 * 60 * 1000),
+          trang_thai: 'DANG_DIEN_RA',
+        },
+        {
+          tieu_de: 'Tuần Lễ Nghỉ Dưỡng Biển Hè VIP',
+          mo_ta:
+            'Sự kiện đặc quyền áp dụng cho các khu nghỉ dưỡng biển 4-5 sao tại Đà Nẵng, Phú Quốc và Nha Trang.',
+          doi_tuong: 'KHACH_VIP',
+          dac_quyen: 'Giảm trực tiếp 200.000đ + Miễn phí nâng hạng phòng nếu còn trống',
+          ma_voucher_kem: 'GIAM200K',
+          ngay_batdau: new Date(now - 24 * 60 * 60 * 1000),
+          ngay_ketthuc: new Date(now + 120 * 24 * 60 * 60 * 1000),
+          trang_thai: 'DANG_DIEN_RA',
+        },
+      ],
+    });
   }
-
-  eventsTableReady = true;
-  return true;
+  eventsSeeded = true;
 };
 
 const formatEvent = (row) => ({
@@ -55,26 +53,28 @@ const formatEvent = (row) => ({
 
 /**
  * GET /api/events
- * Khách xem các sự kiện đặc quyền đang diễn ra; Admin truyền ?all=true để xem tất cả.
  */
 const listEvents = async (req, res, next) => {
   try {
-    await ensureEventsTable();
+    await ensureSampleEvents();
     const showAll =
       String(req.query.all).toLowerCase() === 'true' && req.user?.vai_tro === ROLES.ADMIN;
+    const now = new Date();
 
-    const sql = showAll
-      ? 'SELECT * FROM su_kien_dac_quyen ORDER BY id_sukien DESC'
-      : `SELECT * FROM su_kien_dac_quyen
-         WHERE UPPER(trang_thai) = 'DANG_DIEN_RA'
-           AND NOW() >= ngay_batdau
-           AND NOW() <= ngay_ketthuc
-         ORDER BY id_sukien DESC`;
+    const rows = await prisma.su_kien_dac_quyen.findMany({
+      where: showAll
+        ? {}
+        : {
+            trang_thai: { equals: 'DANG_DIEN_RA', mode: 'insensitive' },
+            ngay_batdau: { lte: now },
+            ngay_ketthuc: { gte: now },
+          },
+      orderBy: { id_sukien: 'desc' },
+    });
 
-    const result = await db.query(sql);
     return res.status(200).json({
       success: true,
-      data: result.rows.map(formatEvent),
+      data: rows.map(formatEvent),
     });
   } catch (error) {
     return next(error);
@@ -86,7 +86,7 @@ const listEvents = async (req, res, next) => {
  */
 const createEvent = async (req, res, next) => {
   try {
-    await ensureEventsTable();
+    await ensureSampleEvents();
     const {
       tieu_de,
       mo_ta,
@@ -121,27 +121,23 @@ const createEvent = async (req, res, next) => {
       });
     }
 
-    const inserted = await db.query(
-      `INSERT INTO su_kien_dac_quyen
-         (tieu_de, mo_ta, doi_tuong, dac_quyen, ma_voucher_kem, ngay_batdau, ngay_ketthuc, trang_thai)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
-       RETURNING *`,
-      [
-        String(tieu_de).trim(),
-        String(mo_ta).trim(),
-        String(doi_tuong).trim().toUpperCase(),
-        String(dac_quyen).trim(),
-        ma_voucher_kem ? String(ma_voucher_kem).trim().toUpperCase() : null,
-        startDate.toISOString(),
-        endDate.toISOString(),
-        String(trang_thai).trim().toUpperCase(),
-      ]
-    );
+    const created = await prisma.su_kien_dac_quyen.create({
+      data: {
+        tieu_de: String(tieu_de).trim(),
+        mo_ta: String(mo_ta).trim(),
+        doi_tuong: String(doi_tuong).trim().toUpperCase(),
+        dac_quyen: String(dac_quyen).trim(),
+        ma_voucher_kem: ma_voucher_kem ? String(ma_voucher_kem).trim().toUpperCase() : null,
+        ngay_batdau: startDate,
+        ngay_ketthuc: endDate,
+        trang_thai: String(trang_thai).trim().toUpperCase(),
+      },
+    });
 
     return res.status(201).json({
       success: true,
       message: 'Tạo sự kiện đặc quyền cho khách hàng thành công.',
-      data: formatEvent(inserted.rows[0]),
+      data: formatEvent(created),
     });
   } catch (error) {
     return next(error);
@@ -153,16 +149,13 @@ const createEvent = async (req, res, next) => {
  */
 const updateEvent = async (req, res, next) => {
   try {
-    await ensureEventsTable();
-    const eventId = Number(req.params.id);
-    const existing = await db.query('SELECT * FROM su_kien_dac_quyen WHERE id_sukien = $1 LIMIT 1', [
-      eventId,
-    ]);
-    if (existing.rowCount === 0) {
+    await ensureSampleEvents();
+    const eventId = BigInt(req.params.id);
+    const cur = await prisma.su_kien_dac_quyen.findUnique({ where: { id_sukien: eventId } });
+    if (!cur) {
       return res.status(404).json({ success: false, message: 'Không tìm thấy sự kiện.' });
     }
 
-    const cur = existing.rows[0];
     const nextStart =
       req.body.ngay_batdau !== undefined ? new Date(req.body.ngay_batdau) : new Date(cur.ngay_batdau);
     const nextEnd =
@@ -175,39 +168,33 @@ const updateEvent = async (req, res, next) => {
       });
     }
 
-    const updated = await db.query(
-      `UPDATE su_kien_dac_quyen
-       SET tieu_de = $1,
-           mo_ta = $2,
-           doi_tuong = $3,
-           dac_quyen = $4,
-           ma_voucher_kem = $5,
-           ngay_batdau = $6,
-           ngay_ketthuc = $7,
-           trang_thai = $8
-       WHERE id_sukien = $9
-       RETURNING *`,
-      [
-        req.body.tieu_de !== undefined ? String(req.body.tieu_de).trim() : cur.tieu_de,
-        req.body.mo_ta !== undefined ? String(req.body.mo_ta).trim() : cur.mo_ta,
-        req.body.doi_tuong !== undefined ? String(req.body.doi_tuong).trim().toUpperCase() : cur.doi_tuong,
-        req.body.dac_quyen !== undefined ? String(req.body.dac_quyen).trim() : cur.dac_quyen,
-        req.body.ma_voucher_kem !== undefined
-          ? req.body.ma_voucher_kem
-            ? String(req.body.ma_voucher_kem).trim().toUpperCase()
-            : null
-          : cur.ma_voucher_kem,
-        nextStart.toISOString(),
-        nextEnd.toISOString(),
-        req.body.trang_thai !== undefined ? String(req.body.trang_thai).trim().toUpperCase() : cur.trang_thai,
-        eventId,
-      ]
-    );
+    const updated = await prisma.su_kien_dac_quyen.update({
+      where: { id_sukien: eventId },
+      data: {
+        tieu_de: req.body.tieu_de !== undefined ? String(req.body.tieu_de).trim() : cur.tieu_de,
+        mo_ta: req.body.mo_ta !== undefined ? String(req.body.mo_ta).trim() : cur.mo_ta,
+        doi_tuong:
+          req.body.doi_tuong !== undefined ? String(req.body.doi_tuong).trim().toUpperCase() : cur.doi_tuong,
+        dac_quyen: req.body.dac_quyen !== undefined ? String(req.body.dac_quyen).trim() : cur.dac_quyen,
+        ma_voucher_kem:
+          req.body.ma_voucher_kem !== undefined
+            ? req.body.ma_voucher_kem
+              ? String(req.body.ma_voucher_kem).trim().toUpperCase()
+              : null
+            : cur.ma_voucher_kem,
+        ngay_batdau: nextStart,
+        ngay_ketthuc: nextEnd,
+        trang_thai:
+          req.body.trang_thai !== undefined
+            ? String(req.body.trang_thai).trim().toUpperCase()
+            : cur.trang_thai,
+      },
+    });
 
     return res.status(200).json({
       success: true,
       message: 'Cập nhật sự kiện đặc quyền thành công.',
-      data: formatEvent(updated.rows[0]),
+      data: formatEvent(updated),
     });
   } catch (error) {
     return next(error);
@@ -219,15 +206,17 @@ const updateEvent = async (req, res, next) => {
  */
 const deleteEvent = async (req, res, next) => {
   try {
-    await ensureEventsTable();
-    const eventId = Number(req.params.id);
-    const deleted = await db.query(
-      'DELETE FROM su_kien_dac_quyen WHERE id_sukien = $1 RETURNING id_sukien',
-      [eventId]
-    );
-    if (deleted.rowCount === 0) {
+    await ensureSampleEvents();
+    const eventId = BigInt(req.params.id);
+    const existing = await prisma.su_kien_dac_quyen.findUnique({
+      where: { id_sukien: eventId },
+      select: { id_sukien: true },
+    });
+    if (!existing) {
       return res.status(404).json({ success: false, message: 'Không tìm thấy sự kiện.' });
     }
+
+    await prisma.su_kien_dac_quyen.delete({ where: { id_sukien: eventId } });
     return res.status(200).json({
       success: true,
       message: 'Xóa sự kiện đặc quyền thành công.',

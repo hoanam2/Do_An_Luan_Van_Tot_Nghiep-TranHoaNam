@@ -142,5 +142,265 @@
   {
     "id_khachsan": "6",
     "id_tienich": "10"
+  },
+  {
+    "id_khachsan": "7",
+    "id_tienich": "1"
+  },
+  {
+    "id_khachsan": "7",
+    "id_tienich": "2"
+  },
+  {
+    "id_khachsan": "7",
+    "id_tienich": "3"
+  },
+  {
+    "id_khachsan": "7",
+    "id_tienich": "4"
+  },
+  {
+    "id_khachsan": "7",
+    "id_tienich": "5"
+  },
+  {
+    "id_khachsan": "8",
+    "id_tienich": "1"
+  },
+  {
+    "id_khachsan": "8",
+    "id_tienich": "3"
+  },
+  {
+    "id_khachsan": "8",
+    "id_tienich": "9"
+  },
+  {
+    "id_khachsan": "9",
+    "id_tienich": "1"
+  },
+  {
+    "id_khachsan": "9",
+    "id_tienich": "3"
+  },
+  {
+    "id_khachsan": "9",
+    "id_tienich": "8"
+  },
+  {
+    "id_khachsan": "9",
+    "id_tienich": "9"
+  },
+  {
+    "id_khachsan": "10",
+    "id_tienich": "1"
+  },
+  {
+    "id_khachsan": "10",
+    "id_tienich": "3"
+  },
+  {
+    "id_khachsan": "10",
+    "id_tienich": "9"
+  },
+  {
+    "id_khachsan": "10",
+    "id_tienich": "12"
+  },
+  {
+    "id_khachsan": "11",
+    "id_tienich": "1"
+  },
+  {
+    "id_khachsan": "11",
+    "id_tienich": "2"
+  },
+  {
+    "id_khachsan": "11",
+    "id_tienich": "3"
+  },
+  {
+    "id_khachsan": "11",
+    "id_tienich": "5"
+  },
+  {
+    "id_khachsan": "11",
+    "id_tienich": "12"
+  },
+  {
+    "id_khachsan": "12",
+    "id_tienich": "1"
+  },
+  {
+    "id_khachsan": "12",
+    "id_tienich": "5"
+  },
+  {
+    "id_khachsan": "12",
+    "id_tienich": "6"
+  },
+  {
+    "id_khachsan": "12",
+    "id_tienich": "7"
+  },
+  {
+    "id_khachsan": "12",
+    "id_tienich": "9"
+  },
+  {
+    "id_khachsan": "13",
+    "id_tienich": "1"
+  },
+  {
+    "id_khachsan": "13",
+    "id_tienich": "3"
+  },
+  {
+    "id_khachsan": "13",
+    "id_tienich": "4"
+  },
+  {
+    "id_khachsan": "13",
+    "id_tienich": "9"
+  },
+  {
+    "id_khachsan": "13",
+    "id_tienich": "12"
+  },
+  {
+    "id_khachsan": "14",
+    "id_tienich": "1"
+  },
+  {
+    "id_khachsan": "14",
+    "id_tienich": "2"
+  },
+  {
+    "id_khachsan": "14",
+    "id_tienich": "4"
+  },
+  {
+    "id_khachsan": "14",
+    "id_tienich": "5"
+  },
+  {
+    "id_khachsan": "14",
+    "id_tienich": "6"
+  },
+  {
+    "id_khachsan": "14",
+    "id_tienich": "7"
+  },
+  {
+    "id_khachsan": "14",
+    "id_tienich": "11"
+  },
+  {
+    "id_khachsan": "15",
+    "id_tienich": "1"
+  },
+  {
+    "id_khachsan": "15",
+    "id_tienich": "4"
+  },
+  {
+    "id_khachsan": "15",
+    "id_tienich": "6"
+  },
+  {
+    "id_khachsan": "15",
+    "id_tienich": "8"
+  },
+  {
+    "id_khachsan": "15",
+    "id_tienich": "9"
+  },
+  {
+    "id_khachsan": "15",
+    "id_tienich": "11"
+  },
+  {
+    "id_khachsan": "16",
+    "id_tienich": "1"
+  },
+  {
+    "id_khachsan": "16",
+    "id_tienich": "3"
+  },
+  {
+    "id_khachsan": "16",
+    "id_tienich": "9"
+  },
+  {
+    "id_khachsan": "17",
+    "id_tienich": "1"
+  },
+  {
+    "id_khachsan": "17",
+    "id_tienich": "2"
+  },
+  {
+    "id_khachsan": "17",
+    "id_tienich": "3"
+  },
+  {
+    "id_khachsan": "17",
+    "id_tienich": "4"
+  },
+  {
+    "id_khachsan": "17",
+    "id_tienich": "5"
+  },
+  {
+    "id_khachsan": "17",
+    "id_tienich": "6"
+  },
+  {
+    "id_khachsan": "17",
+    "id_tienich": "7"
+  },
+  {
+    "id_khachsan": "18",
+    "id_tienich": "1"
+  },
+  {
+    "id_khachsan": "18",
+    "id_tienich": "3"
+  },
+  {
+    "id_khachsan": "18",
+    "id_tienich": "4"
+  },
+  {
+    "id_khachsan": "18",
+    "id_tienich": "6"
+  },
+  {
+    "id_khachsan": "18",
+    "id_tienich": "9"
+  },
+  {
+    "id_khachsan": "18",
+    "id_tienich": "11"
+  },
+  {
+    "id_khachsan": "19",
+    "id_tienich": "1"
+  },
+  {
+    "id_khachsan": "19",
+    "id_tienich": "4"
+  },
+  {
+    "id_khachsan": "19",
+    "id_tienich": "6"
+  },
+  {
+    "id_khachsan": "19",
+    "id_tienich": "7"
+  },
+  {
+    "id_khachsan": "19",
+    "id_tienich": "9"
   }
 ]

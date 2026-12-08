@@ -1,24 +1,62 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { AlertTriangle } from 'lucide-react';
 import apiClient, { getErrorMessage } from '../api/client';
 import { useAuth } from '../context/AuthContext';
+import PasswordInput from '../components/PasswordInput';
+import { validateEmailAddress } from '../utils/validation';
 
 export default function LoginPage() {
   const navigate = useNavigate();
   const { saveSession } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [fieldErrors, setFieldErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [unverifiedEmail, setUnverifiedEmail] = useState('');
 
+  const validateLoginForm = () => {
+    const errs = {};
+    const missing = [];
+    const trimmedEmail = email.trim();
+
+    if (!trimmedEmail) {
+      missing.push('Email');
+      errs.email = 'Thiếu email';
+    } else {
+      const emailErr = validateEmailAddress(trimmedEmail, 'Email');
+      if (emailErr) errs.email = emailErr;
+    }
+
+    if (!password) {
+      missing.push('Mật khẩu');
+      errs.password = 'Thiếu mật khẩu';
+    }
+
+    setFieldErrors(errs);
+
+    if (Object.keys(errs).length > 0) {
+      if (missing.length > 0) {
+        setError(`Bạn đã nhập thiếu thông tin (${missing.join(', ')}). Vui lòng nhập đầy đủ và thử lại.`);
+      } else {
+        setError(`${Object.values(errs)[0]}. Vui lòng kiểm tra và nhập lại.`);
+      }
+      return false;
+    }
+
+    return true;
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true);
     setError('');
     setUnverifiedEmail('');
+    if (!validateLoginForm()) return;
+
+    setLoading(true);
     try {
-      const res = await apiClient.post('/auth/login', { email, mat_khau: password });
+      const res = await apiClient.post('/auth/login', { email: email.trim(), mat_khau: password });
       const { token, user } = res.data.data;
       saveSession(token, user);
 
@@ -53,11 +91,6 @@ export default function LoginPage() {
     navigate('/register');
   };
 
-  const fillDemo = (demoEmail, demoPass) => {
-    setEmail(demoEmail);
-    setPassword(demoPass);
-  };
-
   return (
     <div className="auth-wrapper">
       <div className="auth-card">
@@ -65,7 +98,10 @@ export default function LoginPage() {
 
         {error && (
           <div className="alert alert-error">
-            <div>{error}</div>
+            <div style={{ display: 'flex', gap: 8, alignItems: 'flex-start' }}>
+              <AlertTriangle size={18} style={{ flexShrink: 0, marginTop: 2 }} />
+              <span>{error}</span>
+            </div>
             {unverifiedEmail && (
               <button
                 type="button"
@@ -79,62 +115,49 @@ export default function LoginPage() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <form noValidate onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           <div className="field">
             <label>Email</label>
             <input
               type="email"
-              className="input"
-              required
+              className={`input ${fieldErrors.email ? 'input-error' : ''}`}
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) => {
+                const nextVal = e.target.value;
+                setEmail(nextVal);
+                const msg = nextVal.trim() ? validateEmailAddress(nextVal, 'Email') : '';
+                setFieldErrors((prev) => ({ ...prev, email: msg }));
+              }}
             />
+            {fieldErrors.email && <span className="field-err-msg">{fieldErrors.email}</span>}
           </div>
 
           <div className="field">
-            <label>Mật khẩu</label>
-            <input
-              type="password"
-              className="input"
-              required
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <label>Mật khẩu</label>
+              <Link
+                to={`/forgot-password${email.trim() ? `?email=${encodeURIComponent(email.trim())}` : ''}`}
+                style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--primary)' }}
+              >
+                Quên mật khẩu?
+              </Link>
+            </div>
+            <PasswordInput
+              className={`input ${fieldErrors.password ? 'input-error' : ''}`}
+              autoComplete="current-password"
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              onChange={(e) => {
+                setPassword(e.target.value);
+                if (fieldErrors.password) setFieldErrors((prev) => ({ ...prev, password: '' }));
+              }}
             />
+            {fieldErrors.password && <span className="field-err-msg">{fieldErrors.password}</span>}
           </div>
 
           <button className="btn btn-primary" type="submit" disabled={loading}>
             {loading ? 'Đang đăng nhập...' : 'Đăng nhập'}
           </button>
         </form>
-
-        <div style={{ marginTop: 20, paddingTop: 16, borderTop: '1px solid var(--border)' }}>
-          <div style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--text-muted)', marginBottom: 8 }}>
-            Điền nhanh tài khoản Demo (sau khi chạy seed:demo):
-          </div>
-          <div className="chip-row" style={{ marginTop: 0 }}>
-            <button
-              type="button"
-              className="chip"
-              onClick={() => fillDemo('khach1@smarthotel.vn', 'User@123')}
-            >
-              Khách hàng
-            </button>
-            <button
-              type="button"
-              className="chip"
-              onClick={() => fillDemo('vendor.danang@smarthotel.vn', 'Vendor@123')}
-            >
-              Vendor (NCC)
-            </button>
-            <button
-              type="button"
-              className="chip"
-              onClick={() => fillDemo('admin@smarthotel.vn', 'Admin@123')}
-            >
-              Admin
-            </button>
-          </div>
-        </div>
 
         <p style={{ marginTop: 18, fontSize: 14, textAlign: 'center', color: 'var(--text-muted)' }}>
           Chưa có tài khoản?{' '}

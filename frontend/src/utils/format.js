@@ -1,3 +1,17 @@
+export {
+  HOURLY_START_SLOTS,
+  HOURLY_DURATION_OPTIONS,
+  toLocalDateStr,
+  getTodayDateStr,
+  getNextDayStr,
+  getDefaultDates,
+  formatDate,
+  formatDayMonth,
+  getDefaultHourlySlot,
+  computeHourlyCheckoutTime,
+  isHourlySlotInPast,
+} from './dateTime';
+
 export const formatCurrency = (amount) => {
   const num = Number(amount) || 0;
   return new Intl.NumberFormat('vi-VN', {
@@ -7,23 +21,11 @@ export const formatCurrency = (amount) => {
   }).format(num);
 };
 
-export const formatDate = (dateStr) => {
-  if (!dateStr) return '—';
-  const d = new Date(dateStr);
-  if (Number.isNaN(d.getTime())) return String(dateStr).slice(0, 10);
-  return d.toLocaleDateString('vi-VN');
-};
-
-export const getDefaultDates = () => {
-  const today = new Date();
-  const checkIn = new Date(today);
-  checkIn.setDate(today.getDate() + 3);
-  const checkOut = new Date(today);
-  checkOut.setDate(today.getDate() + 5);
-  return {
-    checkIn: checkIn.toISOString().slice(0, 10),
-    checkOut: checkOut.toISOString().slice(0, 10),
-  };
+export const getEffectiveHourlyPrice = (roomType) => {
+  const explicit = Number(roomType?.gia_theo_gio_hieu_luc || roomType?.gia_theo_gio);
+  if (Number.isFinite(explicit) && explicit > 0) return explicit;
+  const nightly = Number(roomType?.gia_moi_dem) || 0;
+  return Math.max(50000, Math.round((nightly * 0.25) / 10000) * 10000);
 };
 
 export const STATUS_LABELS = {
@@ -39,15 +41,57 @@ export const STATUS_LABELS = {
   CHO_THANH_TOAN: { label: 'Chờ thanh toán', cls: 'badge-warn' },
   DA_THANH_TOAN: { label: 'Đã thanh toán', cls: 'badge-success' },
   CHUA_THANH_TOAN: { label: 'Chưa thanh toán', cls: 'badge-warn' },
-  THAT_BAI: { label: 'Thất bại', cls: 'badge-danger' },
-  DA_HOAN_TIEN: { label: 'Đã hoàn tiền', cls: 'badge-muted' },
+  CHO_HOAN_TIEN: { label: 'Chờ hoàn tiền', cls: 'badge-warn' },
+  THAT_BAI: { label: 'Đã hủy GD', cls: 'badge-danger' },
+  DA_HOAN_TIEN: { label: 'Đã hoàn tiền', cls: 'badge-info' },
+};
+
+export const PAYMENT_METHOD_LABELS = {
+  MOMO: 'Ví MoMo',
+  VNPAY: 'VNPAY-QR',
+  CHUYEN_KHOAN: 'Chuyển khoản VietQR',
+  THE_TIN_DUNG: 'Thẻ tín dụng',
+  TIEN_MAT: 'Tiền mặt tại KS',
+};
+
+export const formatPaymentMethod = (method) => {
+  if (!method) return '';
+  const key = String(method).trim().toUpperCase();
+  return PAYMENT_METHOD_LABELS[key] || method;
+};
+
+export const PROPERTY_TYPE_OPTIONS = [
+  { value: 'KHACH_SAN_MINI', label: 'Khách sạn mini / Nhà nghỉ' },
+  { value: 'HOMESTAY', label: 'Homestay / Căn hộ dịch vụ' },
+  { value: 'BOUTIQUE', label: 'Boutique Hotel' },
+  { value: 'KHACH_SAN', label: 'Khách sạn tiêu chuẩn' },
+  { value: 'RESORT', label: 'Resort / Khu nghỉ dưỡng' },
+  { value: 'VILLA', label: 'Villa nguyên căn' },
+];
+
+export const formatPropertyType = (type) => {
+  const key = String(type || 'KHACH_SAN').trim().toUpperCase();
+  const found = PROPERTY_TYPE_OPTIONS.find((item) => item.value === key);
+  return found ? found.label : 'Khách sạn';
 };
 
 export const getStatusBadge = (status) =>
   STATUS_LABELS[String(status || '').toUpperCase()] || { label: status || 'N/A', cls: 'badge-muted' };
 
-// Ảnh minh họa đẹp theo id khách sạn (Unsplash) kèm fallback gradient
-const HOTEL_PHOTOS = [
+// Ảnh khách sạn đô thị / phòng ngủ thành phố hiện đại (dành cho TP.HCM, Hà Nội & khách sạn trung tâm)
+const CITY_HOTEL_PHOTOS = [
+  'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=900&q=80',
+  'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80',
+  'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=900&q=80',
+  'https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=900&q=80',
+  'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80',
+  'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=900&q=80',
+  'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80',
+  'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80',
+];
+
+// Ảnh khu nghỉ dưỡng / biển / villa sinh thái (dành cho Đà Nẵng, Phú Quốc, Nha Trang, Đà Lạt hoặc Resort/Villa)
+const RESORT_HOTEL_PHOTOS = [
   'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80',
   'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80',
   'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=900&q=80',
@@ -56,7 +100,13 @@ const HOTEL_PHOTOS = [
   'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=900&q=80',
 ];
 
-export const getHotelCover = (hotelId) => {
-  const idx = Math.abs(Number(hotelId) || 0) % HOTEL_PHOTOS.length;
-  return HOTEL_PHOTOS[idx];
+export const getHotelCover = (hotelId, hotel = null) => {
+  const city = String(hotel?.tinh_thanh || '').toLowerCase();
+  const propType = String(hotel?.loai_hinh || '').toUpperCase();
+  const isResortDestination =
+    ['đà nẵng', 'kiên giang', 'khánh hòa', 'lâm đồng'].some((c) => city.includes(c)) ||
+    ['RESORT', 'VILLA'].includes(propType);
+  const pool = isResortDestination ? RESORT_HOTEL_PHOTOS : CITY_HOTEL_PHOTOS;
+  const idx = Math.abs(Number(hotelId) || 0) % pool.length;
+  return pool[idx];
 };

@@ -19,6 +19,7 @@ router.post('/reset-password', authController.resetPassword);
 
 // Protected Auth Routes (Mọi vai trò đã đăng nhập)
 router.get('/me', authenticate, authController.getMe);
+router.put('/profile', authenticate, authController.updateProfile);
 router.put('/change-password', authenticate, authController.changePassword);
 
 // Route kiểm tra nhanh phân quyền RBAC (User / Vendor / Admin)

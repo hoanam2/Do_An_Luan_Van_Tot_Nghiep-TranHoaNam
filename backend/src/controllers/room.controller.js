@@ -1,98 +1,80 @@
-const db = require('../config/db');
-const { ROLES } = require('../middlewares/auth.middleware');
+const { prisma } = require('../config/prisma');
+const { ROLES, ALLOWED_ROOM_STATUSES } = require('../constants');
+const {
+  buildAvailableRoomFilter,
+  validateDateRange,
+  validateHourlySlot,
+  getEffectiveHourlyPrice,
+  hasBookingTimeOverlap,
+} = require('../utils/helpers');
 const { assertHotelOwnership } = require('./hotel.controller');
 
-const ALLOWED_ROOM_STATUSES = ['TRONG', 'DANG_SU_DUNG', 'BAO_TRI', 'TAM_NGUNG'];
-const DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
-
-/**
- * Kiểm tra quyền sở hữu Loại phòng thông qua khách sạn -> hồ sơ NCC.
- */
 const assertRoomTypeOwnership = async (roomTypeId, user) => {
-  const res = await db.query(
-    `SELECT lp.*, ks.id_ncc, ncc.id_nguoidung AS owner_user_id
-     FROM loai_phong lp
-     INNER JOIN khach_san ks ON ks.id_khachsan = lp.id_khachsan
-     INNER JOIN ho_so_ncc ncc ON ncc.id_ncc = ks.id_ncc
-     WHERE lp.id_loaiphong = $1
-     LIMIT 1`,
-    [roomTypeId]
-  );
+  const row = await prisma.loai_phong.findUnique({
+    where: { id_loaiphong: BigInt(roomTypeId) },
+    include: { khach_san: { include: { ho_so_ncc: true } } },
+  });
 
-  if (res.rowCount === 0) {
+  if (!row) {
     const err = new Error('Không tìm thấy loại phòng.');
     err.statusCode = 404;
     throw err;
   }
 
-  const row = res.rows[0];
-  if (user.vai_tro !== ROLES.ADMIN && Number(row.owner_user_id) !== Number(user.id_nguoidung)) {
+  if (
+    user.vai_tro !== ROLES.ADMIN &&
+    Number(row.khach_san.ho_so_ncc.id_nguoidung) !== Number(user.id_nguoidung)
+  ) {
     const err = new Error('Bạn không có quyền thao tác trên loại phòng này.');
     err.statusCode = 403;
     throw err;
   }
-
   return row;
 };
 
-/**
- * Kiểm tra quyền sở hữu Phòng vật lý.
- */
 const assertRoomOwnership = async (roomId, user) => {
-  const res = await db.query(
-    `SELECT p.*, lp.id_khachsan, ncc.id_nguoidung AS owner_user_id
-     FROM phong p
-     INNER JOIN loai_phong lp ON lp.id_loaiphong = p.id_loaiphong
-     INNER JOIN khach_san ks ON ks.id_khachsan = lp.id_khachsan
-     INNER JOIN ho_so_ncc ncc ON ncc.id_ncc = ks.id_ncc
-     WHERE p.id_phong = $1
-     LIMIT 1`,
-    [roomId]
-  );
+  const row = await prisma.phong.findUnique({
+    where: { id_phong: BigInt(roomId) },
+    include: { loai_phong: { include: { khach_san: { include: { ho_so_ncc: true } } } } },
+  });
 
-  if (res.rowCount === 0) {
+  if (!row) {
     const err = new Error('Không tìm thấy phòng.');
     err.statusCode = 404;
     throw err;
   }
 
-  const row = res.rows[0];
-  if (user.vai_tro !== ROLES.ADMIN && Number(row.owner_user_id) !== Number(user.id_nguoidung)) {
+  if (
+    user.vai_tro !== ROLES.ADMIN &&
+    Number(row.loai_phong.khach_san.ho_so_ncc.id_nguoidung) !== Number(user.id_nguoidung)
+  ) {
     const err = new Error('Bạn không có quyền thao tác trên phòng này.');
     err.statusCode = 403;
     throw err;
   }
-
   return row;
 };
 
-/**
- * Kiểm tra quyền sở hữu Dịch vụ khách sạn.
- */
 const assertServiceOwnership = async (serviceId, user) => {
-  const res = await db.query(
-    `SELECT dv.*, ncc.id_nguoidung AS owner_user_id
-     FROM dich_vu dv
-     INNER JOIN khach_san ks ON ks.id_khachsan = dv.id_khachsan
-     INNER JOIN ho_so_ncc ncc ON ncc.id_ncc = ks.id_ncc
-     WHERE dv.id_dichvu = $1
-     LIMIT 1`,
-    [serviceId]
-  );
+  const row = await prisma.dich_vu.findUnique({
+    where: { id_dichvu: BigInt(serviceId) },
+    include: { khach_san: { include: { ho_so_ncc: true } } },
+  });
 
-  if (res.rowCount === 0) {
+  if (!row) {
     const err = new Error('Không tìm thấy dịch vụ.');
     err.statusCode = 404;
     throw err;
   }
 
-  const row = res.rows[0];
-  if (user.vai_tro !== ROLES.ADMIN && Number(row.owner_user_id) !== Number(user.id_nguoidung)) {
+  if (
+    user.vai_tro !== ROLES.ADMIN &&
+    Number(row.khach_san.ho_so_ncc.id_nguoidung) !== Number(user.id_nguoidung)
+  ) {
     const err = new Error('Bạn không có quyền thao tác trên dịch vụ này.');
     err.statusCode = 403;
     throw err;
   }
-
   return row;
 };
 
@@ -100,133 +82,165 @@ const assertServiceOwnership = async (serviceId, user) => {
 // LOẠI PHÒNG (loai_phong)
 // ============================================
 
-/**
- * GET /api/hotels/:hotelId/room-types
- * Hỗ trợ truyền ?ngay_nhan_phong=YYYY-MM-DD&ngay_tra_phong=YYYY-MM-DD để tính số phòng trống thực tế.
- */
 const listRoomTypesByHotel = async (req, res, next) => {
   try {
-    const hotelId = Number(req.params.hotelId);
-    const { ngay_nhan_phong, ngay_tra_phong } = req.query;
+    const hotelId = BigInt(req.params.hotelId);
+    const {
+      ngay_nhan_phong,
+      ngay_tra_phong,
+      loai_dat_phong = 'THEO_DEM',
+      gio_nhan_phong,
+      so_gio,
+    } = req.query;
 
-    if ((ngay_nhan_phong && !ngay_tra_phong) || (!ngay_nhan_phong && ngay_tra_phong)) {
-      return res.status(400).json({
-        success: false,
-        message: 'Vui lòng truyền đầy đủ cả ngay_nhan_phong và ngay_tra_phong (YYYY-MM-DD).',
+    const bookingMode = String(loai_dat_phong || 'THEO_DEM').trim().toUpperCase();
+    let requestedInterval = null;
+
+    if (bookingMode === 'THEO_GIO' && ngay_nhan_phong) {
+      const hourlyCheck = validateHourlySlot(ngay_nhan_phong, gio_nhan_phong, so_gio, {
+        forbidPast: true,
       });
+      if (!hourlyCheck.valid) {
+        return res.status(400).json({ success: false, message: hourlyCheck.message });
+      }
+      requestedInterval = {
+        loai_dat_phong: 'THEO_GIO',
+        ngay_nhan_phong,
+        ngay_tra_phong: ngay_nhan_phong,
+        gio_nhan_phong: hourlyCheck.gio_nhan_phong,
+        gio_tra_phong: hourlyCheck.gio_tra_phong,
+      };
+    } else if (ngay_nhan_phong || ngay_tra_phong) {
+      const dateErr = validateDateRange(ngay_nhan_phong, ngay_tra_phong, { forbidPast: true });
+      if (dateErr) {
+        return res.status(400).json({ success: false, message: dateErr });
+      }
+      requestedInterval = {
+        loai_dat_phong: 'THEO_DEM',
+        ngay_nhan_phong,
+        ngay_tra_phong,
+      };
     }
 
-    if (ngay_nhan_phong && ngay_tra_phong) {
-      if (!DATE_REGEX.test(ngay_nhan_phong) || !DATE_REGEX.test(ngay_tra_phong)) {
-        return res.status(400).json({ success: false, message: 'Định dạng ngày phải là YYYY-MM-DD.' });
-      }
-      if (new Date(ngay_tra_phong) <= new Date(ngay_nhan_phong)) {
-        return res.status(400).json({
-          success: false,
-          message: 'ngay_tra_phong phải lớn hơn ngay_nhan_phong.',
-        });
-      }
-    }
-
-    const result =
-      ngay_nhan_phong && ngay_tra_phong
-        ? await db.query(
-            `SELECT
-               lp.*,
-               COUNT(p.id_phong)::int AS tong_so_phong,
-               COUNT(p.id_phong) FILTER (
-                 WHERE UPPER(p.trang_thai_phong) NOT IN ('BAO_TRI', 'TAM_NGUNG')
-                   AND NOT EXISTS (
-                     SELECT 1
-                     FROM chi_tiet_dat_phong ctdp
-                     INNER JOIN don_dat_phong ddp ON ddp.id_dondat = ctdp.id_dondat
-                     WHERE ctdp.id_phong = p.id_phong
-                       AND UPPER(ddp.trang_thai_don) NOT IN ('DA_HUY', 'TU_CHOI')
-                       AND ddp.ngay_nhan_phong < $3::date
-                       AND ddp.ngay_tra_phong > $2::date
-                   )
-               )::int AS so_phong_trong
-             FROM loai_phong lp
-             LEFT JOIN phong p ON p.id_loaiphong = lp.id_loaiphong
-             WHERE lp.id_khachsan = $1
-             GROUP BY lp.id_loaiphong
-             ORDER BY lp.gia_moi_dem ASC`,
-            [hotelId, ngay_nhan_phong, ngay_tra_phong]
-          )
-        : await db.query(
-            `SELECT
-               lp.*,
-               COUNT(p.id_phong)::int AS tong_so_phong,
-               COUNT(p.id_phong) FILTER (WHERE UPPER(p.trang_thai_phong) = 'TRONG')::int AS so_phong_trong
-             FROM loai_phong lp
-             LEFT JOIN phong p ON p.id_loaiphong = lp.id_loaiphong
-             WHERE lp.id_khachsan = $1
-             GROUP BY lp.id_loaiphong
-             ORDER BY lp.gia_moi_dem ASC`,
-            [hotelId]
-          );
+    const roomTypes = await prisma.loai_phong.findMany({
+      where: { id_khachsan: hotelId },
+      include: {
+        _count: { select: { phong: true } },
+        phong: requestedInterval
+          ? {
+              where: { trang_thai_phong: { notIn: ['BAO_TRI', 'TAM_NGUNG'] } },
+              include: {
+                chi_tiet_dat_phong: {
+                  where: {
+                    don_dat_phong: {
+                      trang_thai_don: { notIn: ['DA_HUY', 'TU_CHOI'] },
+                      ngay_nhan_phong: { lte: new Date(`${requestedInterval.ngay_tra_phong}T00:00:00.000Z`) },
+                      ngay_tra_phong: { gte: new Date(`${requestedInterval.ngay_nhan_phong}T00:00:00.000Z`) },
+                    },
+                  },
+                  include: { don_dat_phong: true },
+                },
+              },
+            }
+          : {
+              where: { trang_thai_phong: { equals: 'TRONG', mode: 'insensitive' } },
+              select: { id_phong: true },
+            },
+      },
+      orderBy: { gia_moi_dem: 'asc' },
+    });
 
     return res.status(200).json({
       success: true,
-      data: result.rows.map((r) => ({
-        ...r,
-        id_loaiphong: Number(r.id_loaiphong),
-        id_khachsan: Number(r.id_khachsan),
-        gia_moi_dem: Number(r.gia_moi_dem),
-      })),
+      data: roomTypes.map((r) => {
+        const availCount = requestedInterval
+          ? r.phong.filter(
+              (p) =>
+                !(p.chi_tiet_dat_phong || []).some((ct) =>
+                  hasBookingTimeOverlap(ct.don_dat_phong, requestedInterval)
+                )
+            ).length
+          : r.phong.length;
+
+        return {
+          id_loaiphong: Number(r.id_loaiphong),
+          id_khachsan: Number(r.id_khachsan),
+          ten_loaiphong: r.ten_loaiphong,
+          suc_chua: r.suc_chua,
+          gia_moi_dem: Number(r.gia_moi_dem),
+          gia_theo_gio: r.gia_theo_gio !== null ? Number(r.gia_theo_gio) : null,
+          gia_theo_gio_hieu_luc: getEffectiveHourlyPrice(r),
+          dien_tich: r.dien_tich,
+          mo_ta_lp: r.mo_ta_lp,
+          tong_so_phong: r._count.phong,
+          so_phong_trong: availCount,
+        };
+      }),
     });
   } catch (error) {
     return next(error);
   }
 };
 
-/**
- * POST /api/hotels/:hotelId/room-types (Vendor chủ khách sạn / Admin)
- */
 const createRoomType = async (req, res, next) => {
   try {
     const hotelId = Number(req.params.hotelId);
     await assertHotelOwnership(hotelId, req.user);
 
-    const { ten_loaiphong, suc_chua, gia_moi_dem, dien_tich = null, mo_ta_lp = null } = req.body;
-
+    const {
+      ten_loaiphong,
+      suc_chua,
+      gia_moi_dem,
+      gia_theo_gio = null,
+      dien_tich = null,
+      mo_ta_lp = null,
+    } = req.body;
     if (!String(ten_loaiphong || '').trim() || suc_chua === undefined || gia_moi_dem === undefined) {
       return res.status(400).json({
         success: false,
         message: 'Vui lòng cung cấp đầy đủ: ten_loaiphong, suc_chua, gia_moi_dem.',
       });
     }
-
     if (!Number.isInteger(Number(suc_chua)) || Number(suc_chua) <= 0) {
       return res.status(400).json({ success: false, message: 'suc_chua phải là số nguyên lớn hơn 0.' });
     }
-
     if (!Number.isFinite(Number(gia_moi_dem)) || Number(gia_moi_dem) < 0) {
       return res.status(400).json({ success: false, message: 'gia_moi_dem phải >= 0.' });
     }
+    if (
+      gia_theo_gio !== null &&
+      gia_theo_gio !== undefined &&
+      gia_theo_gio !== '' &&
+      (!Number.isFinite(Number(gia_theo_gio)) || Number(gia_theo_gio) < 0)
+    ) {
+      return res.status(400).json({ success: false, message: 'gia_theo_gio phải >= 0.' });
+    }
 
-    const result = await db.query(
-      `INSERT INTO loai_phong (id_khachsan, ten_loaiphong, suc_chua, gia_moi_dem, dien_tich, mo_ta_lp)
-       VALUES ($1, $2, $3, $4, $5, $6)
-       RETURNING *`,
-      [
-        hotelId,
-        String(ten_loaiphong).trim(),
-        Number(suc_chua),
-        Number(gia_moi_dem),
-        dien_tich !== null && dien_tich !== '' ? Number(dien_tich) : null,
+    const created = await prisma.loai_phong.create({
+      data: {
+        id_khachsan: BigInt(hotelId),
+        ten_loaiphong: String(ten_loaiphong).trim(),
+        suc_chua: Number(suc_chua),
+        gia_moi_dem: Number(gia_moi_dem),
+        gia_theo_gio:
+          gia_theo_gio !== null && gia_theo_gio !== undefined && gia_theo_gio !== ''
+            ? Number(gia_theo_gio)
+            : null,
+        dien_tich: dien_tich !== null && dien_tich !== '' ? Number(dien_tich) : null,
         mo_ta_lp,
-      ]
-    );
+      },
+    });
 
     return res.status(201).json({
       success: true,
       message: 'Thêm loại phòng thành công.',
       data: {
-        ...result.rows[0],
-        id_loaiphong: Number(result.rows[0].id_loaiphong),
-        id_khachsan: Number(result.rows[0].id_khachsan),
-        gia_moi_dem: Number(result.rows[0].gia_moi_dem),
+        ...created,
+        id_loaiphong: Number(created.id_loaiphong),
+        id_khachsan: Number(created.id_khachsan),
+        gia_moi_dem: Number(created.gia_moi_dem),
+        gia_theo_gio: created.gia_theo_gio !== null ? Number(created.gia_theo_gio) : null,
+        gia_theo_gio_hieu_luc: getEffectiveHourlyPrice(created),
       },
     });
   } catch (error) {
@@ -234,51 +248,59 @@ const createRoomType = async (req, res, next) => {
   }
 };
 
-/**
- * PUT /api/rooms/types/:id
- */
 const updateRoomType = async (req, res, next) => {
   try {
     const roomTypeId = Number(req.params.id);
     const current = await assertRoomTypeOwnership(roomTypeId, req.user);
-
-    const { ten_loaiphong, suc_chua, gia_moi_dem, dien_tich, mo_ta_lp } = req.body;
+    const { ten_loaiphong, suc_chua, gia_moi_dem, gia_theo_gio, dien_tich, mo_ta_lp } = req.body;
 
     if (suc_chua !== undefined && (!Number.isInteger(Number(suc_chua)) || Number(suc_chua) <= 0)) {
       return res.status(400).json({ success: false, message: 'suc_chua phải là số nguyên lớn hơn 0.' });
     }
-
     if (gia_moi_dem !== undefined && (!Number.isFinite(Number(gia_moi_dem)) || Number(gia_moi_dem) < 0)) {
       return res.status(400).json({ success: false, message: 'gia_moi_dem phải >= 0.' });
     }
+    if (
+      gia_theo_gio !== undefined &&
+      gia_theo_gio !== null &&
+      gia_theo_gio !== '' &&
+      (!Number.isFinite(Number(gia_theo_gio)) || Number(gia_theo_gio) < 0)
+    ) {
+      return res.status(400).json({ success: false, message: 'gia_theo_gio phải >= 0.' });
+    }
 
-    const updated = await db.query(
-      `UPDATE loai_phong
-       SET ten_loaiphong = $1,
-           suc_chua = $2,
-           gia_moi_dem = $3,
-           dien_tich = $4,
-           mo_ta_lp = $5
-       WHERE id_loaiphong = $6
-       RETURNING *`,
-      [
-        ten_loaiphong !== undefined ? String(ten_loaiphong).trim() : current.ten_loaiphong,
-        suc_chua !== undefined ? Number(suc_chua) : current.suc_chua,
-        gia_moi_dem !== undefined ? Number(gia_moi_dem) : current.gia_moi_dem,
-        dien_tich !== undefined ? (dien_tich === null || dien_tich === '' ? null : Number(dien_tich)) : current.dien_tich,
-        mo_ta_lp !== undefined ? mo_ta_lp : current.mo_ta_lp,
-        roomTypeId,
-      ]
-    );
+    const updated = await prisma.loai_phong.update({
+      where: { id_loaiphong: BigInt(roomTypeId) },
+      data: {
+        ten_loaiphong: ten_loaiphong !== undefined ? String(ten_loaiphong).trim() : current.ten_loaiphong,
+        suc_chua: suc_chua !== undefined ? Number(suc_chua) : current.suc_chua,
+        gia_moi_dem: gia_moi_dem !== undefined ? Number(gia_moi_dem) : Number(current.gia_moi_dem),
+        gia_theo_gio:
+          gia_theo_gio !== undefined
+            ? gia_theo_gio === null || gia_theo_gio === ''
+              ? null
+              : Number(gia_theo_gio)
+            : current.gia_theo_gio,
+        dien_tich:
+          dien_tich !== undefined
+            ? dien_tich === null || dien_tich === ''
+              ? null
+              : Number(dien_tich)
+            : current.dien_tich,
+        mo_ta_lp: mo_ta_lp !== undefined ? mo_ta_lp : current.mo_ta_lp,
+      },
+    });
 
     return res.status(200).json({
       success: true,
       message: 'Cập nhật loại phòng thành công.',
       data: {
-        ...updated.rows[0],
-        id_loaiphong: Number(updated.rows[0].id_loaiphong),
-        id_khachsan: Number(updated.rows[0].id_khachsan),
-        gia_moi_dem: Number(updated.rows[0].gia_moi_dem),
+        ...updated,
+        id_loaiphong: Number(updated.id_loaiphong),
+        id_khachsan: Number(updated.id_khachsan),
+        gia_moi_dem: Number(updated.gia_moi_dem),
+        gia_theo_gio: updated.gia_theo_gio !== null ? Number(updated.gia_theo_gio) : null,
+        gia_theo_gio_hieu_luc: getEffectiveHourlyPrice(updated),
       },
     });
   } catch (error) {
@@ -286,19 +308,12 @@ const updateRoomType = async (req, res, next) => {
   }
 };
 
-/**
- * DELETE /api/rooms/types/:id
- */
 const deleteRoomType = async (req, res, next) => {
   try {
     const roomTypeId = Number(req.params.id);
     await assertRoomTypeOwnership(roomTypeId, req.user);
-
-    await db.query('DELETE FROM loai_phong WHERE id_loaiphong = $1', [roomTypeId]);
-    return res.status(200).json({
-      success: true,
-      message: 'Xóa loại phòng thành công.',
-    });
+    await prisma.loai_phong.delete({ where: { id_loaiphong: BigInt(roomTypeId) } });
+    return res.status(200).json({ success: true, message: 'Xóa loại phòng thành công.' });
   } catch (error) {
     return next(error);
   }
@@ -308,66 +323,91 @@ const deleteRoomType = async (req, res, next) => {
 // PHÒNG CỤ THỂ (phong)
 // ============================================
 
-/**
- * GET /api/rooms/types/:roomTypeId/rooms
- * Liệt kê danh sách phòng thuộc loại phòng (hỗ trợ lọc trạng thái hoặc kiểm tra trống theo ngày).
- */
 const listRoomsByType = async (req, res, next) => {
   try {
-    const roomTypeId = Number(req.params.roomTypeId);
-    const { trang_thai_phong, ngay_nhan_phong, ngay_tra_phong } = req.query;
+    const roomTypeId = BigInt(req.params.roomTypeId);
+    const {
+      trang_thai_phong,
+      ngay_nhan_phong,
+      ngay_tra_phong,
+      loai_dat_phong = 'THEO_DEM',
+      gio_nhan_phong,
+      so_gio,
+    } = req.query;
 
-    const conditions = ['p.id_loaiphong = $1'];
-    const params = [roomTypeId];
-
+    const where = { id_loaiphong: roomTypeId };
     if (trang_thai_phong) {
-      params.push(String(trang_thai_phong).trim().toUpperCase());
-      conditions.push(`UPPER(p.trang_thai_phong) = $${params.length}`);
+      where.trang_thai_phong = { equals: String(trang_thai_phong).trim(), mode: 'insensitive' };
     }
 
-    if (ngay_nhan_phong && ngay_tra_phong) {
-      if (!DATE_REGEX.test(ngay_nhan_phong) || !DATE_REGEX.test(ngay_tra_phong)) {
-        return res.status(400).json({ success: false, message: 'Định dạng ngày phải là YYYY-MM-DD.' });
-      }
-      if (new Date(ngay_tra_phong) <= new Date(ngay_nhan_phong)) {
-        return res.status(400).json({
-          success: false,
-          message: 'ngay_tra_phong phải lớn hơn ngay_nhan_phong.',
-        });
-      }
+    const bookingMode = String(loai_dat_phong || 'THEO_DEM').trim().toUpperCase();
+    let requestedInterval = null;
 
-      params.push(ngay_nhan_phong, ngay_tra_phong);
-      const checkInParam = `$${params.length - 1}`;
-      const checkOutParam = `$${params.length}`;
-
-      conditions.push(`UPPER(p.trang_thai_phong) NOT IN ('BAO_TRI', 'TAM_NGUNG')`);
-      conditions.push(
-        `NOT EXISTS (
-          SELECT 1
-          FROM chi_tiet_dat_phong ctdp
-          INNER JOIN don_dat_phong ddp ON ddp.id_dondat = ctdp.id_dondat
-          WHERE ctdp.id_phong = p.id_phong
-            AND UPPER(ddp.trang_thai_don) NOT IN ('DA_HUY', 'TU_CHOI')
-            AND ddp.ngay_nhan_phong < ${checkOutParam}::date
-            AND ddp.ngay_tra_phong > ${checkInParam}::date
-        )`
-      );
+    if (bookingMode === 'THEO_GIO' && ngay_nhan_phong) {
+      const hourlyCheck = validateHourlySlot(ngay_nhan_phong, gio_nhan_phong, so_gio, {
+        forbidPast: true,
+      });
+      if (!hourlyCheck.valid) {
+        return res.status(400).json({ success: false, message: hourlyCheck.message });
+      }
+      requestedInterval = {
+        loai_dat_phong: 'THEO_GIO',
+        ngay_nhan_phong,
+        ngay_tra_phong: ngay_nhan_phong,
+        gio_nhan_phong: hourlyCheck.gio_nhan_phong,
+        gio_tra_phong: hourlyCheck.gio_tra_phong,
+      };
+      where.trang_thai_phong = { notIn: ['BAO_TRI', 'TAM_NGUNG'] };
+    } else if (ngay_nhan_phong && ngay_tra_phong) {
+      const dateErr = validateDateRange(ngay_nhan_phong, ngay_tra_phong, { forbidPast: true });
+      if (dateErr) {
+        return res.status(400).json({ success: false, message: dateErr });
+      }
+      requestedInterval = {
+        loai_dat_phong: 'THEO_DEM',
+        ngay_nhan_phong,
+        ngay_tra_phong,
+      };
+      where.trang_thai_phong = { notIn: ['BAO_TRI', 'TAM_NGUNG'] };
     }
 
-    const result = await db.query(
-      `SELECT p.id_phong, p.id_loaiphong, p.so_phong, p.tang, p.trang_thai_phong, p.ghi_chu
-       FROM phong p
-       WHERE ${conditions.join(' AND ')}
-       ORDER BY p.tang ASC NULLS LAST, p.so_phong ASC`,
-      params
-    );
+    const rows = await prisma.phong.findMany({
+      where,
+      include: requestedInterval
+        ? {
+            chi_tiet_dat_phong: {
+              where: {
+                don_dat_phong: {
+                  trang_thai_don: { notIn: ['DA_HUY', 'TU_CHOI'] },
+                  ngay_nhan_phong: { lte: new Date(`${requestedInterval.ngay_tra_phong}T00:00:00.000Z`) },
+                  ngay_tra_phong: { gte: new Date(`${requestedInterval.ngay_nhan_phong}T00:00:00.000Z`) },
+                },
+              },
+              include: { don_dat_phong: true },
+            },
+          }
+        : undefined,
+      orderBy: [{ tang: 'asc' }, { so_phong: 'asc' }],
+    });
+
+    const availableRows = requestedInterval
+      ? rows.filter(
+          (r) =>
+            !(r.chi_tiet_dat_phong || []).some((ct) =>
+              hasBookingTimeOverlap(ct.don_dat_phong, requestedInterval)
+            )
+        )
+      : rows;
 
     return res.status(200).json({
       success: true,
-      data: result.rows.map((r) => ({
-        ...r,
+      data: availableRows.map((r) => ({
         id_phong: Number(r.id_phong),
         id_loaiphong: Number(r.id_loaiphong),
+        so_phong: r.so_phong,
+        tang: r.tang,
+        trang_thai_phong: r.trang_thai_phong,
+        ghi_chu: r.ghi_chu,
       })),
     });
   } catch (error) {
@@ -375,10 +415,6 @@ const listRoomsByType = async (req, res, next) => {
   }
 };
 
-/**
- * POST /api/rooms/types/:roomTypeId/rooms
- * Tạo 1 phòng ({ so_phong, tang, ghi_chu }) hoặc tạo hàng loạt ({ rooms: [{ so_phong, tang, ghi_chu }, ...] }).
- */
 const createRooms = async (req, res, next) => {
   try {
     const roomTypeId = Number(req.params.roomTypeId);
@@ -414,49 +450,44 @@ const createRooms = async (req, res, next) => {
       }
     }
 
-    const createdRooms = await db.withTransaction(async (client) => {
-      const inserted = [];
-      for (const item of items) {
-        const resInsert = await client.query(
-          `INSERT INTO phong (id_loaiphong, so_phong, tang, trang_thai_phong, ghi_chu)
-           VALUES ($1, $2, $3, $4, $5)
-           RETURNING *`,
-          [
-            roomTypeId,
-            String(item.so_phong).trim(),
-            item.tang !== undefined && item.tang !== null && item.tang !== '' ? Number(item.tang) : null,
-            item.trang_thai_phong ? String(item.trang_thai_phong).trim().toUpperCase() : 'TRONG',
-            item.ghi_chu || null,
-          ]
-        );
-        inserted.push({
-          ...resInsert.rows[0],
-          id_phong: Number(resInsert.rows[0].id_phong),
-          id_loaiphong: Number(resInsert.rows[0].id_loaiphong),
-        });
-      }
-      return inserted;
-    });
+    const createdRooms = await prisma.$transaction(
+      items.map((item) =>
+        prisma.phong.create({
+          data: {
+            id_loaiphong: BigInt(roomTypeId),
+            so_phong: String(item.so_phong).trim(),
+            tang: item.tang !== undefined && item.tang !== null && item.tang !== '' ? Number(item.tang) : null,
+            trang_thai_phong: item.trang_thai_phong
+              ? String(item.trang_thai_phong).trim().toUpperCase()
+              : 'TRONG',
+            ghi_chu: item.ghi_chu || null,
+          },
+        })
+      )
+    );
+
+    const formatted = createdRooms.map((r) => ({
+      ...r,
+      id_phong: Number(r.id_phong),
+      id_loaiphong: Number(r.id_loaiphong),
+    }));
 
     return res.status(201).json({
       success: true,
-      message: `Đã tạo thành công ${createdRooms.length} phòng.`,
-      data: createdRooms.length === 1 ? createdRooms[0] : createdRooms,
+      message: `Đã tạo thành công ${formatted.length} phòng.`,
+      data: formatted.length === 1 ? formatted[0] : formatted,
     });
   } catch (error) {
     return next(error);
   }
 };
 
-/**
- * PUT /api/rooms/:id
- */
 const updateRoom = async (req, res, next) => {
   try {
     const roomId = Number(req.params.id);
     const current = await assertRoomOwnership(roomId, req.user);
-
     const { so_phong, tang, trang_thai_phong, ghi_chu } = req.body;
+
     const nextStatus =
       trang_thai_phong !== undefined
         ? String(trang_thai_phong).trim().toUpperCase()
@@ -469,30 +500,23 @@ const updateRoom = async (req, res, next) => {
       });
     }
 
-    const updated = await db.query(
-      `UPDATE phong
-       SET so_phong = $1,
-           tang = $2,
-           trang_thai_phong = $3,
-           ghi_chu = $4
-       WHERE id_phong = $5
-       RETURNING *`,
-      [
-        so_phong !== undefined ? String(so_phong).trim() : current.so_phong,
-        tang !== undefined ? (tang === null || tang === '' ? null : Number(tang)) : current.tang,
-        nextStatus,
-        ghi_chu !== undefined ? ghi_chu : current.ghi_chu,
-        roomId,
-      ]
-    );
+    const updated = await prisma.phong.update({
+      where: { id_phong: BigInt(roomId) },
+      data: {
+        so_phong: so_phong !== undefined ? String(so_phong).trim() : current.so_phong,
+        tang: tang !== undefined ? (tang === null || tang === '' ? null : Number(tang)) : current.tang,
+        trang_thai_phong: nextStatus,
+        ghi_chu: ghi_chu !== undefined ? ghi_chu : current.ghi_chu,
+      },
+    });
 
     return res.status(200).json({
       success: true,
       message: 'Cập nhật phòng thành công.',
       data: {
-        ...updated.rows[0],
-        id_phong: Number(updated.rows[0].id_phong),
-        id_loaiphong: Number(updated.rows[0].id_loaiphong),
+        ...updated,
+        id_phong: Number(updated.id_phong),
+        id_loaiphong: Number(updated.id_loaiphong),
       },
     });
   } catch (error) {
@@ -500,9 +524,6 @@ const updateRoom = async (req, res, next) => {
   }
 };
 
-/**
- * PATCH /api/rooms/:id/status
- */
 const updateRoomStatus = async (req, res, next) => {
   try {
     const roomId = Number(req.params.id);
@@ -516,21 +537,18 @@ const updateRoomStatus = async (req, res, next) => {
       });
     }
 
-    const updated = await db.query(
-      `UPDATE phong
-       SET trang_thai_phong = $1
-       WHERE id_phong = $2
-       RETURNING *`,
-      [nextStatus, roomId]
-    );
+    const updated = await prisma.phong.update({
+      where: { id_phong: BigInt(roomId) },
+      data: { trang_thai_phong: nextStatus },
+    });
 
     return res.status(200).json({
       success: true,
       message: `Đã chuyển trạng thái phòng sang "${nextStatus}".`,
       data: {
-        ...updated.rows[0],
-        id_phong: Number(updated.rows[0].id_phong),
-        id_loaiphong: Number(updated.rows[0].id_loaiphong),
+        ...updated,
+        id_phong: Number(updated.id_phong),
+        id_loaiphong: Number(updated.id_loaiphong),
       },
     });
   } catch (error) {
@@ -538,19 +556,12 @@ const updateRoomStatus = async (req, res, next) => {
   }
 };
 
-/**
- * DELETE /api/rooms/:id
- */
 const deleteRoom = async (req, res, next) => {
   try {
     const roomId = Number(req.params.id);
     await assertRoomOwnership(roomId, req.user);
-
-    await db.query('DELETE FROM phong WHERE id_phong = $1', [roomId]);
-    return res.status(200).json({
-      success: true,
-      message: 'Xóa phòng thành công.',
-    });
+    await prisma.phong.delete({ where: { id_phong: BigInt(roomId) } });
+    return res.status(200).json({ success: true, message: 'Xóa phòng thành công.' });
   } catch (error) {
     return next(error);
   }
@@ -560,23 +571,17 @@ const deleteRoom = async (req, res, next) => {
 // DỊCH VỤ KHÁCH SẠN (dich_vu)
 // ============================================
 
-/**
- * GET /api/hotels/:hotelId/services
- */
 const listServicesByHotel = async (req, res, next) => {
   try {
-    const hotelId = Number(req.params.hotelId);
-    const result = await db.query(
-      `SELECT id_dichvu, id_khachsan, ten_dichvu, gia_dichvu, don_vi_tinh
-       FROM dich_vu
-       WHERE id_khachsan = $1
-       ORDER BY id_dichvu ASC`,
-      [hotelId]
-    );
+    const hotelId = BigInt(req.params.hotelId);
+    const rows = await prisma.dich_vu.findMany({
+      where: { id_khachsan: hotelId },
+      orderBy: { id_dichvu: 'asc' },
+    });
 
     return res.status(200).json({
       success: true,
-      data: result.rows.map((r) => ({
+      data: rows.map((r) => ({
         ...r,
         id_dichvu: Number(r.id_dichvu),
         id_khachsan: Number(r.id_khachsan),
@@ -588,9 +593,6 @@ const listServicesByHotel = async (req, res, next) => {
   }
 };
 
-/**
- * POST /api/hotels/:hotelId/services
- */
 const createService = async (req, res, next) => {
   try {
     const hotelId = Number(req.params.hotelId);
@@ -607,26 +609,27 @@ const createService = async (req, res, next) => {
         message: 'Vui lòng cung cấp đầy đủ: ten_dichvu, gia_dichvu, don_vi_tinh.',
       });
     }
-
     if (!Number.isFinite(Number(gia_dichvu)) || Number(gia_dichvu) < 0) {
       return res.status(400).json({ success: false, message: 'gia_dichvu phải >= 0.' });
     }
 
-    const result = await db.query(
-      `INSERT INTO dich_vu (id_khachsan, ten_dichvu, gia_dichvu, don_vi_tinh)
-       VALUES ($1, $2, $3, $4)
-       RETURNING *`,
-      [hotelId, String(ten_dichvu).trim(), Number(gia_dichvu), String(don_vi_tinh).trim()]
-    );
+    const created = await prisma.dich_vu.create({
+      data: {
+        id_khachsan: BigInt(hotelId),
+        ten_dichvu: String(ten_dichvu).trim(),
+        gia_dichvu: Number(gia_dichvu),
+        don_vi_tinh: String(don_vi_tinh).trim(),
+      },
+    });
 
     return res.status(201).json({
       success: true,
       message: 'Thêm dịch vụ thành công.',
       data: {
-        ...result.rows[0],
-        id_dichvu: Number(result.rows[0].id_dichvu),
-        id_khachsan: Number(result.rows[0].id_khachsan),
-        gia_dichvu: Number(result.rows[0].gia_dichvu),
+        ...created,
+        id_dichvu: Number(created.id_dichvu),
+        id_khachsan: Number(created.id_khachsan),
+        gia_dichvu: Number(created.gia_dichvu),
       },
     });
   } catch (error) {
@@ -634,40 +637,33 @@ const createService = async (req, res, next) => {
   }
 };
 
-/**
- * PUT /api/rooms/services/:id
- */
 const updateService = async (req, res, next) => {
   try {
     const serviceId = Number(req.params.id);
     const current = await assertServiceOwnership(serviceId, req.user);
-
     const { ten_dichvu, gia_dichvu, don_vi_tinh } = req.body;
+
     if (gia_dichvu !== undefined && (!Number.isFinite(Number(gia_dichvu)) || Number(gia_dichvu) < 0)) {
       return res.status(400).json({ success: false, message: 'gia_dichvu phải >= 0.' });
     }
 
-    const updated = await db.query(
-      `UPDATE dich_vu
-       SET ten_dichvu = $1, gia_dichvu = $2, don_vi_tinh = $3
-       WHERE id_dichvu = $4
-       RETURNING *`,
-      [
-        ten_dichvu !== undefined ? String(ten_dichvu).trim() : current.ten_dichvu,
-        gia_dichvu !== undefined ? Number(gia_dichvu) : current.gia_dichvu,
-        don_vi_tinh !== undefined ? String(don_vi_tinh).trim() : current.don_vi_tinh,
-        serviceId,
-      ]
-    );
+    const updated = await prisma.dich_vu.update({
+      where: { id_dichvu: BigInt(serviceId) },
+      data: {
+        ten_dichvu: ten_dichvu !== undefined ? String(ten_dichvu).trim() : current.ten_dichvu,
+        gia_dichvu: gia_dichvu !== undefined ? Number(gia_dichvu) : Number(current.gia_dichvu),
+        don_vi_tinh: don_vi_tinh !== undefined ? String(don_vi_tinh).trim() : current.don_vi_tinh,
+      },
+    });
 
     return res.status(200).json({
       success: true,
       message: 'Cập nhật dịch vụ thành công.',
       data: {
-        ...updated.rows[0],
-        id_dichvu: Number(updated.rows[0].id_dichvu),
-        id_khachsan: Number(updated.rows[0].id_khachsan),
-        gia_dichvu: Number(updated.rows[0].gia_dichvu),
+        ...updated,
+        id_dichvu: Number(updated.id_dichvu),
+        id_khachsan: Number(updated.id_khachsan),
+        gia_dichvu: Number(updated.gia_dichvu),
       },
     });
   } catch (error) {
@@ -675,25 +671,19 @@ const updateService = async (req, res, next) => {
   }
 };
 
-/**
- * DELETE /api/rooms/services/:id
- */
 const deleteService = async (req, res, next) => {
   try {
     const serviceId = Number(req.params.id);
     await assertServiceOwnership(serviceId, req.user);
-
-    await db.query('DELETE FROM dich_vu WHERE id_dichvu = $1', [serviceId]);
-    return res.status(200).json({
-      success: true,
-      message: 'Xóa dịch vụ thành công.',
-    });
+    await prisma.dich_vu.delete({ where: { id_dichvu: BigInt(serviceId) } });
+    return res.status(200).json({ success: true, message: 'Xóa dịch vụ thành công.' });
   } catch (error) {
     return next(error);
   }
 };
 
 module.exports = {
+  buildAvailableRoomFilter,
   listRoomTypesByHotel,
   createRoomType,
   updateRoomType,

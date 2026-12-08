@@ -2,16 +2,17 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronRight, Clock, Flame, MapPin, TrendingDown } from 'lucide-react';
 import apiClient, { getErrorMessage } from '../api/client';
+import { useUserLocation } from '../context/LocationContext';
 import { formatCurrency, getDefaultDates, getHotelCover } from '../utils/format';
 
 const pad2 = (n) => String(n).padStart(2, '0');
 
 export default function FlashSalePage() {
   const defaultDates = getDefaultDates();
+  const { selectedCity, selectCity } = useUserLocation();
   const [hotels, setHotels] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [selectedCity, setSelectedCity] = useState('ALL');
   const [dealTab, setDealTab] = useState('all'); // 'all' | 'under2m'
   const [countdownSec, setCountdownSec] = useState(2 * 3600 + 38 * 60 + 45);
 
@@ -27,7 +28,7 @@ export default function FlashSalePage() {
       setLoading(true);
       setError('');
       try {
-        const res = await apiClient.get('/hotels', { params: { sort_by: 'price_asc', limit: 30 } });
+        const res = await apiClient.get('/hotels', { params: { sort_by: 'price_asc', limit: 50 } });
         setHotels(res.data?.data || []);
       } catch (err) {
         setError(getErrorMessage(err));
@@ -47,12 +48,16 @@ export default function FlashSalePage() {
     () =>
       hotels.map((h, idx) => {
         const discountPct = [18, 15, 22, 14, 20, 16][idx % 6];
-        const salePrice = Number(h.gia_thap_nhat) || 950000;
+        const isHourly = Boolean(h.cho_phep_dat_theo_gio && h.gia_theo_gio_thap_nhat);
+        const salePrice = isHourly
+          ? Number(h.gia_theo_gio_thap_nhat) * 2
+          : Number(h.gia_thap_nhat) || 950000;
         const originalPrice = Math.round(salePrice / (1 - discountPct / 100));
         const saved = Math.max(0, originalPrice - salePrice);
         const score10 = h.diem_danh_gia > 0 ? (Number(h.diem_danh_gia) * 2).toFixed(1) : '9.2';
         return {
           ...h,
+          isHourly,
           discountPct,
           salePrice,
           originalPrice,
@@ -69,8 +74,8 @@ export default function FlashSalePage() {
   }, [enrichedHotels, selectedCity]);
 
   const budgetDeals = useMemo(
-    () => enrichedHotels.filter((h) => h.salePrice <= 2000000),
-    [enrichedHotels]
+    () => cityDeals.filter((h) => h.salePrice <= 2000000),
+    [cityDeals]
   );
 
   const hours = Math.floor(countdownSec / 3600);
@@ -121,7 +126,7 @@ export default function FlashSalePage() {
                   key={c}
                   type="button"
                   className={`underline-tab ${selectedCity === c ? 'active' : ''}`}
-                  onClick={() => setSelectedCity(c)}
+                  onClick={() => selectCity(c)}
                 >
                   {c === 'ALL' ? 'Tất cả ưu đãi' : c}
                 </button>
@@ -141,7 +146,7 @@ export default function FlashSalePage() {
                     className="trivago-card"
                   >
                     <div className="trivago-cover">
-                      <img src={getHotelCover(h.id_khachsan)} alt={h.ten_khachsan} />
+                      <img src={getHotelCover(h.id_khachsan, h)} alt={h.ten_khachsan} />
                     </div>
                     <div className="trivago-body">
                       <h3 className="trivago-title">{h.ten_khachsan}</h3>
@@ -163,15 +168,23 @@ export default function FlashSalePage() {
                       </div>
 
                       <div className="trivago-footer">
-                        <div>
-                          <div className="price-strike">{formatCurrency(h.originalPrice)}</div>
-                          <div className="trivago-price">
-                            {formatCurrency(h.salePrice)} <span>/ đêm</span>
+                        {h.isHourly ? (
+                          <div>
+                            <div className="price-strike">{formatCurrency(h.originalPrice)}</div>
+                            <div className="trivago-price" style={{ whiteSpace: 'nowrap' }}>
+                              {formatCurrency(h.salePrice)}{' '}
+                              <span style={{ whiteSpace: 'nowrap' }}>/ 2 giờ</span>
+                            </div>
+                            <div className="trivago-perks">Đặt nhanh theo giờ · Miễn phí hủy</div>
                           </div>
-                          <div className="trivago-perks">
-                            {defaultDates.checkIn} → {defaultDates.checkOut} · Miễn phí hủy
+                        ) : (
+                          <div>
+                            <div className="trivago-price" style={{ fontSize: 15.5, color: '#0f766e' }}>
+                              Xem giá chi tiết
+                            </div>
+                            <div className="trivago-perks">Theo ngày / Qua đêm · Miễn phí hủy</div>
                           </div>
-                        </div>
+                        )}
                         <span className="trivago-go-btn">
                           <ChevronRight size={18} />
                         </span>

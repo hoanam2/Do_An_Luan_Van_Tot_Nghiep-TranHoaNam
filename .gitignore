@@ -21,9 +21,6 @@ logs/
 *.log
 npm-debug.log*
 
-# Documentation
-docs/
-**/.docs/
 
 # Thesis docs & diagrams (keep locally only, do not push to GitHub)
 docs/

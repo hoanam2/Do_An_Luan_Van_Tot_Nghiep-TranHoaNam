@@ -1,7 +1,6 @@
-const db = require('../config/db');
-const { ROLES, normalizeRole } = require('../middlewares/auth.middleware');
-
-const ALLOWED_VENDOR_STATUSES = ['CHO_DUYET', 'DA_DUYET', 'TU_CHOI', 'TAM_NGUNG'];
+const { prisma } = require('../config/prisma');
+const { ROLES, normalizeRole, ALLOWED_VENDOR_STATUSES, TAX_CODE_REGEX } = require('../constants');
+const { sendVendorApprovalEmail } = require('../utils/vendorEmail.util');
 
 const formatVendor = (row) => ({
   id_ncc: Number(row.id_ncc),
@@ -11,20 +10,19 @@ const formatVendor = (row) => ({
   so_tai_khoan: row.so_tai_khoan,
   ty_le_chiet_khau: Number(row.ty_le_chiet_khau),
   trang_thai_duyet: row.trang_thai_duyet,
-  ...(row.ho_ten !== undefined && {
+  ...(row.nguoi_dung && {
     nguoi_dung: {
-      ho_ten: row.ho_ten,
-      email: row.email,
-      sdt: row.sdt,
-      trang_thai_tk: row.trang_thai_tk,
+      ho_ten: row.nguoi_dung.ho_ten,
+      email: row.nguoi_dung.email,
+      sdt: row.nguoi_dung.sdt,
+      trang_thai_tk: row.nguoi_dung.trang_thai_tk,
     },
   }),
-  ...(row.so_khach_san !== undefined && { so_khach_san: Number(row.so_khach_san) }),
+  ...(row._count && { so_khach_san: row._count.khach_san }),
 });
 
 /**
  * POST /api/vendors/register
- * Người dùng đang đăng nhập (USER) đăng ký mở hồ sơ Nhà cung cấp (ho_so_ncc).
  */
 const registerVendorProfile = async (req, res, next) => {
   try {
@@ -41,13 +39,11 @@ const registerVendorProfile = async (req, res, next) => {
       });
     }
 
-    const existing = await db.query(
-      'SELECT id_ncc, trang_thai_duyet FROM ho_so_ncc WHERE id_nguoidung = $1 LIMIT 1',
-      [req.user.id_nguoidung]
-    );
+    const userId = BigInt(req.user.id_nguoidung);
+    const existing = await prisma.ho_so_ncc.findUnique({ where: { id_nguoidung: userId } });
 
-    if (existing.rowCount > 0) {
-      const currentStatus = String(existing.rows[0].trang_thai_duyet || '').toUpperCase();
+    if (existing) {
+      const currentStatus = String(existing.trang_thai_duyet || '').toUpperCase();
       if (currentStatus !== 'TU_CHOI') {
         return res.status(409).json({
           success: false,
@@ -55,46 +51,37 @@ const registerVendorProfile = async (req, res, next) => {
         });
       }
 
-      // Cho phép nộp lại nếu trước đó bị từ chối
-      const resubmitted = await db.query(
-        `UPDATE ho_so_ncc
-         SET ten_doanh_nghiep = $1,
-             ma_so_thue = $2,
-             so_tai_khoan = $3,
-             trang_thai_duyet = 'CHO_DUYET'
-         WHERE id_nguoidung = $4
-         RETURNING id_ncc, id_nguoidung, ten_doanh_nghiep, ma_so_thue, so_tai_khoan, ty_le_chiet_khau, trang_thai_duyet`,
-        [
-          String(ten_doanh_nghiep).trim(),
-          String(ma_so_thue).trim(),
-          String(so_tai_khoan).trim(),
-          req.user.id_nguoidung,
-        ]
-      );
+      const resubmitted = await prisma.ho_so_ncc.update({
+        where: { id_nguoidung: userId },
+        data: {
+          ten_doanh_nghiep: String(ten_doanh_nghiep).trim(),
+          ma_so_thue: String(ma_so_thue).trim(),
+          so_tai_khoan: String(so_tai_khoan).trim(),
+          trang_thai_duyet: 'CHO_DUYET',
+        },
+      });
 
       return res.status(200).json({
         success: true,
         message: 'Đã gửi lại hồ sơ nhà cung cấp để quản trị viên phê duyệt.',
-        data: formatVendor(resubmitted.rows[0]),
+        data: formatVendor(resubmitted),
       });
     }
 
-    const inserted = await db.query(
-      `INSERT INTO ho_so_ncc (id_nguoidung, ten_doanh_nghiep, ma_so_thue, so_tai_khoan, trang_thai_duyet)
-       VALUES ($1, $2, $3, $4, 'CHO_DUYET')
-       RETURNING id_ncc, id_nguoidung, ten_doanh_nghiep, ma_so_thue, so_tai_khoan, ty_le_chiet_khau, trang_thai_duyet`,
-      [
-        req.user.id_nguoidung,
-        String(ten_doanh_nghiep).trim(),
-        String(ma_so_thue).trim(),
-        String(so_tai_khoan).trim(),
-      ]
-    );
+    const created = await prisma.ho_so_ncc.create({
+      data: {
+        id_nguoidung: userId,
+        ten_doanh_nghiep: String(ten_doanh_nghiep).trim(),
+        ma_so_thue: String(ma_so_thue).trim(),
+        so_tai_khoan: String(so_tai_khoan).trim(),
+        trang_thai_duyet: 'CHO_DUYET',
+      },
+    });
 
     return res.status(201).json({
       success: true,
       message: 'Đăng ký hồ sơ nhà cung cấp thành công. Vui lòng chờ quản trị viên phê duyệt.',
-      data: formatVendor(inserted.rows[0]),
+      data: formatVendor(created),
     });
   } catch (error) {
     return next(error);
@@ -103,23 +90,15 @@ const registerVendorProfile = async (req, res, next) => {
 
 /**
  * GET /api/vendors/me
- * Xem hồ sơ nhà cung cấp của tài khoản đang đăng nhập.
  */
 const getMyVendorProfile = async (req, res, next) => {
   try {
-    const result = await db.query(
-      `SELECT
-         ncc.*,
-         COUNT(ks.id_khachsan)::int AS so_khach_san
-       FROM ho_so_ncc ncc
-       LEFT JOIN khach_san ks ON ks.id_ncc = ncc.id_ncc
-       WHERE ncc.id_nguoidung = $1
-       GROUP BY ncc.id_ncc
-       LIMIT 1`,
-      [req.user.id_nguoidung]
-    );
+    const profile = await prisma.ho_so_ncc.findUnique({
+      where: { id_nguoidung: BigInt(req.user.id_nguoidung) },
+      include: { _count: { select: { khach_san: true } } },
+    });
 
-    if (result.rowCount === 0) {
+    if (!profile) {
       return res.status(404).json({
         success: false,
         message: 'Bạn chưa có hồ sơ nhà cung cấp.',
@@ -128,7 +107,7 @@ const getMyVendorProfile = async (req, res, next) => {
 
     return res.status(200).json({
       success: true,
-      data: formatVendor(result.rows[0]),
+      data: formatVendor(profile),
     });
   } catch (error) {
     return next(error);
@@ -137,43 +116,76 @@ const getMyVendorProfile = async (req, res, next) => {
 
 /**
  * PUT /api/vendors/me
- * Nhà cung cấp tự cập nhật tên doanh nghiệp, mã số thuế, số tài khoản.
  */
 const updateMyVendorProfile = async (req, res, next) => {
   try {
     const { ten_doanh_nghiep, ma_so_thue, so_tai_khoan } = req.body;
+    const current = await prisma.ho_so_ncc.findUnique({
+      where: { id_nguoidung: BigInt(req.user.id_nguoidung) },
+    });
 
-    const existing = await db.query(
-      'SELECT * FROM ho_so_ncc WHERE id_nguoidung = $1 LIMIT 1',
-      [req.user.id_nguoidung]
-    );
-    if (existing.rowCount === 0) {
+    if (!current) {
       return res.status(404).json({
         success: false,
         message: 'Không tìm thấy hồ sơ nhà cung cấp.',
       });
     }
 
-    const current = existing.rows[0];
-    const updated = await db.query(
-      `UPDATE ho_so_ncc
-       SET ten_doanh_nghiep = $1,
-           ma_so_thue = $2,
-           so_tai_khoan = $3
-       WHERE id_ncc = $4
-       RETURNING *`,
-      [
-        ten_doanh_nghiep !== undefined ? String(ten_doanh_nghiep).trim() : current.ten_doanh_nghiep,
-        ma_so_thue !== undefined ? String(ma_so_thue).trim() : current.ma_so_thue,
-        so_tai_khoan !== undefined ? String(so_tai_khoan).trim() : current.so_tai_khoan,
-        current.id_ncc,
-      ]
-    );
+    const nextBizName =
+      ten_doanh_nghiep !== undefined ? String(ten_doanh_nghiep || '').trim() : current.ten_doanh_nghiep;
+    const nextTaxCode =
+      ma_so_thue !== undefined ? String(ma_so_thue || '').trim() : current.ma_so_thue;
+    const nextBankAcc =
+      so_tai_khoan !== undefined ? String(so_tai_khoan || '').trim() : current.so_tai_khoan;
+
+    if (nextBizName.length < 2 || nextBizName.length > 150) {
+      return res.status(400).json({
+        success: false,
+        message: 'Tên doanh nghiệp phải từ 2 đến 150 ký tự.',
+      });
+    }
+
+    if (!TAX_CODE_REGEX.test(nextTaxCode)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Mã số thuế không hợp lệ (gồm 10 chữ số, hoặc 10 chữ số kèm "-XXX").',
+      });
+    }
+
+    if (nextBankAcc.length < 6 || nextBankAcc.length > 100) {
+      return res.status(400).json({
+        success: false,
+        message: 'Số tài khoản ngân hàng phải từ 6 đến 100 ký tự.',
+      });
+    }
+
+    const taxDup = await prisma.ho_so_ncc.findFirst({
+      where: {
+        ma_so_thue: nextTaxCode,
+        id_ncc: { not: current.id_ncc },
+      },
+      select: { id_ncc: true },
+    });
+    if (taxDup) {
+      return res.status(409).json({
+        success: false,
+        message: 'Mã số thuế doanh nghiệp đã được sử dụng bởi nhà cung cấp khác.',
+      });
+    }
+
+    const updated = await prisma.ho_so_ncc.update({
+      where: { id_ncc: current.id_ncc },
+      data: {
+        ten_doanh_nghiep: nextBizName,
+        ma_so_thue: nextTaxCode,
+        so_tai_khoan: nextBankAcc,
+      },
+    });
 
     return res.status(200).json({
       success: true,
       message: 'Cập nhật hồ sơ nhà cung cấp thành công.',
-      data: formatVendor(updated.rows[0]),
+      data: formatVendor(updated),
     });
   } catch (error) {
     return next(error);
@@ -182,48 +194,37 @@ const updateMyVendorProfile = async (req, res, next) => {
 
 /**
  * GET /api/vendors (Admin)
- * Liệt kê danh sách hồ sơ nhà cung cấp theo trạng thái duyệt và từ khóa.
  */
 const listVendorsAdmin = async (req, res, next) => {
   try {
     const { trang_thai_duyet, keyword } = req.query;
-    const conditions = [];
-    const params = [];
+    const where = {};
 
     if (trang_thai_duyet) {
-      params.push(String(trang_thai_duyet).trim().toUpperCase());
-      conditions.push(`UPPER(ncc.trang_thai_duyet) = $${params.length}`);
+      where.trang_thai_duyet = { equals: String(trang_thai_duyet).trim(), mode: 'insensitive' };
     }
-
     if (keyword) {
-      params.push(`%${String(keyword).trim()}%`);
-      conditions.push(
-        `(ncc.ten_doanh_nghiep ILIKE $${params.length} OR ncc.ma_so_thue ILIKE $${params.length} OR nd.ho_ten ILIKE $${params.length} OR nd.email ILIKE $${params.length})`
-      );
+      const kw = String(keyword).trim();
+      where.OR = [
+        { ten_doanh_nghiep: { contains: kw, mode: 'insensitive' } },
+        { ma_so_thue: { contains: kw, mode: 'insensitive' } },
+        { nguoi_dung: { ho_ten: { contains: kw, mode: 'insensitive' } } },
+        { nguoi_dung: { email: { contains: kw, mode: 'insensitive' } } },
+      ];
     }
 
-    const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
-
-    const result = await db.query(
-      `SELECT
-         ncc.*,
-         nd.ho_ten,
-         nd.email,
-         nd.sdt,
-         nd.trang_thai_tk,
-         COUNT(ks.id_khachsan)::int AS so_khach_san
-       FROM ho_so_ncc ncc
-       INNER JOIN nguoi_dung nd ON nd.id_nguoidung = ncc.id_nguoidung
-       LEFT JOIN khach_san ks ON ks.id_ncc = ncc.id_ncc
-       ${whereClause}
-       GROUP BY ncc.id_ncc, nd.id_nguoidung
-       ORDER BY ncc.id_ncc DESC`,
-      params
-    );
+    const rows = await prisma.ho_so_ncc.findMany({
+      where,
+      include: {
+        nguoi_dung: { select: { ho_ten: true, email: true, sdt: true, trang_thai_tk: true } },
+        _count: { select: { khach_san: true } },
+      },
+      orderBy: { id_ncc: 'desc' },
+    });
 
     return res.status(200).json({
       success: true,
-      data: result.rows.map(formatVendor),
+      data: rows.map(formatVendor),
     });
   } catch (error) {
     return next(error);
@@ -232,13 +233,12 @@ const listVendorsAdmin = async (req, res, next) => {
 
 /**
  * PATCH /api/vendors/:id/approval (Admin)
- * Duyệt/từ chối hồ sơ nhà cung cấp và tùy chọn cập nhật tỷ lệ chiết khấu hoa hồng (0 - 100%).
- * Khi duyệt DA_DUYET, tự động nâng vai trò người dùng sang VENDOR (nếu đang là USER).
+ * Phê duyệt / từ chối / tạm ngưng đơn đăng ký đối tác NCC và tự động gửi email thông báo.
  */
 const approveVendorAdmin = async (req, res, next) => {
   try {
-    const vendorId = Number(req.params.id);
-    const { trang_thai_duyet, ty_le_chiet_khau } = req.body;
+    const vendorId = BigInt(req.params.id);
+    const { trang_thai_duyet, ty_le_chiet_khau, ly_do } = req.body;
 
     const nextStatus = trang_thai_duyet ? String(trang_thai_duyet).trim().toUpperCase() : null;
     if (nextStatus && !ALLOWED_VENDOR_STATUSES.includes(nextStatus)) {
@@ -258,61 +258,83 @@ const approveVendorAdmin = async (req, res, next) => {
       }
     }
 
-    const updated = await db.withTransaction(async (client) => {
-      const vendorRes = await client.query(
-        'SELECT * FROM ho_so_ncc WHERE id_ncc = $1 LIMIT 1',
-        [vendorId]
-      );
-      if (vendorRes.rowCount === 0) {
+    const result = await prisma.$transaction(async (tx) => {
+      const current = await tx.ho_so_ncc.findUnique({
+        where: { id_ncc: vendorId },
+        include: { nguoi_dung: { include: { vai_tro: true } } },
+      });
+      if (!current) {
         const err = new Error('Không tìm thấy hồ sơ nhà cung cấp.');
         err.statusCode = 404;
         throw err;
       }
 
-      const current = vendorRes.rows[0];
-      const finalStatus = nextStatus || current.trang_thai_duyet;
+      const prevStatus = String(current.trang_thai_duyet || '').toUpperCase();
+      const finalStatus = nextStatus || prevStatus;
       const finalRate =
         ty_le_chiet_khau !== undefined ? Number(ty_le_chiet_khau) : Number(current.ty_le_chiet_khau);
 
-      const updateRes = await client.query(
-        `UPDATE ho_so_ncc
-         SET trang_thai_duyet = $1,
-             ty_le_chiet_khau = $2
-         WHERE id_ncc = $3
-         RETURNING *`,
-        [finalStatus, finalRate, vendorId]
-      );
+      const saved = await tx.ho_so_ncc.update({
+        where: { id_ncc: vendorId },
+        data: { trang_thai_duyet: finalStatus, ty_le_chiet_khau: finalRate },
+        include: {
+          nguoi_dung: { select: { ho_ten: true, email: true, sdt: true, trang_thai_tk: true } },
+          _count: { select: { khach_san: true } },
+        },
+      });
 
-      // Nếu duyệt thành công -> đảm bảo người dùng có vai trò VENDOR (không hạ quyền nếu là ADMIN)
-      if (finalStatus === 'DA_DUYET') {
-        const userRoleRes = await client.query(
-          `SELECT nd.id_nguoidung, vt.ten_vaitro
-           FROM nguoi_dung nd
-           INNER JOIN vai_tro vt ON vt.id_vaitro = nd.id_vaitro
-           WHERE nd.id_nguoidung = $1`,
-          [current.id_nguoidung]
-        );
-        const currentRole = normalizeRole(userRoleRes.rows[0]?.ten_vaitro);
-
-        if (currentRole === ROLES.USER) {
-          const rolesRes = await client.query('SELECT id_vaitro, ten_vaitro FROM vai_tro');
-          const vendorRole = rolesRes.rows.find((r) => normalizeRole(r.ten_vaitro) === ROLES.VENDOR);
-          if (vendorRole) {
-            await client.query(
-              'UPDATE nguoi_dung SET id_vaitro = $1 WHERE id_nguoidung = $2',
-              [vendorRole.id_vaitro, current.id_nguoidung]
-            );
-          }
+      if (finalStatus === 'DA_DUYET' && normalizeRole(current.nguoi_dung.vai_tro.ten_vaitro) === ROLES.USER) {
+        const allRoles = await tx.vai_tro.findMany();
+        const vendorRole = allRoles.find((r) => normalizeRole(r.ten_vaitro) === ROLES.VENDOR);
+        if (vendorRole) {
+          await tx.nguoi_dung.update({
+            where: { id_nguoidung: current.id_nguoidung },
+            data: { id_vaitro: vendorRole.id_vaitro },
+          });
         }
       }
 
-      return updateRes.rows[0];
+      return { saved, prevStatus, finalStatus, finalRate, owner: current.nguoi_dung };
     });
+
+    // Tự động gửi email thông báo khi Admin thay đổi trạng thái xét duyệt (DA_DUYET / TU_CHOI / TAM_NGUNG)
+    let emailNotification = null;
+    if (
+      nextStatus &&
+      result.finalStatus !== result.prevStatus &&
+      ['DA_DUYET', 'TU_CHOI', 'TAM_NGUNG'].includes(result.finalStatus)
+    ) {
+      emailNotification = await sendVendorApprovalEmail({
+        to: result.owner?.email,
+        ownerName: result.owner?.ho_ten,
+        businessName: result.saved.ten_doanh_nghiep,
+        taxCode: result.saved.ma_so_thue,
+        commissionRate: result.finalRate,
+        status: result.finalStatus,
+        reason: ly_do,
+      });
+    }
+
+    let message = 'Cập nhật trạng thái phê duyệt nhà cung cấp thành công.';
+    if (result.finalStatus === 'DA_DUYET' && nextStatus) {
+      message = emailNotification?.sent
+        ? `Đã phê duyệt đối tác "${result.saved.ten_doanh_nghiep}" và gửi email thông báo tới ${emailNotification.to}.`
+        : `Đã phê duyệt đối tác "${result.saved.ten_doanh_nghiep}" (chưa gửi được email thông báo).`;
+    } else if (result.finalStatus === 'TU_CHOI' && nextStatus) {
+      message = emailNotification?.sent
+        ? `Đã từ chối hồ sơ "${result.saved.ten_doanh_nghiep}" và gửi email thông báo tới ${emailNotification.to}.`
+        : `Đã từ chối hồ sơ "${result.saved.ten_doanh_nghiep}".`;
+    } else if (result.finalStatus === 'TAM_NGUNG' && nextStatus) {
+      message = emailNotification?.sent
+        ? `Đã tạm ngưng hợp tác với "${result.saved.ten_doanh_nghiep}" và gửi email thông báo tới ${emailNotification.to}.`
+        : `Đã tạm ngưng hợp tác với "${result.saved.ten_doanh_nghiep}".`;
+    }
 
     return res.status(200).json({
       success: true,
-      message: 'Cập nhật trạng thái phê duyệt nhà cung cấp thành công.',
-      data: formatVendor(updated),
+      message,
+      email_notification: emailNotification,
+      data: formatVendor(result.saved),
     });
   } catch (error) {
     return next(error);

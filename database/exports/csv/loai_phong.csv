@@ -1,12 +1,38 @@
-﻿id_loaiphong,id_khachsan,ten_loaiphong,suc_chua,gia_moi_dem,dien_tich,mo_ta_lp
-1,1,Deluxe Ocean View,2,1850000.00,42,"Ban công riêng hướng biển Mỹ Khê, giường King, bồn tắm nằm."
-2,1,Executive Family Suite,4,3400000.00,75,"2 phòng ngủ rộng rãi, phòng khách riêng, miễn phí buffet sáng 4 khách."
-3,2,Superior City View,2,1250000.00,28,"Phòng tiêu chuẩn đầy đủ tiện nghi công tác, bàn làm việc rộng."
-4,2,Premier Executive,2,1950000.00,40,"Tầng cao nhìn ra trung tâm thành phố, tặng kèm đồ uống tầng thượng."
-5,3,Forest Balcony Twin,2,1100000.00,32,"Ban công ngắm đồi thông săn mây buổi sáng, máy sưởi ấm áp."
-6,3,Romantic Pine Villa,4,2350000.00,65,Nguyên căn riêng tư có lò sưởi và sân vườn BBQ ngoài trời.
-7,4,Ocean Sunset Bungalow,2,2650000.00,50,"Bungalow sát biển riêng tư, ngắm hoàng hôn trực diện."
-8,4,Pool Villa 2 Phòng Ngủ,4,4500000.00,110,"Hồ bơi riêng trong khuôn viên villa, dịch vụ quản gia 24/7."
-9,5,Heritage Deluxe,2,1350000.00,30,"Nội thất Indochine sang trọng, cửa sổ nhìn ra phố cổ."
-10,6,Standard Sea Breeze,2,690000.00,25,"Phòng gọn gàng thoáng mát, cách bãi biển 1 phút băng qua đường."
-11,6,Family Quad Ocean,4,1150000.00,40,2 giường lớn cho nhóm bạn hoặc gia đình 4 người.
+﻿id_loaiphong,id_khachsan,ten_loaiphong,suc_chua,gia_moi_dem,dien_tich,mo_ta_lp,gia_theo_gio
+1,1,Deluxe Ocean View,2,1850000.00,42,"Ban công riêng hướng biển Mỹ Khê, giường King, bồn tắm nằm.",
+2,1,Executive Family Suite,4,3400000.00,75,"2 phòng ngủ rộng rãi, phòng khách riêng, miễn phí buffet sáng 4 khách.",
+3,2,Superior City View,2,1250000.00,28,"Phòng tiêu chuẩn đầy đủ tiện nghi công tác, bàn làm việc rộng.",
+4,2,Premier Executive,2,1950000.00,40,"Tầng cao nhìn ra trung tâm thành phố, tặng kèm đồ uống tầng thượng.",
+5,3,Forest Balcony Twin,2,1100000.00,32,"Ban công ngắm đồi thông săn mây buổi sáng, máy sưởi ấm áp.",
+6,3,Romantic Pine Villa,4,2350000.00,65,Nguyên căn riêng tư có lò sưởi và sân vườn BBQ ngoài trời.,
+7,4,Ocean Sunset Bungalow,2,2650000.00,50,"Bungalow sát biển riêng tư, ngắm hoàng hôn trực diện.",
+8,4,Pool Villa 2 Phòng Ngủ,4,4500000.00,110,"Hồ bơi riêng trong khuôn viên villa, dịch vụ quản gia 24/7.",
+9,5,Heritage Deluxe,2,1350000.00,30,"Nội thất Indochine sang trọng, cửa sổ nhìn ra phố cổ.",
+10,6,Standard Sea Breeze,2,690000.00,25,"Phòng gọn gàng thoáng mát, cách bãi biển 1 phút băng qua đường.",170000.00
+11,6,Family Quad Ocean,4,1150000.00,40,2 giường lớn cho nhóm bạn hoặc gia đình 4 người.,290000.00
+12,7,Standard Mini Room (Theo giờ & Qua đêm),2,450000.00,20,"Phòng tiêu chuẩn ấm cúng, giường Queen, Smart TV, nhận phòng nhanh theo mốc 2h/3h hoặc qua đêm.",90000.00
+13,7,Deluxe Balcony Mini (Theo giờ & Qua đêm),2,620000.00,26,"Phòng mini có ban công thoáng mát, bồn tắm đứng, phù hợp nghỉ trưa 2-3 giờ hoặc lưu trú qua đêm.",120000.00
+14,8,Cine Mini Room (Máy chiếu Netflix),2,290000.00,20,"Phòng mini sạch đẹp có máy chiếu 4K, tài khoản Netflix sẵn, giường Queen êm ái.",70000.00
+15,8,VIP Cine Window (Có cửa sổ & Ghế lười),2,420000.00,26,"Phòng rộng có cửa sổ thoáng, ghế lười xem phim và bồn tắm đứng nước nóng.",95000.00
+16,9,Transit Standard Room,2,340000.00,19,"Phòng cách âm tốt gần sân bay, bàn làm việc gọn gàng, phù hợp nghỉ trưa hoặc nối chuyến.",80000.00
+17,9,Transit Twin (2 Giường đơn),2,460000.00,25,Phòng 2 giường đơn tiện cho đồng nghiệp đi công tác hoặc gia đình nhỏ.,105000.00
+18,10,Cozy Studio Ban Công,2,580000.00,32,"Căn studio ngập tràn ánh sáng tự nhiên, có bếp từ, tủ lạnh và ban công thoáng.",120000.00
+19,10,Duplex Loft View Landmark,4,920000.00,48,"Căn hộ gác lửng trần cao ngắm Landmark 81 về đêm, phù hợp nhóm bạn hoặc cặp đôi.",185000.00
+20,11,Garden Pool Villa 2 Phòng Ngủ,4,2450000.00,140,"Biệt thự 2 phòng ngủ sân vườn xanh mát, hồ bơi riêng tư và phòng bếp đầy đủ.",
+21,11,Grand Riverfront Villa 4 Phòng Ngủ,8,4200000.00,260,"Biệt thự lớn ven sông Sài Gòn cho đại gia đình, có khu BBQ và bàn ăn ngoài trời.",
+22,12,Indochine Deluxe King,2,980000.00,34,"Nội thất gỗ trầm ấm, gạch bông nghệ thuật, ban công nhìn ra hàng cây xanh Quận 3.",210000.00
+23,12,Heritage Bathtub Suite,2,1450000.00,46,"Suite lãng mạn có bồn tắm nằm sứ cổ điển, phòng khách nhỏ và máy pha cà phê espresso.",290000.00
+24,13,1BR Executive Apartment,2,950000.00,52,"Căn hộ 1 phòng ngủ riêng biệt, phòng khách sofa lớn, bếp nấu và máy giặt sấy.",190000.00
+25,13,2BR Family Lake View,4,1520000.00,78,"Căn hộ 2 phòng ngủ hướng hồ Bán Nguyệt, lý tưởng cho gia đình 4 người nghỉ dưỡng.",280000.00
+26,14,Royal Premier City View,2,2150000.00,42,"Phòng cao cấp kính chạm sàn ngắm trung tâm Quận 1, bao gồm buffet sáng 5 sao.",
+27,14,Presidential River Suite,3,3400000.00,75,"Suite sang trọng hướng sông Sài Gòn, phòng khách tiếp khách riêng và đặc quyền Executive Lounge.",
+28,15,Business Deluxe King,2,890000.00,30,"Bàn làm việc rộng chuẩn công thái học, Wi-Fi tốc độ cao, cách âm tốt.",180000.00
+29,15,Executive Corner Suite,2,1320000.00,44,"Phòng góc 2 mặt kính thoáng rộng, có khu vực tiếp khách và máy pha cà phê.",260000.00
+30,16,Romantic Velvet Room,2,550000.00,26,"Phòng thiết kế ánh sáng ấm cúng, Smart TV 55 inch, giường tròn hoặc giường King êm ái.",125000.00
+31,16,Jacuzzi Couple Suite,2,790000.00,36,"Trang bị bồn tắm sục Jacuzzi đôi, loa Bluetooth và không gian riêng tư tuyệt đối.",165000.00
+32,17,Tropical Garden Bungalow,2,2200000.00,48,"Bungalow mái lá hiện đại giữa khu vườn nhiệt đới yên bình, hiên gỗ thư giãn riêng.",
+33,17,Riverfront Pool Suite,3,3500000.00,68,"Suite hướng thẳng sông Sài Gòn, bồn tắm ngoài trời và đặc quyền Spa giảm 20%.",
+34,18,Superior Business Room,2,850000.00,28,"Phòng tiêu chuẩn 4 sao hiện đại, gần SECC, Wi-Fi tốc độ cao và bàn làm việc lớn.",
+35,18,Family Connecting Room,4,1480000.00,54,"Phòng gia đình 2 giường lớn thông nhau, phù hợp gia đình 4 người.",
+36,19,Skyline Deluxe Room,2,960000.00,32,"Cửa kính lớn ngắm thành phố lung linh về đêm, thiết kế trẻ trung hiện đại.",195000.00
+37,19,Landmark Panorama Suite,2,1550000.00,48,"Suite tầng cao nhìn trực diện Landmark 81, có bồn tắm kính ngắm view cực đẹp.",295000.00

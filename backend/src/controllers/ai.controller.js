@@ -1,13 +1,8 @@
-const db = require('../config/db');
+const { prisma } = require('../config/prisma');
 const { generateText } = require('../config/gemini');
 const aiService = require('../services/ai.service');
 const { assertHotelOwnership } = require('./hotel.controller');
 
-/**
- * POST /api/ai/embeddings/sync (Admin)
- * Đồng bộ vector embedding (Gemini) vào cột khach_san.embedding (REAL[]) cho toàn bộ khách sạn.
- * Body tùy chọn: { only_missing?: boolean }
- */
 const syncAllEmbeddings = async (req, res, next) => {
   try {
     const onlyMissing = Boolean(req.body?.only_missing);
@@ -23,10 +18,6 @@ const syncAllEmbeddings = async (req, res, next) => {
   }
 };
 
-/**
- * POST /api/ai/embeddings/hotel/:id (Vendor chủ khách sạn / Admin)
- * Tạo hoặc cập nhật vector embedding cho 1 khách sạn cụ thể (nên gọi sau khi cập nhật mô tả/tiện ích/phòng).
- */
 const syncHotelEmbedding = async (req, res, next) => {
   try {
     const hotelId = Number(req.params.id);
@@ -43,11 +34,6 @@ const syncHotelEmbedding = async (req, res, next) => {
   }
 };
 
-/**
- * POST /api/ai/search
- * Tìm kiếm khách sạn bằng ngôn ngữ tự nhiên tiếng Việt (Gemini Embedding + PostgreSQL cosine_similarity).
- * Body: { query, limit?, min_similarity?, ngay_nhan_phong?, ngay_tra_phong? }
- */
 const semanticSearch = async (req, res, next) => {
   try {
     const queryText = String(req.body.query || '').trim();
@@ -76,13 +62,7 @@ const semanticSearch = async (req, res, next) => {
       minSimilarity: min_similarity,
       ngay_nhan_phong,
       ngay_tra_phong,
-      overrideFilters: {
-        tinh_thanh,
-        hang_sao_min,
-        min_price,
-        max_price,
-        so_khach,
-      },
+      overrideFilters: { tinh_thanh, hang_sao_min, min_price, max_price, so_khach },
     });
 
     return res.status(200).json({
@@ -99,90 +79,92 @@ const semanticSearch = async (req, res, next) => {
 
 /**
  * GET /api/ai/hotels/:id/similar
- * Gợi ý các khách sạn tương tự bằng hàm PostgreSQL cosine_similarity(REAL[], REAL[]).
  */
 const getSimilarHotels = async (req, res, next) => {
   try {
-    const hotelId = Number(req.params.id);
+    const hotelId = BigInt(req.params.id);
     const limit = Math.min(12, Math.max(1, Number(req.query.limit) || 4));
 
-    await aiService.ensureEmbeddingColumn();
+    const target = await prisma.khach_san.findUnique({
+      where: { id_khachsan: hotelId },
+      select: { id_khachsan: true, ten_khachsan: true, id_diadiem: true, hang_sao: true, embedding: true },
+    });
 
-    const targetRes = await db.query(
-      'SELECT id_khachsan, ten_khachsan, id_diadiem, hang_sao, embedding FROM khach_san WHERE id_khachsan = $1 LIMIT 1',
-      [hotelId]
-    );
-
-    if (targetRes.rowCount === 0) {
+    if (!target) {
       return res.status(404).json({ success: false, message: 'Không tìm thấy khách sạn.' });
     }
 
-    const target = targetRes.rows[0];
+    const candidates = await prisma.khach_san.findMany({
+      where: {
+        id_khachsan: { not: hotelId },
+        trang_thai_duyet: 'DA_DUYET',
+      },
+      include: {
+        dia_diem: true,
+        loai_phong: { select: { gia_moi_dem: true } },
+        danh_gia: { where: { trang_thai_duyet: 'HIEN_THI' }, select: { so_sao: true } },
+      },
+    });
 
-    // Nếu khách sạn đích đã có embedding -> xếp hạng bằng cosine_similarity ngay trong PostgreSQL
-    if (target.embedding) {
-      const result = await db.query(
-        `SELECT
-           ks.id_khachsan,
-           ks.ten_khachsan,
-           ks.dia_chi,
-           ks.hang_sao,
-           dd.tinh_thanh,
-           dd.quan_huyen,
-           ROUND(cosine_similarity(ks.embedding, $1::real[])::numeric, 4)::float8 AS similarity_score,
-           COALESCE((SELECT MIN(gia_moi_dem) FROM loai_phong WHERE id_khachsan = ks.id_khachsan), 0)::numeric AS gia_thap_nhat,
-           COALESCE((SELECT ROUND(AVG(so_sao)::numeric, 2) FROM danh_gia WHERE id_khachsan = ks.id_khachsan AND trang_thai_duyet = 'HIEN_THI'), 0) AS diem_danh_gia
-         FROM khach_san ks
-         INNER JOIN dia_diem dd ON dd.id_diadiem = ks.id_diadiem
-         WHERE ks.id_khachsan <> $2
-           AND ks.trang_thai_duyet = 'DA_DUYET'
-           AND ks.embedding IS NOT NULL
-         ORDER BY similarity_score DESC, diem_danh_gia DESC
-         LIMIT $3`,
-        [target.embedding, hotelId, limit]
-      );
+    const hasTargetEmbedding = Array.isArray(target.embedding) && target.embedding.length > 0;
+    const formatCandidate = (h, sim = 0) => {
+      const prices = h.loai_phong.map((lp) => Number(lp.gia_moi_dem));
+      const revCount = h.danh_gia.length;
+      const avgRating =
+        revCount > 0
+          ? Math.round((h.danh_gia.reduce((s, r) => s + r.so_sao, 0) / revCount) * 100) / 100
+          : 0;
+      return {
+        id_khachsan: Number(h.id_khachsan),
+        ten_khachsan: h.ten_khachsan,
+        dia_chi: h.dia_chi,
+        hang_sao: h.hang_sao,
+        tinh_thanh: h.dia_diem.tinh_thanh,
+        quan_huyen: h.dia_diem.quan_huyen,
+        gia_thap_nhat: prices.length > 0 ? Math.min(...prices) : 0,
+        diem_danh_gia: avgRating,
+        ...(hasTargetEmbedding ? { similarity_score: sim } : {}),
+      };
+    };
 
-      return res.status(200).json({
-        success: true,
-        mode: 'COSINE_SIMILARITY',
-        data: result.rows.map((r) => ({
-          ...r,
-          id_khachsan: Number(r.id_khachsan),
-          gia_thap_nhat: Number(r.gia_thap_nhat),
-          diem_danh_gia: Number(r.diem_danh_gia),
-        })),
-      });
+    if (hasTargetEmbedding) {
+      const withVectors = candidates
+        .filter((h) => Array.isArray(h.embedding) && h.embedding.length === target.embedding.length)
+        .map((h) => {
+          const sim = aiService.computeCosineSimilarity(h.embedding, target.embedding);
+          return formatCandidate(h, Math.round(sim * 10000) / 10000);
+        })
+        .sort((a, b) => b.similarity_score - a.similarity_score || b.diem_danh_gia - a.diem_danh_gia)
+        .slice(0, limit);
+
+      if (withVectors.length > 0) {
+        return res.status(200).json({
+          success: true,
+          mode: 'COSINE_SIMILARITY',
+          data: withVectors,
+        });
+      }
     }
 
-    // Fallback: gợi ý cùng địa điểm hoặc cùng hạng sao khi chưa đồng bộ embedding
-    const fallbackRes = await db.query(
-      `SELECT
-         ks.id_khachsan,
-         ks.ten_khachsan,
-         ks.dia_chi,
-         ks.hang_sao,
-         dd.tinh_thanh,
-         dd.quan_huyen,
-         COALESCE((SELECT MIN(gia_moi_dem) FROM loai_phong WHERE id_khachsan = ks.id_khachsan), 0)::numeric AS gia_thap_nhat,
-         COALESCE((SELECT ROUND(AVG(so_sao)::numeric, 2) FROM danh_gia WHERE id_khachsan = ks.id_khachsan AND trang_thai_duyet = 'HIEN_THI'), 0) AS diem_danh_gia
-       FROM khach_san ks
-       INNER JOIN dia_diem dd ON dd.id_diadiem = ks.id_diadiem
-       WHERE ks.id_khachsan <> $1
-         AND ks.trang_thai_duyet = 'DA_DUYET'
-       ORDER BY (ks.id_diadiem = $2) DESC, ABS(COALESCE(ks.hang_sao, 3) - COALESCE($3, 3)) ASC, diem_danh_gia DESC
-       LIMIT $4`,
-      [hotelId, target.id_diadiem, target.hang_sao, limit]
-    );
+    const fallback = candidates
+      .map((h) => ({
+        row: formatCandidate(h),
+        sameLoc: h.id_diadiem === target.id_diadiem ? 1 : 0,
+        starDiff: Math.abs((h.hang_sao || 3) - (target.hang_sao || 3)),
+      }))
+      .sort(
+        (a, b) =>
+          b.sameLoc - a.sameLoc ||
+          a.starDiff - b.starDiff ||
+          b.row.diem_danh_gia - a.row.diem_danh_gia
+      )
+      .slice(0, limit)
+      .map((x) => x.row);
 
     return res.status(200).json({
       success: true,
       mode: 'LOCATION_STAR_FALLBACK',
-      data: fallbackRes.rows.map((r) => ({
-        ...r,
-        id_khachsan: Number(r.id_khachsan),
-        gia_thap_nhat: Number(r.gia_thap_nhat),
-        diem_danh_gia: Number(r.diem_danh_gia),
-      })),
+      data: fallback,
     });
   } catch (error) {
     return next(error);
@@ -191,8 +173,6 @@ const getSimilarHotels = async (req, res, next) => {
 
 /**
  * POST /api/ai/chat
- * Trợ lý Chatbot RAG tư vấn đặt phòng khách sạn thông minh dựa trên dữ liệu thật trong hotel_booking_db.
- * Body: { message, history?: [{ role: 'user'|'assistant', text: string }], ngay_nhan_phong?, ngay_tra_phong? }
  */
 const chatAdvisor = async (req, res, next) => {
   try {
@@ -207,7 +187,6 @@ const chatAdvisor = async (req, res, next) => {
       });
     }
 
-    // Bước 1 (Retrieval): Truy xuất Top 5 khách sạn phù hợp nhất từ PostgreSQL
     const retrieval = await aiService.runSemanticHotelSearch({
       queryText: message,
       limit: 5,
@@ -230,7 +209,6 @@ const chatAdvisor = async (req, res, next) => {
       .map((item) => `${item.role === 'assistant' ? 'Trợ lý' : 'Khách hàng'}: ${item.text}`)
       .join('\n');
 
-    // Bước 2 (Generation): Sinh câu trả lời tư vấn tự nhiên bằng Gemini
     let reply;
     const hasGeminiKey = Boolean(
       process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== 'your_gemini_api_key'
@@ -272,34 +250,35 @@ Hãy tư vấn ngắn gọn, thân thiện, tiếng Việt tự nhiên, nêu rõ
 
 /**
  * GET /api/ai/hotels/:id/review-summary
- * Dùng Gemini phân tích & tóm tắt các đánh giá (danh_gia) của khách sạn.
  */
 const summarizeHotelReviews = async (req, res, next) => {
   try {
     const hotelId = Number(req.params.id);
+    const hotelBigId = BigInt(hotelId);
 
-    const [hotelRes, reviewsRes] = await Promise.all([
-      db.query('SELECT id_khachsan, ten_khachsan FROM khach_san WHERE id_khachsan = $1 LIMIT 1', [
-        hotelId,
-      ]),
-      db.query(
-        `SELECT so_sao, noi_dung
-         FROM danh_gia
-         WHERE id_khachsan = $1
-           AND UPPER(trang_thai_duyet) = 'HIEN_THI'
-           AND noi_dung IS NOT NULL
-           AND TRIM(noi_dung) <> ''
-         ORDER BY id_danhgia DESC
-         LIMIT 30`,
-        [hotelId]
-      ),
+    const [hotel, reviews] = await Promise.all([
+      prisma.khach_san.findUnique({
+        where: { id_khachsan: hotelBigId },
+        select: { id_khachsan: true, ten_khachsan: true },
+      }),
+      prisma.danh_gia.findMany({
+        where: {
+          id_khachsan: hotelBigId,
+          trang_thai_duyet: { equals: 'HIEN_THI', mode: 'insensitive' },
+          noi_dung: { not: null },
+        },
+        select: { so_sao: true, noi_dung: true },
+        orderBy: { id_danhgia: 'desc' },
+        take: 30,
+      }),
     ]);
 
-    if (hotelRes.rowCount === 0) {
+    if (!hotel) {
       return res.status(404).json({ success: false, message: 'Không tìm thấy khách sạn.' });
     }
 
-    if (reviewsRes.rowCount === 0) {
+    const nonEmptyReviews = reviews.filter((r) => String(r.noi_dung || '').trim() !== '');
+    if (nonEmptyReviews.length === 0) {
       return res.status(200).json({
         success: true,
         data: {
@@ -314,11 +293,11 @@ const summarizeHotelReviews = async (req, res, next) => {
       });
     }
 
-    const reviewsText = reviewsRes.rows
+    const reviewsText = nonEmptyReviews
       .map((r, idx) => `${idx + 1}. (${r.so_sao}/5 sao): ${r.noi_dung}`)
       .join('\n');
 
-    const prompt = `Hãy phân tích và tóm tắt các đánh giá sau của khách sạn "${hotelRes.rows[0].ten_khachsan}" và trả về JSON đúng cấu trúc:
+    const prompt = `Hãy phân tích và tóm tắt các đánh giá sau của khách sạn "${hotel.ten_khachsan}" và trả về JSON đúng cấu trúc:
 {
   "tom_tat": "Đoạn tóm tắt tổng quan 2-3 câu bằng tiếng Việt",
   "diem_noi_bat": ["Ưu điểm 1", "Ưu điểm 2"],
@@ -336,13 +315,12 @@ ${reviewsText}`;
     });
 
     const summary = JSON.parse(rawJson);
-
     return res.status(200).json({
       success: true,
       data: {
         id_khachsan: hotelId,
-        ten_khachsan: hotelRes.rows[0].ten_khachsan,
-        so_danh_gia_phan_tich: reviewsRes.rowCount,
+        ten_khachsan: hotel.ten_khachsan,
+        so_danh_gia_phan_tich: nonEmptyReviews.length,
         ...summary,
       },
     });

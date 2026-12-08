@@ -1,12 +1,17 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { AlertTriangle, ArrowLeft, Mail, Smartphone } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, Check, Mail, X } from 'lucide-react';
 import apiClient, { getErrorMessage } from '../api/client';
 import { useAuth } from '../context/AuthContext';
+import PasswordInput from '../components/PasswordInput';
+import {
+  OTP_REGEX,
+  getPasswordChecks,
+  validateEmailAddress,
+  validateFullName,
+  validatePasswordStrength,
+} from '../utils/validation';
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const VN_PHONE_REGEX = /^0\d{9,10}$/;
-const NAME_REGEX = /^[\p{L}\s'.-]+$/u;
 const PENDING_OTP_KEY = 'staywithus_pending_otp_user';
 
 const loadPendingOtp = () => {
@@ -34,29 +39,29 @@ export default function RegisterPage() {
     ho_ten: savedPending?.ho_ten || '',
     email: savedPending?.email || '',
     mat_khau: '',
-    sdt: savedPending?.sdt || '',
+    xac_nhan_mat_khau: '',
   });
   const [fieldErrors, setFieldErrors] = useState({});
   const [otp, setOtp] = useState('');
-  const [otpChannel, setOtpChannel] = useState(savedPending?.otpChannel || 'SMS');
   const [loading, setLoading] = useState(false);
-  const [resendingChannel, setResendingChannel] = useState('');
+  const [resending, setResending] = useState(false);
   const [error, setError] = useState('');
   const [info, setInfo] = useState(
     savedPending
-      ? `Phiên xác thực OTP cho ${savedPending.email} vẫn đang được giữ. Hãy nhập mã OTP 6 số bạn vừa nhận.`
+      ? `Phiên xác thực OTP cho ${savedPending.email} vẫn đang được giữ. Hãy nhập mã OTP 6 số bạn vừa nhận qua Email.`
       : ''
   );
 
-  const persistPendingOtp = ({ email, sdt, ho_ten, channel }) => {
+  const passwordChecks = getPasswordChecks(form.mat_khau);
+
+  const persistPendingOtp = ({ email, ho_ten }) => {
     try {
       localStorage.setItem(
         PENDING_OTP_KEY,
         JSON.stringify({
           email,
-          sdt,
           ho_ten,
-          otpChannel: channel,
+          otpChannel: 'EMAIL',
           expiresAt: Date.now() + 10 * 60 * 1000,
         })
       );
@@ -75,35 +80,38 @@ export default function RegisterPage() {
 
     const name = form.ho_ten.trim();
     const email = form.email.trim();
-    const phone = form.sdt.trim();
     const pass = form.mat_khau;
+    const confirmPass = form.xac_nhan_mat_khau;
 
     if (!name) {
       missing.push('Họ và tên');
       errs.ho_ten = 'Thiếu họ và tên';
-    } else if (name.length < 2 || !NAME_REGEX.test(name)) {
-      errs.ho_ten = 'Họ và tên phải có ít nhất 2 ký tự chữ cái và không chứa số/ký tự đặc biệt';
+    } else {
+      const nameErr = validateFullName(name, 'Họ và tên');
+      if (nameErr) errs.ho_ten = nameErr;
     }
 
     if (!email) {
       missing.push('Email');
       errs.email = 'Thiếu email';
-    } else if (!EMAIL_REGEX.test(email)) {
-      errs.email = 'Sai định dạng email';
-    }
-
-    if (!phone) {
-      missing.push('Số điện thoại');
-      errs.sdt = 'Thiếu số điện thoại';
-    } else if (!VN_PHONE_REGEX.test(phone)) {
-      errs.sdt = 'Số điện thoại phải gồm 10–11 chữ số và bắt đầu bằng số 0';
+    } else {
+      const emailErr = validateEmailAddress(email, 'Email');
+      if (emailErr) errs.email = emailErr;
     }
 
     if (!pass) {
       missing.push('Mật khẩu');
       errs.mat_khau = 'Thiếu mật khẩu';
-    } else if (pass.length < 6) {
-      errs.mat_khau = 'Mật khẩu phải có tối thiểu 6 ký tự';
+    } else {
+      const pwErr = validatePasswordStrength(pass);
+      if (pwErr) errs.mat_khau = pwErr;
+    }
+
+    if (!confirmPass) {
+      missing.push('Xác nhận mật khẩu');
+      errs.xac_nhan_mat_khau = 'Vui lòng nhập lại mật khẩu để xác nhận';
+    } else if (confirmPass !== pass) {
+      errs.xac_nhan_mat_khau = 'Mật khẩu xác nhận không khớp';
     }
 
     setFieldErrors(errs);
@@ -115,7 +123,7 @@ export default function RegisterPage() {
         );
       } else {
         setError(
-          'Cảnh báo: Bạn đã nhập sai thông tin hoặc sai định dạng. Vui lòng kiểm tra các ô báo đỏ và nhập lại.'
+          'Cảnh báo: Thông tin chưa hợp lệ. Vui lòng kiểm tra các ô báo đỏ và nhập lại.'
         );
       }
       return false;
@@ -135,19 +143,15 @@ export default function RegisterPage() {
       const res = await apiClient.post('/auth/register', {
         ho_ten: form.ho_ten.trim(),
         email: form.email.trim(),
-        sdt: form.sdt.trim(),
         mat_khau: form.mat_khau,
+        xac_nhan_mat_khau: form.xac_nhan_mat_khau,
         vai_tro: 'USER',
       });
-      const channel = res.data?.data?.otp_channel || 'SMS';
-      setOtpChannel(channel);
       persistPendingOtp({
         email: form.email.trim(),
-        sdt: form.sdt.trim(),
         ho_ten: form.ho_ten.trim(),
-        channel,
       });
-      setInfo(res.data?.message || 'Mã OTP đã được gửi tới số điện thoại của bạn.');
+      setInfo(res.data?.message || `Mã OTP đã được gửi tới email ${form.email.trim()}.`);
       setStep(2);
     } catch (err) {
       setError(getErrorMessage(err));
@@ -159,7 +163,7 @@ export default function RegisterPage() {
   const handleVerifyOtp = async (e) => {
     e.preventDefault();
     setError('');
-    if (!/^\d{6}$/.test(otp.trim())) {
+    if (!OTP_REGEX.test(otp.trim())) {
       setError('Cảnh báo: Bạn đã nhập sai định dạng mã OTP (phải gồm đúng 6 chữ số). Vui lòng nhập lại.');
       return;
     }
@@ -181,33 +185,23 @@ export default function RegisterPage() {
     }
   };
 
-  const handleResend = async (channel = 'SMS') => {
+  const handleResend = async () => {
     setError('');
     setInfo('');
-    setResendingChannel(channel);
+    setResending(true);
     try {
       const res = await apiClient.post('/auth/resend-otp', {
         email: form.email.trim(),
-        channel,
       });
-      const actualChannel = res.data?.data?.otp_channel || channel;
-      setOtpChannel(actualChannel);
       persistPendingOtp({
         email: form.email.trim(),
-        sdt: form.sdt.trim(),
         ho_ten: form.ho_ten.trim(),
-        channel: actualChannel,
       });
-      setInfo(
-        res.data?.message ||
-          (actualChannel === 'EMAIL'
-            ? `Đã gửi mã OTP mới qua Email ${form.email.trim()}.`
-            : `Đã gửi lại mã OTP qua SMS tới số ${form.sdt.trim()}.`)
-      );
+      setInfo(res.data?.message || `Đã gửi mã OTP mới qua Email ${form.email.trim()}.`);
     } catch (err) {
       setError(getErrorMessage(err));
     } finally {
-      setResendingChannel('');
+      setResending(false);
     }
   };
 
@@ -221,6 +215,16 @@ export default function RegisterPage() {
 
   const updateField = (key, value) => {
     setForm((prev) => ({ ...prev, [key]: value }));
+    if (key === 'ho_ten') {
+      const msg = String(value).trim() ? validateFullName(value, 'Họ và tên') : '';
+      setFieldErrors((prev) => ({ ...prev, ho_ten: msg }));
+      return;
+    }
+    if (key === 'email') {
+      const msg = String(value).trim() ? validateEmailAddress(value, 'Email') : '';
+      setFieldErrors((prev) => ({ ...prev, email: msg }));
+      return;
+    }
     if (fieldErrors[key]) {
       setFieldErrors((prev) => ({ ...prev, [key]: '' }));
     }
@@ -234,9 +238,7 @@ export default function RegisterPage() {
         </h1>
         <p style={{ fontSize: 14, color: 'var(--text-muted)', marginBottom: 18 }}>
           {step === 1
-            ? 'Tạo tài khoản StayWithUs để đặt phòng, quản lý lịch sử lưu trú và nhận ưu đãi.'
-            : otpChannel === 'SMS'
-            ? `Nhập mã OTP 6 chữ số đã gửi qua SMS tới số điện thoại ${form.sdt}.`
+            ? 'Tạo tài khoản StayWithUs bằng Email để đặt phòng, quản lý lịch sử lưu trú và nhận ưu đãi.'
             : `Nhập mã OTP 6 chữ số đã gửi tới email ${form.email}.`}
         </p>
 
@@ -260,6 +262,7 @@ export default function RegisterPage() {
               <input
                 className={`input ${fieldErrors.ho_ten ? 'input-error' : ''}`}
                 autoComplete="off"
+                placeholder="Nguyễn Văn An"
                 value={form.ho_ten}
                 onChange={(e) => updateField('ho_ten', e.target.value)}
               />
@@ -272,6 +275,7 @@ export default function RegisterPage() {
                 type="email"
                 className={`input ${fieldErrors.email ? 'input-error' : ''}`}
                 autoComplete="off"
+                placeholder="ban@example.com"
                 value={form.email}
                 onChange={(e) => updateField('email', e.target.value)}
               />
@@ -279,31 +283,63 @@ export default function RegisterPage() {
             </div>
 
             <div className="field">
-              <label>Số điện thoại *</label>
-              <input
-                type="tel"
-                className={`input ${fieldErrors.sdt ? 'input-error' : ''}`}
-                autoComplete="off"
-                value={form.sdt}
-                onChange={(e) => updateField('sdt', e.target.value)}
-              />
-              {fieldErrors.sdt && <span className="field-err-msg">{fieldErrors.sdt}</span>}
-            </div>
-
-            <div className="field">
-              <label>Mật khẩu (tối thiểu 6 ký tự) *</label>
-              <input
-                type="password"
+              <label>Mật khẩu *</label>
+              <PasswordInput
                 className={`input ${fieldErrors.mat_khau ? 'input-error' : ''}`}
                 autoComplete="new-password"
+                placeholder="VD: Stay@2026"
                 value={form.mat_khau}
                 onChange={(e) => updateField('mat_khau', e.target.value)}
               />
               {fieldErrors.mat_khau && <span className="field-err-msg">{fieldErrors.mat_khau}</span>}
+
+              <div
+                style={{
+                  marginTop: 6,
+                  padding: '8px 10px',
+                  borderRadius: 8,
+                  background: '#f8fafc',
+                  border: '1px solid #e2e8f0',
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))',
+                  gap: '4px 10px',
+                  fontSize: 12,
+                }}
+              >
+                {passwordChecks.map((rule) => (
+                  <div
+                    key={rule.key}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 5,
+                      color: rule.passed ? '#0f766e' : '#64748b',
+                      fontWeight: rule.passed ? 600 : 400,
+                    }}
+                  >
+                    {rule.passed ? <Check size={13} /> : <X size={13} />}
+                    <span>{rule.label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="field">
+              <label>Xác nhận mật khẩu *</label>
+              <PasswordInput
+                className={`input ${fieldErrors.xac_nhan_mat_khau ? 'input-error' : ''}`}
+                autoComplete="new-password"
+                placeholder="Nhập lại mật khẩu"
+                value={form.xac_nhan_mat_khau}
+                onChange={(e) => updateField('xac_nhan_mat_khau', e.target.value)}
+              />
+              {fieldErrors.xac_nhan_mat_khau && (
+                <span className="field-err-msg">{fieldErrors.xac_nhan_mat_khau}</span>
+              )}
             </div>
 
             <button className="btn btn-primary" type="submit" disabled={loading} style={{ marginTop: 4 }}>
-              {loading ? 'Đang gửi OTP...' : 'Đăng ký & Nhận OTP'}
+              {loading ? 'Đang gửi OTP qua Email...' : 'Đăng ký & Nhận OTP'}
             </button>
           </form>
         ) : (
@@ -315,19 +351,15 @@ export default function RegisterPage() {
                 gap: 8,
                 padding: '8px 12px',
                 borderRadius: 10,
-                background: otpChannel === 'SMS' ? '#f0fdfa' : '#eff6ff',
-                border: `1px solid ${otpChannel === 'SMS' ? '#99f6e4' : '#bfdbfe'}`,
-                color: otpChannel === 'SMS' ? '#0f766e' : '#1d4ed8',
+                background: '#f0fdfa',
+                border: '1px solid #99f6e4',
+                color: '#0f766e',
                 fontSize: 13,
                 fontWeight: 600,
               }}
             >
-              {otpChannel === 'SMS' ? <Smartphone size={16} /> : <Mail size={16} />}
-              <span>
-                {otpChannel === 'SMS'
-                  ? `Kênh hiện tại: SMS (${form.sdt})`
-                  : `Kênh hiện tại: Email (${form.email})`}
-              </span>
+              <Mail size={16} />
+              <span>Email nhận OTP: {form.email}</span>
             </div>
 
             <div className="field">
@@ -350,23 +382,12 @@ export default function RegisterPage() {
               <button
                 type="button"
                 className="btn btn-outline btn-sm"
-                disabled={Boolean(resendingChannel)}
-                onClick={() => handleResend('SMS')}
-              >
-                <Smartphone size={14} />{' '}
-                {resendingChannel === 'SMS' ? 'Đang gửi lại SMS...' : 'Gửi lại mã OTP qua SMS'}
-              </button>
-              <button
-                type="button"
-                className="btn btn-outline btn-sm"
                 style={{ borderColor: '#0f766e', color: '#0f766e', background: '#f0fdfa' }}
-                disabled={Boolean(resendingChannel)}
-                onClick={() => handleResend('EMAIL')}
+                disabled={resending}
+                onClick={handleResend}
               >
                 <Mail size={14} />{' '}
-                {resendingChannel === 'EMAIL'
-                  ? 'Đang gửi qua Email...'
-                  : 'Không nhận được SMS? Gửi mã OTP qua Email'}
+                {resending ? 'Đang gửi lại qua Email...' : 'Gửi lại mã OTP qua Email'}
               </button>
               <button
                 type="button"

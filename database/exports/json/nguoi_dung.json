@@ -78,5 +78,45 @@
     "sdt": "0912356792",
     "avatar": null,
     "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "10",
+    "id_vaitro": "1",
+    "ho_ten": "aa",
+    "email": "1@mailinator.com",
+    "mat_khau": "$2a$10$jncRceQQi4B.0aHdt/nv2OG.ovDhzz8VAT7/1L2BsacftWnn42ZJu",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "11",
+    "id_vaitro": "1",
+    "ho_ten": "Nam",
+    "email": "a@mailinator.com",
+    "mat_khau": "$2a$10$BCJjC6wW/Kr3V9cg9dkTGOP55XIzdOdLPDgIIpY1YnsmXbYpTqg9G",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "12",
+    "id_vaitro": "2",
+    "ho_ten": "Trần Hoa Nam",
+    "email": "royal@mailinator.com",
+    "mat_khau": "$2a$10$9B7Ck2Wa51rJEWJpFhWwLetgCcBQHYadfPYbUHVxym1sLDUOxtiiu",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "13",
+    "id_vaitro": "2",
+    "ho_ten": "Phạm Minh Tuấn",
+    "email": "vendor.mini@smarthotel.vn",
+    "mat_khau": "$2a$10$2PwiGPcTcvzriffJHq.rOuYFSAzD/.pKcO.P2f2Dk8Cz5JlWaP7TO",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
   }
 ]

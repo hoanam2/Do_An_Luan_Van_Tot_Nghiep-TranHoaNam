@@ -16,5 +16,23 @@
     "so_tai_khoan": "TCB-1903666777888",
     "ty_le_chiet_khau": "12.00",
     "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "3",
+    "id_nguoidung": "12",
+    "ten_doanh_nghiep": "Công ty TNHH Khách sạn Sài Gòn Royal",
+    "ma_so_thue": "0316888999",
+    "so_tai_khoan": "VCB - 0071001234567",
+    "ty_le_chiet_khau": "10.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "4",
+    "id_nguoidung": "13",
+    "ten_doanh_nghiep": "Saigon Mini Stay & Cozy Rooms",
+    "ma_so_thue": "0319888777",
+    "so_tai_khoan": "060299988877 - Sacombank",
+    "ty_le_chiet_khau": "10.00",
+    "trang_thai_duyet": "DA_DUYET"
   }
 ]

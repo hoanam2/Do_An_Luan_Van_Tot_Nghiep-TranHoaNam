@@ -2,17 +2,23 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
   Briefcase,
+  Building2,
   CalendarCheck,
   ChevronDown,
   Flame,
+  Heart,
   LayoutDashboard,
+  LocateFixed,
   LogOut,
   MapPin,
+  MessageCircle,
   ShieldCheck,
   Sparkles,
   Ticket,
+  UserCircle2,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { SUPPORTED_CITIES, useUserLocation } from '../context/LocationContext';
 
 function FlagIcon({ lang }) {
   if (lang === 'en') {
@@ -44,17 +50,29 @@ function FlagIcon({ lang }) {
 
 export default function Navbar() {
   const { user, logout } = useAuth();
+  const {
+    selectedCity,
+    detecting,
+    gpsError,
+    selectCity,
+    detectGpsLocation,
+  } = useUserLocation();
   const navigate = useNavigate();
   const [lang, setLang] = useState('vi');
   const [langMenuOpen, setLangMenuOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const [locMenuOpen, setLocMenuOpen] = useState(false);
   const menuRef = useRef(null);
+  const locRef = useRef(null);
 
   useEffect(() => {
     const onDocClick = (e) => {
       if (menuRef.current && !menuRef.current.contains(e.target)) {
         setLangMenuOpen(false);
         setUserMenuOpen(false);
+      }
+      if (locRef.current && !locRef.current.contains(e.target)) {
+        setLocMenuOpen(false);
       }
     };
     document.addEventListener('mousedown', onDocClick);
@@ -80,12 +98,16 @@ export default function Navbar() {
           promos: 'Promotions',
           myVouchers: 'My Vouchers',
           destinations: 'Destinations',
-          myBooking: 'My Booking',
+          myBooking: 'My Bookings',
+          account: 'Account',
+          chatHotel: 'Chat with the hotel',
+          favorites: 'My Favorites',
           vendor: 'Vendor Portal',
           admin: 'Admin Panel',
           adminVendors: 'Partner Management',
+          vendorProfile: 'Vendor Profile',
           authBtn: 'Sign in / Sign up',
-          logout: 'Sign out',
+          logout: 'Sign Out',
           langLabel: 'EN',
         }
       : {
@@ -95,10 +117,14 @@ export default function Navbar() {
           promos: 'Ưu đãi',
           myVouchers: 'Kho Voucher',
           destinations: 'Điểm đến',
-          myBooking: 'Đặt phòng của tôi',
+          myBooking: 'Đơn đặt phòng của tôi',
+          account: 'Tài khoản',
+          chatHotel: 'Trò chuyện với khách sạn',
+          favorites: 'Khách sạn yêu thích',
           vendor: 'Kênh NCC',
           admin: 'Quản trị',
           adminVendors: 'Quản lý NCC',
+          vendorProfile: 'Hồ sơ Nhà cung cấp',
           authBtn: 'Đăng nhập / Đăng ký',
           logout: 'Đăng xuất',
           langLabel: 'VI',
@@ -107,14 +133,86 @@ export default function Navbar() {
   return (
     <header className="navbar">
       <div className="container navbar-inner">
-        {/* CỤM TRÁI: Logo + Hợp tác (chỉ hiện cho khách / USER) */}
+        {/* CỤM TRÁI: Logo + Vị trí & Tọa độ hiện tại + Hợp tác */}
         <div className="nav-left">
           <Link to="/" className="brand">
-            <span className="brand-badge">
-              <Sparkles size={19} />
-            </span>
             <span className="brand-text">StayWithUs</span>
           </Link>
+
+          {isGuestOrCustomer && (
+            <div className="nav-loc-wrap" ref={locRef}>
+              <button
+                type="button"
+                className={`nav-loc-btn ${locMenuOpen ? 'open' : ''}`}
+                onClick={() => {
+                  setLocMenuOpen((v) => !v);
+                  setLangMenuOpen(false);
+                  setUserMenuOpen(false);
+                }}
+                title="Chọn khu vực / Định vị GPS"
+              >
+                <MapPin size={15} color="#0f766e" />
+                <span className="nav-loc-city">
+                  {selectedCity === 'ALL' ? 'Toàn quốc' : selectedCity}
+                </span>
+                <ChevronDown size={13} color="#64748b" />
+              </button>
+
+              {locMenuOpen && (
+                <div className="nav-loc-menu">
+                  <div className="nav-loc-menu-head">
+                    <div style={{ fontWeight: 700, fontSize: 13, color: '#0f172a' }}>
+                      Chọn khu vực của bạn
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    className="nav-loc-gps-btn"
+                    disabled={detecting}
+                    onClick={detectGpsLocation}
+                  >
+                    <LocateFixed size={14} />
+                    {detecting ? 'Đang định vị GPS...' : 'Định vị vị trí hiện tại'}
+                  </button>
+
+                  {gpsError && (
+                    <div style={{ fontSize: 11.5, color: '#dc2626', padding: '4px 12px' }}>
+                      {gpsError}
+                    </div>
+                  )}
+
+                  <div className="nav-loc-divider" />
+
+                  <div className="nav-loc-list">
+                    {SUPPORTED_CITIES.map((c) => (
+                      <button
+                        key={c.name}
+                        type="button"
+                        className={`nav-loc-item ${selectedCity === c.name ? 'active' : ''}`}
+                        onClick={() => {
+                          selectCity(c.name);
+                          setLocMenuOpen(false);
+                        }}
+                      >
+                        <span>{c.name}</span>
+                      </button>
+                    ))}
+                    <button
+                      type="button"
+                      className={`nav-loc-item ${selectedCity === 'ALL' ? 'active' : ''}`}
+                      onClick={() => {
+                        selectCity('ALL');
+                        setLocMenuOpen(false);
+                      }}
+                    >
+                      <span>Tất cả khu vực</span>
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
 
           {!user && (
             <>
@@ -144,14 +242,6 @@ export default function Navbar() {
               <NavLink to="/promotions" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
                 <Ticket size={15} /> {t.promos}
               </NavLink>
-              <NavLink to="/destinations" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-                <MapPin size={15} /> {t.destinations}
-              </NavLink>
-              {role === 'USER' && (
-                <NavLink to="/my-vouchers" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-                  <Ticket size={15} /> {t.myVouchers}
-                </NavLink>
-              )}
             </>
           )}
 
@@ -173,15 +263,8 @@ export default function Navbar() {
           )}
         </nav>
 
-        {/* CỤM PHẢI: Đặt phòng (chỉ khách/USER) + icon nhỏ Hợp tác (khi là USER) + Ngôn ngữ + Tài khoản Dropdown */}
+        {/* CỤM PHẢI: icon nhỏ Hợp tác (khi là USER) + Ngôn ngữ + Tài khoản Dropdown */}
         <div className="nav-actions" ref={menuRef}>
-          {isGuestOrCustomer && (
-            <Link to={user ? '/my-bookings' : '/login'} className="nav-booking-link">
-              <CalendarCheck size={16} />
-              <span>{t.myBooking}</span>
-            </Link>
-          )}
-
           {role === 'USER' && (
             <NavLink
               to="/partner"
@@ -249,70 +332,91 @@ export default function Navbar() {
               </button>
 
               {userMenuOpen && (
-                <div className="account-menu">
-                  <div className="account-menu-head">
-                    <div className="account-menu-name">{user.ho_ten}</div>
-                    <div className="account-menu-email">{user.email}</div>
+                <div className="account-menu acc-dd-menu">
+                  <div className="acc-dd-head">
+                    <div className="acc-dd-avatar">{avatarChar}</div>
+                    <div style={{ minWidth: 0 }}>
+                      <div className="acc-dd-name">{user.ho_ten}</div>
+                      <div className="acc-dd-sub">{user.sdt || user.email}</div>
+                    </div>
                   </div>
+
+                  <div className="acc-dd-sep" />
+
+                  <Link
+                    to="/profile"
+                    className="acc-dd-item"
+                    onClick={() => setUserMenuOpen(false)}
+                  >
+                    <UserCircle2 size={18} strokeWidth={1.7} /> <span>{t.account}</span>
+                  </Link>
 
                   {role === 'USER' && (
                     <>
                       <Link
                         to="/my-bookings"
-                        className="lang-item"
+                        className="acc-dd-item"
                         onClick={() => setUserMenuOpen(false)}
                       >
-                        <CalendarCheck size={15} /> {t.myBooking}
+                        <CalendarCheck size={18} strokeWidth={1.7} /> <span>{t.myBooking}</span>
                       </Link>
-                      <Link
-                        to="/my-vouchers"
-                        className="lang-item"
+                      <a
+                        href="mailto:hoanamtran68@gmail.com?subject=Trò chuyện hỗ trợ khách sạn StayWithUs"
+                        className="acc-dd-item"
                         onClick={() => setUserMenuOpen(false)}
                       >
-                        <Ticket size={15} /> {t.myVouchers}
-                      </Link>
+                        <MessageCircle size={18} strokeWidth={1.7} /> <span>{t.chatHotel}</span>
+                      </a>
                       <Link
-                        to="/partner"
-                        className="lang-item"
+                        to="/profile?tab=favorites"
+                        className="acc-dd-item"
                         onClick={() => setUserMenuOpen(false)}
                       >
-                        <Briefcase size={15} /> {t.partner}
+                        <Heart size={18} strokeWidth={1.7} /> <span>{t.favorites}</span>
                       </Link>
                     </>
                   )}
 
                   {role === 'VENDOR' && (
-                    <Link
-                      to="/vendor"
-                      className="lang-item"
-                      onClick={() => setUserMenuOpen(false)}
-                    >
-                      <LayoutDashboard size={15} /> {t.vendor}
-                    </Link>
+                    <>
+                      <Link
+                        to="/vendor"
+                        className="acc-dd-item"
+                        onClick={() => setUserMenuOpen(false)}
+                      >
+                        <LayoutDashboard size={18} strokeWidth={1.7} /> <span>{t.vendor}</span>
+                      </Link>
+                      <Link
+                        to="/profile?tab=vendor"
+                        className="acc-dd-item"
+                        onClick={() => setUserMenuOpen(false)}
+                      >
+                        <Building2 size={18} strokeWidth={1.7} /> <span>{t.vendorProfile}</span>
+                      </Link>
+                    </>
                   )}
 
                   {role === 'ADMIN' && (
                     <>
                       <Link
                         to="/admin"
-                        className="lang-item"
+                        className="acc-dd-item"
                         onClick={() => setUserMenuOpen(false)}
                       >
-                        <ShieldCheck size={15} /> {t.admin}
+                        <ShieldCheck size={18} strokeWidth={1.7} /> <span>{t.admin}</span>
                       </Link>
                       <Link
                         to="/admin/vendors"
-                        className="lang-item"
+                        className="acc-dd-item"
                         onClick={() => setUserMenuOpen(false)}
                       >
-                        <LayoutDashboard size={15} /> {t.adminVendors}
+                        <LayoutDashboard size={18} strokeWidth={1.7} /> <span>{t.adminVendors}</span>
                       </Link>
                     </>
                   )}
 
-                  <div className="account-menu-sep" />
-                  <button type="button" className="lang-item account-logout" onClick={handleLogout}>
-                    <LogOut size={15} /> {t.logout}
+                  <button type="button" className="acc-dd-item acc-dd-logout" onClick={handleLogout}>
+                    <LogOut size={18} strokeWidth={1.7} /> <span>{t.logout}</span>
                   </button>
                 </div>
               )}

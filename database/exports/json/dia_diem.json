@@ -58,5 +58,35 @@
     "tinh_thanh": "Kiên Giang",
     "quan_huyen": "TP. Phú Quốc",
     "slug": "kien-giang-phu-quoc"
+  },
+  {
+    "id_diadiem": "11",
+    "tinh_thanh": "TP. Hồ Chí Minh",
+    "quan_huyen": "Quận 7",
+    "slug": "tp-ho-chi-minh-quan-7"
+  },
+  {
+    "id_diadiem": "12",
+    "tinh_thanh": "TP. Hồ Chí Minh",
+    "quan_huyen": "Quận Bình Thạnh",
+    "slug": "tp-ho-chi-minh-quan-binh-thanh"
+  },
+  {
+    "id_diadiem": "13",
+    "tinh_thanh": "TP. Hồ Chí Minh",
+    "quan_huyen": "Quận Phú Nhuận",
+    "slug": "tp-ho-chi-minh-quan-phu-nhuan"
+  },
+  {
+    "id_diadiem": "14",
+    "tinh_thanh": "TP. Hồ Chí Minh",
+    "quan_huyen": "Quận 10",
+    "slug": "tp-ho-chi-minh-quan-10"
+  },
+  {
+    "id_diadiem": "15",
+    "tinh_thanh": "TP. Hồ Chí Minh",
+    "quan_huyen": "Quận Tân Bình",
+    "slug": "tp-ho-chi-minh-quan-tan-binh"
   }
 ]

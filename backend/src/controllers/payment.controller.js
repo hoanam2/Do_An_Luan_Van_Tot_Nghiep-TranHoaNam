@@ -1,22 +1,15 @@
-const crypto = require('crypto');
-const db = require('../config/db');
-const { ROLES } = require('../middlewares/auth.middleware');
+const { prisma } = require('../config/prisma');
+const {
+  ROLES,
+  ALLOWED_PAYMENT_METHODS: ALLOWED_METHODS,
+  ALLOWED_PAYMENT_STATUSES,
+  EMAIL_REGEX,
+} = require('../constants');
+const { generateTransactionCode } = require('../utils/helpers');
 const { sendMail } = require('../utils/mailer');
-
-const ALLOWED_METHODS = ['TIEN_MAT', 'CHUYEN_KHOAN', 'VNPAY', 'MOMO', 'THE_TIN_DUNG'];
-const ALLOWED_PAYMENT_STATUSES = ['CHO_THANH_TOAN', 'DA_THANH_TOAN', 'THAT_BAI', 'DA_HOAN_TIEN'];
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-const generateTransactionCode = (method) => {
-  const prefix = String(method || 'PAY').slice(0, 4).toUpperCase();
-  const rand = crypto.randomBytes(3).toString('hex').toUpperCase();
-  return `${prefix}-${Date.now()}-${rand}`;
-};
 
 /**
  * POST /api/payments
- * Tạo giao dịch thanh toán (thanh_toan) cho một đơn đặt phòng.
- * Body: { id_dondat, phuong_thuc }
  */
 const createPayment = async (req, res, next) => {
   try {
@@ -26,7 +19,6 @@ const createPayment = async (req, res, next) => {
     if (!Number.isInteger(bookingId) || bookingId <= 0) {
       return res.status(400).json({ success: false, message: 'id_dondat không hợp lệ.' });
     }
-
     if (!ALLOWED_METHODS.includes(method)) {
       return res.status(400).json({
         success: false,
@@ -34,28 +26,22 @@ const createPayment = async (req, res, next) => {
       });
     }
 
-    const payment = await db.withTransaction(async (client) => {
-      const bookingRes = await client.query(
-        `SELECT ddp.*, ncc.id_nguoidung AS vendor_user_id
-         FROM don_dat_phong ddp
-         INNER JOIN khach_san ks ON ks.id_khachsan = ddp.id_khachsan
-         INNER JOIN ho_so_ncc ncc ON ncc.id_ncc = ks.id_ncc
-         WHERE ddp.id_dondat = $1
-         FOR UPDATE OF ddp`,
-        [bookingId]
-      );
+    const payment = await prisma.$transaction(async (tx) => {
+      const booking = await tx.don_dat_phong.findUnique({
+        where: { id_dondat: BigInt(bookingId) },
+        include: { khach_san: { include: { ho_so_ncc: true } } },
+      });
 
-      if (bookingRes.rowCount === 0) {
+      if (!booking) {
         const err = new Error('Không tìm thấy đơn đặt phòng.');
         err.statusCode = 404;
         throw err;
       }
 
-      const booking = bookingRes.rows[0];
       const canPay =
         req.user.vai_tro === ROLES.ADMIN ||
         Number(booking.id_nguoidung) === Number(req.user.id_nguoidung) ||
-        Number(booking.vendor_user_id) === Number(req.user.id_nguoidung);
+        Number(booking.khach_san.ho_so_ncc.id_nguoidung) === Number(req.user.id_nguoidung);
 
       if (!canPay) {
         const err = new Error('Bạn không có quyền thanh toán cho đơn đặt phòng này.');
@@ -70,28 +56,51 @@ const createPayment = async (req, res, next) => {
         throw err;
       }
 
-      // Kiểm tra đơn đã được thanh toán thành công trước đó chưa
-      const paidCheck = await client.query(
-        `SELECT id_thanhtoan FROM thanh_toan
-         WHERE id_dondat = $1 AND UPPER(trang_thai_tt) = 'DA_THANH_TOAN'
-         LIMIT 1`,
-        [bookingId]
-      );
-      if (paidCheck.rowCount > 0) {
+      const paidCheck = await tx.thanh_toan.findFirst({
+        where: {
+          id_dondat: BigInt(bookingId),
+          trang_thai_tt: { equals: 'DA_THANH_TOAN', mode: 'insensitive' },
+        },
+        select: { id_thanhtoan: true },
+      });
+
+      if (paidCheck) {
         const err = new Error('Đơn đặt phòng này đã được thanh toán hoàn tất trước đó.');
         err.statusCode = 409;
         throw err;
       }
 
-      const txnCode = generateTransactionCode(method);
-      const inserted = await client.query(
-        `INSERT INTO thanh_toan (id_dondat, phuong_thuc, so_tien, ma_giao_dich, trang_thai_tt)
-         VALUES ($1, $2, $3, $4, 'CHO_THANH_TOAN')
-         RETURNING *`,
-        [bookingId, method, Number(booking.tong_tien), txnCode]
-      );
+      // Nếu đơn đang có giao dịch CHO_THANH_TOAN trước đó (VD: đổi từ TIEN_MAT sang thanh toán online),
+      // cập nhật lại giao dịch chờ đó để tránh tạo trùng nhiều dòng CHO_THANH_TOAN trên cùng 1 đơn.
+      const pendingExisting = await tx.thanh_toan.findFirst({
+        where: {
+          id_dondat: BigInt(bookingId),
+          trang_thai_tt: { equals: 'CHO_THANH_TOAN', mode: 'insensitive' },
+        },
+        orderBy: { id_thanhtoan: 'desc' },
+      });
 
-      return inserted.rows[0];
+      if (pendingExisting) {
+        return tx.thanh_toan.update({
+          where: { id_thanhtoan: pendingExisting.id_thanhtoan },
+          data: {
+            phuong_thuc: method,
+            so_tien: Number(booking.tong_tien),
+            ma_giao_dich: generateTransactionCode(method),
+            trang_thai_tt: 'CHO_THANH_TOAN',
+          },
+        });
+      }
+
+      return tx.thanh_toan.create({
+        data: {
+          id_dondat: BigInt(bookingId),
+          phuong_thuc: method,
+          so_tien: Number(booking.tong_tien),
+          ma_giao_dich: generateTransactionCode(method),
+          trang_thai_tt: 'CHO_THANH_TOAN',
+        },
+      });
     });
 
     return res.status(201).json({
@@ -111,12 +120,10 @@ const createPayment = async (req, res, next) => {
 
 /**
  * POST /api/payments/:id/confirm
- * Xác nhận kết quả thanh toán (DA_THANH_TOAN / THAT_BAI / DA_HOAN_TIEN).
- * Khi DA_THANH_TOAN và đơn đang CHO_XAC_NHAN -> tự động chuyển đơn sang DA_XAC_NHAN.
  */
 const confirmPayment = async (req, res, next) => {
   try {
-    const paymentId = Number(req.params.id);
+    const paymentId = BigInt(req.params.id);
     const nextStatus = String(req.body.trang_thai_tt || 'DA_THANH_TOAN').trim().toUpperCase();
     const externalTxnCode = req.body.ma_giao_dich ? String(req.body.ma_giao_dich).trim() : null;
 
@@ -127,71 +134,166 @@ const confirmPayment = async (req, res, next) => {
       });
     }
 
-    const updated = await db.withTransaction(async (client) => {
-      const payRes = await client.query(
-        `SELECT tt.*, ddp.id_nguoidung AS booking_user_id, ddp.trang_thai_don, ncc.id_nguoidung AS vendor_user_id
-         FROM thanh_toan tt
-         INNER JOIN don_dat_phong ddp ON ddp.id_dondat = tt.id_dondat
-         INNER JOIN khach_san ks ON ks.id_khachsan = ddp.id_khachsan
-         INNER JOIN ho_so_ncc ncc ON ncc.id_ncc = ks.id_ncc
-         WHERE tt.id_thanhtoan = $1
-         FOR UPDATE OF tt`,
-        [paymentId]
-      );
+    const result = await prisma.$transaction(async (tx) => {
+      const payment = await tx.thanh_toan.findUnique({
+        where: { id_thanhtoan: paymentId },
+        include: {
+          don_dat_phong: {
+            include: {
+              nguoi_dung: { select: { ho_ten: true, email: true } },
+              khach_san: { include: { ho_so_ncc: true } },
+            },
+          },
+        },
+      });
 
-      if (payRes.rowCount === 0) {
+      if (!payment) {
         const err = new Error('Không tìm thấy giao dịch thanh toán.');
         err.statusCode = 404;
         throw err;
       }
 
-      const payment = payRes.rows[0];
       const isVendorOrAdmin =
         req.user.vai_tro === ROLES.ADMIN ||
-        Number(payment.vendor_user_id) === Number(req.user.id_nguoidung);
-      const isOwner = Number(payment.booking_user_id) === Number(req.user.id_nguoidung);
+        Number(payment.don_dat_phong.khach_san.ho_so_ncc.id_nguoidung) === Number(req.user.id_nguoidung);
+      const isOwner = Number(payment.don_dat_phong.id_nguoidung) === Number(req.user.id_nguoidung);
 
-      // Hoàn tiền chỉ Admin hoặc Vendor mới được xác nhận; thanh toán online giả lập (VNPAY/MOMO/...) cho phép chủ đơn xác nhận khi demo
       if (nextStatus === 'DA_HOAN_TIEN' && !isVendorOrAdmin) {
         const err = new Error('Chỉ nhà cung cấp hoặc quản trị viên mới có quyền xác nhận hoàn tiền.');
         err.statusCode = 403;
         throw err;
       }
-
       if (!isVendorOrAdmin && !isOwner) {
         const err = new Error('Bạn không có quyền xác nhận giao dịch thanh toán này.');
         err.statusCode = 403;
         throw err;
       }
 
-      const updateRes = await client.query(
-        `UPDATE thanh_toan
-         SET trang_thai_tt = $1,
-             ma_giao_dich = COALESCE($2, ma_giao_dich)
-         WHERE id_thanhtoan = $3
-         RETURNING *`,
-        [nextStatus, externalTxnCode, paymentId]
-      );
+      const currentPayStatus = String(payment.trang_thai_tt || '').toUpperCase();
+      const bookingStatus = String(payment.don_dat_phong.trang_thai_don || '').toUpperCase();
 
-      // Tự động xác nhận đơn đặt phòng nếu thanh toán thành công và đơn đang chờ xác nhận
-      if (
-        nextStatus === 'DA_THANH_TOAN' &&
-        String(payment.trang_thai_don).toUpperCase() === 'CHO_XAC_NHAN'
-      ) {
-        await client.query(
-          `UPDATE don_dat_phong
-           SET trang_thai_don = 'DA_XAC_NHAN'
-           WHERE id_dondat = $1`,
-          [payment.id_dondat]
-        );
+      if (nextStatus === 'DA_THANH_TOAN') {
+        if (['DA_HUY', 'TU_CHOI'].includes(bookingStatus)) {
+          const err = new Error(
+            'Đơn đặt phòng này đã hủy hoặc bị từ chối, không thể xác nhận thu tiền.'
+          );
+          err.statusCode = 400;
+          throw err;
+        }
+        if (currentPayStatus === 'DA_HOAN_TIEN') {
+          const err = new Error('Giao dịch này đã được hoàn tiền, không thể chuyển lại thành đã thanh toán.');
+          err.statusCode = 400;
+          throw err;
+        }
+        const otherPaid = await tx.thanh_toan.findFirst({
+          where: {
+            id_dondat: payment.id_dondat,
+            id_thanhtoan: { not: paymentId },
+            trang_thai_tt: { equals: 'DA_THANH_TOAN', mode: 'insensitive' },
+          },
+          select: { id_thanhtoan: true },
+        });
+        if (otherPaid) {
+          const err = new Error('Đơn đặt phòng này đã có giao dịch thanh toán thành công khác.');
+          err.statusCode = 409;
+          throw err;
+        }
       }
 
-      return updateRes.rows[0];
+      if (nextStatus === 'DA_HOAN_TIEN') {
+        if (currentPayStatus !== 'DA_THANH_TOAN') {
+          const err = new Error(
+            'Chỉ có thể hoàn tiền cho giao dịch đang ở trạng thái Đã thanh toán (DA_THANH_TOAN).'
+          );
+          err.statusCode = 400;
+          throw err;
+        }
+        if (!['DA_HUY', 'TU_CHOI'].includes(bookingStatus)) {
+          const err = new Error(
+            'Chỉ có thể xác nhận hoàn tiền cho đơn đặt phòng đã Hủy hoặc bị Từ chối.'
+          );
+          err.statusCode = 400;
+          throw err;
+        }
+      }
+
+      const saved = await tx.thanh_toan.update({
+        where: { id_thanhtoan: paymentId },
+        data: {
+          trang_thai_tt: nextStatus,
+          ...(externalTxnCode ? { ma_giao_dich: externalTxnCode } : {}),
+        },
+      });
+
+      if (nextStatus === 'DA_THANH_TOAN') {
+        // Hủy các giao dịch CHO_THANH_TOAN dư thừa khác của cùng đơn (nếu có)
+        await tx.thanh_toan.updateMany({
+          where: {
+            id_dondat: payment.id_dondat,
+            id_thanhtoan: { not: paymentId },
+            trang_thai_tt: { equals: 'CHO_THANH_TOAN', mode: 'insensitive' },
+          },
+          data: { trang_thai_tt: 'THAT_BAI' },
+        });
+
+        if (bookingStatus === 'CHO_XAC_NHAN') {
+          await tx.don_dat_phong.update({
+            where: { id_dondat: payment.id_dondat },
+            data: { trang_thai_don: 'DA_XAC_NHAN' },
+          });
+        }
+      }
+
+      return {
+        saved,
+        guestEmail: payment.don_dat_phong.nguoi_dung?.email,
+        guestName: payment.don_dat_phong.nguoi_dung?.ho_ten,
+        hotelName: payment.don_dat_phong.khach_san?.ten_khachsan,
+        previousStatus: currentPayStatus,
+      };
     });
+
+    const { saved: updated, guestEmail, guestName, hotelName, previousStatus } = result;
+    const amountFormatted = Number(updated.so_tien).toLocaleString('vi-VN');
+
+    if (guestEmail && previousStatus !== nextStatus) {
+      if (nextStatus === 'DA_THANH_TOAN') {
+        sendMail({
+          to: guestEmail,
+          subject: `[StayWithUs] Xác nhận thanh toán thành công đơn #${Number(updated.id_dondat)}`,
+          text: `Xin chào ${guestName}, thanh toán ${amountFormatted} VNĐ (${updated.phuong_thuc} - Mã GD: ${updated.ma_giao_dich}) cho đơn #${Number(updated.id_dondat)} tại ${hotelName} đã được xác nhận thành công.`,
+          html: `<p>Xin chào <strong>${guestName}</strong>,</p>
+                 <p>StayWithUs xác nhận giao dịch thanh toán cho đơn đặt phòng <strong>#${Number(updated.id_dondat)}</strong> tại <strong>${hotelName}</strong> đã hoàn tất:</p>
+                 <ul>
+                   <li><strong>Số tiền:</strong> ${amountFormatted} VNĐ</li>
+                   <li><strong>Phương thức:</strong> ${updated.phuong_thuc}</li>
+                   <li><strong>Mã giao dịch:</strong> ${updated.ma_giao_dich}</li>
+                 </ul>`,
+        }).catch((err) => console.warn('[Mailer] Không gửi được email xác nhận thanh toán:', err.message));
+      } else if (nextStatus === 'DA_HOAN_TIEN') {
+        sendMail({
+          to: guestEmail,
+          subject: `[StayWithUs] Thông báo hoàn tiền thành công cho đơn #${Number(updated.id_dondat)}`,
+          text: `Xin chào ${guestName}, khoản thanh toán ${amountFormatted} VNĐ (Mã GD: ${updated.ma_giao_dich}) của đơn #${Number(updated.id_dondat)} tại ${hotelName} đã được hoàn trả thành công.`,
+          html: `<p>Xin chào <strong>${guestName}</strong>,</p>
+                 <p>Khoản thanh toán cho đơn đặt phòng <strong>#${Number(updated.id_dondat)}</strong> tại <strong>${hotelName}</strong> đã được xác nhận <strong>Đã hoàn tiền</strong>:</p>
+                 <ul>
+                   <li><strong>Số tiền hoàn:</strong> ${amountFormatted} VNĐ</li>
+                   <li><strong>Phương thức gốc:</strong> ${updated.phuong_thuc}</li>
+                   <li><strong>Mã giao dịch:</strong> ${updated.ma_giao_dich}</li>
+                 </ul>`,
+        }).catch((err) => console.warn('[Mailer] Không gửi được email thông báo hoàn tiền:', err.message));
+      }
+    }
 
     return res.status(200).json({
       success: true,
-      message: `Cập nhật trạng thái thanh toán thành "${nextStatus}".`,
+      message:
+        nextStatus === 'DA_HOAN_TIEN'
+          ? 'Đã xác nhận hoàn tiền giao dịch thành công.'
+          : nextStatus === 'DA_THANH_TOAN'
+          ? 'Đã xác nhận thu tiền thành công.'
+          : `Cập nhật trạng thái thanh toán thành "${nextStatus}".`,
       data: {
         ...updated,
         id_thanhtoan: Number(updated.id_thanhtoan),
@@ -205,30 +307,159 @@ const confirmPayment = async (req, res, next) => {
 };
 
 /**
+ * POST /api/payments/booking/:bookingId/collect-cash
+ * Dành cho Nhà cung cấp chủ khách sạn hoặc Admin xác nhận thu tiền mặt tại quầy lễ tân (1 chạm).
+ */
+const collectCashAtCounter = async (req, res, next) => {
+  try {
+    const bookingId = Number(req.params.bookingId);
+    if (!Number.isInteger(bookingId) || bookingId <= 0) {
+      return res.status(400).json({ success: false, message: 'Mã đơn đặt phòng không hợp lệ.' });
+    }
+
+    const result = await prisma.$transaction(async (tx) => {
+      const booking = await tx.don_dat_phong.findUnique({
+        where: { id_dondat: BigInt(bookingId) },
+        include: {
+          nguoi_dung: { select: { ho_ten: true, email: true } },
+          khach_san: { include: { ho_so_ncc: true } },
+          thanh_toan: { orderBy: { id_thanhtoan: 'desc' } },
+        },
+      });
+
+      if (!booking) {
+        const err = new Error('Không tìm thấy đơn đặt phòng.');
+        err.statusCode = 404;
+        throw err;
+      }
+
+      const isVendorOrAdmin =
+        req.user.vai_tro === ROLES.ADMIN ||
+        Number(booking.khach_san.ho_so_ncc.id_nguoidung) === Number(req.user.id_nguoidung);
+
+      if (!isVendorOrAdmin) {
+        const err = new Error('Chỉ nhà cung cấp chủ khách sạn hoặc quản trị viên mới được xác nhận thu tiền tại quầy.');
+        err.statusCode = 403;
+        throw err;
+      }
+
+      const bookingStatus = String(booking.trang_thai_don || '').toUpperCase();
+      if (['DA_HUY', 'TU_CHOI'].includes(bookingStatus)) {
+        const err = new Error('Đơn đặt phòng đã hủy hoặc bị từ chối, không thể thu tiền.');
+        err.statusCode = 400;
+        throw err;
+      }
+
+      const alreadyPaid = booking.thanh_toan.find(
+        (p) => String(p.trang_thai_tt || '').toUpperCase() === 'DA_THANH_TOAN'
+      );
+      if (alreadyPaid) {
+        const err = new Error('Đơn đặt phòng này đã được thanh toán hoàn tất trước đó.');
+        err.statusCode = 409;
+        throw err;
+      }
+
+      const pendingRow = booking.thanh_toan.find(
+        (p) => String(p.trang_thai_tt || '').toUpperCase() === 'CHO_THANH_TOAN'
+      );
+
+      let saved;
+      if (pendingRow) {
+        saved = await tx.thanh_toan.update({
+          where: { id_thanhtoan: pendingRow.id_thanhtoan },
+          data: {
+            phuong_thuc: 'TIEN_MAT',
+            so_tien: Number(booking.tong_tien),
+            trang_thai_tt: 'DA_THANH_TOAN',
+          },
+        });
+        await tx.thanh_toan.updateMany({
+          where: {
+            id_dondat: booking.id_dondat,
+            id_thanhtoan: { not: pendingRow.id_thanhtoan },
+            trang_thai_tt: { equals: 'CHO_THANH_TOAN', mode: 'insensitive' },
+          },
+          data: { trang_thai_tt: 'THAT_BAI' },
+        });
+      } else {
+        saved = await tx.thanh_toan.create({
+          data: {
+            id_dondat: booking.id_dondat,
+            phuong_thuc: 'TIEN_MAT',
+            so_tien: Number(booking.tong_tien),
+            ma_giao_dich: generateTransactionCode('TIEN_MAT'),
+            trang_thai_tt: 'DA_THANH_TOAN',
+          },
+        });
+      }
+
+      if (bookingStatus === 'CHO_XAC_NHAN') {
+        await tx.don_dat_phong.update({
+          where: { id_dondat: booking.id_dondat },
+          data: { trang_thai_don: 'DA_XAC_NHAN' },
+        });
+      }
+
+      return {
+        saved,
+        guestEmail: booking.nguoi_dung?.email,
+        guestName: booking.nguoi_dung?.ho_ten,
+        hotelName: booking.khach_san?.ten_khachsan,
+      };
+    });
+
+    const { saved, guestEmail, guestName, hotelName } = result;
+    const amountFormatted = Number(saved.so_tien).toLocaleString('vi-VN');
+
+    if (guestEmail) {
+      sendMail({
+        to: guestEmail,
+        subject: `[StayWithUs] Biên lai thu tiền mặt tại khách sạn — Đơn #${bookingId}`,
+        text: `Xin chào ${guestName}, khách sạn ${hotelName} đã xác nhận thu ${amountFormatted} VNĐ tiền mặt cho đơn đặt phòng #${bookingId} (Mã GD: ${saved.ma_giao_dich}).`,
+        html: `<p>Xin chào <strong>${guestName}</strong>,</p>
+               <p>Lễ tân khách sạn <strong>${hotelName}</strong> đã xác nhận thu tiền mặt tại quầy cho đơn <strong>#${bookingId}</strong>:</p>
+               <ul>
+                 <li><strong>Số tiền đã thu:</strong> ${amountFormatted} VNĐ</li>
+                 <li><strong>Phương thức:</strong> TIEN_MAT (Thanh toán tại khách sạn)</li>
+                 <li><strong>Mã giao dịch:</strong> ${saved.ma_giao_dich}</li>
+               </ul>`,
+      }).catch((err) => console.warn('[Mailer] Không gửi được email biên lai tiền mặt:', err.message));
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: `Đã xác nhận thu ${amountFormatted} VNĐ tiền mặt cho đơn #${bookingId}.`,
+      data: {
+        ...saved,
+        id_thanhtoan: Number(saved.id_thanhtoan),
+        id_dondat: Number(saved.id_dondat),
+        so_tien: Number(saved.so_tien),
+      },
+    });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+/**
  * GET /api/payments/booking/:bookingId
  */
 const listPaymentsByBooking = async (req, res, next) => {
   try {
-    const bookingId = Number(req.params.bookingId);
-    const checkRes = await db.query(
-      `SELECT ddp.id_nguoidung, ncc.id_nguoidung AS vendor_user_id
-       FROM don_dat_phong ddp
-       INNER JOIN khach_san ks ON ks.id_khachsan = ddp.id_khachsan
-       INNER JOIN ho_so_ncc ncc ON ncc.id_ncc = ks.id_ncc
-       WHERE ddp.id_dondat = $1
-       LIMIT 1`,
-      [bookingId]
-    );
+    const bookingId = BigInt(req.params.bookingId);
+    const booking = await prisma.don_dat_phong.findUnique({
+      where: { id_dondat: bookingId },
+      include: { khach_san: { include: { ho_so_ncc: true } } },
+    });
 
-    if (checkRes.rowCount === 0) {
+    if (!booking) {
       return res.status(404).json({ success: false, message: 'Không tìm thấy đơn đặt phòng.' });
     }
 
-    const row = checkRes.rows[0];
     const isAllowed =
       req.user.vai_tro === ROLES.ADMIN ||
-      Number(row.id_nguoidung) === Number(req.user.id_nguoidung) ||
-      Number(row.vendor_user_id) === Number(req.user.id_nguoidung);
+      Number(booking.id_nguoidung) === Number(req.user.id_nguoidung) ||
+      Number(booking.khach_san.ho_so_ncc.id_nguoidung) === Number(req.user.id_nguoidung);
 
     if (!isAllowed) {
       return res.status(403).json({
@@ -237,37 +468,28 @@ const listPaymentsByBooking = async (req, res, next) => {
       });
     }
 
-    const result = await db.query(
-      `SELECT
-         tt.*,
-         hd.id_hoadon,
-         hd.ma_so_thue,
-         hd.ten_cong_ty,
-         hd.email_nhan_hd,
-         hd.ngay_xuat
-       FROM thanh_toan tt
-       LEFT JOIN hoa_don hd ON hd.id_thanhtoan = tt.id_thanhtoan
-       WHERE tt.id_dondat = $1
-       ORDER BY tt.id_thanhtoan DESC`,
-      [bookingId]
-    );
+    const payments = await prisma.thanh_toan.findMany({
+      where: { id_dondat: bookingId },
+      include: { hoa_don: true },
+      orderBy: { id_thanhtoan: 'desc' },
+    });
 
     return res.status(200).json({
       success: true,
-      data: result.rows.map((p) => ({
+      data: payments.map((p) => ({
         id_thanhtoan: Number(p.id_thanhtoan),
         id_dondat: Number(p.id_dondat),
         phuong_thuc: p.phuong_thuc,
         so_tien: Number(p.so_tien),
         ma_giao_dich: p.ma_giao_dich,
         trang_thai_tt: p.trang_thai_tt,
-        hoa_don: p.id_hoadon
+        hoa_don: p.hoa_don
           ? {
-              id_hoadon: Number(p.id_hoadon),
-              ma_so_thue: p.ma_so_thue,
-              ten_cong_ty: p.ten_cong_ty,
-              email_nhan_hd: p.email_nhan_hd,
-              ngay_xuat: p.ngay_xuat,
+              id_hoadon: Number(p.hoa_don.id_hoadon),
+              ma_so_thue: p.hoa_don.ma_so_thue,
+              ten_cong_ty: p.hoa_don.ten_cong_ty,
+              email_nhan_hd: p.hoa_don.email_nhan_hd,
+              ngay_xuat: p.hoa_don.ngay_xuat,
             }
           : null,
       })),
@@ -281,13 +503,9 @@ const listPaymentsByBooking = async (req, res, next) => {
 // HÓA ĐƠN VAT (hoa_don)
 // ============================================
 
-/**
- * POST /api/payments/:paymentId/invoice
- * Xuất hóa đơn điện tử VAT cho giao dịch đã thanh toán thành công (DA_THANH_TOAN).
- */
 const createInvoice = async (req, res, next) => {
   try {
-    const paymentId = Number(req.params.paymentId);
+    const paymentId = BigInt(req.params.paymentId);
     const { ma_so_thue, ten_cong_ty, email_nhan_hd } = req.body;
 
     if (
@@ -306,26 +524,24 @@ const createInvoice = async (req, res, next) => {
       return res.status(400).json({ success: false, message: 'email_nhan_hd không hợp lệ.' });
     }
 
-    const payRes = await db.query(
-      `SELECT tt.*, ddp.id_nguoidung AS booking_user_id, ks.ten_khachsan, ncc.id_nguoidung AS vendor_user_id
-       FROM thanh_toan tt
-       INNER JOIN don_dat_phong ddp ON ddp.id_dondat = tt.id_dondat
-       INNER JOIN khach_san ks ON ks.id_khachsan = ddp.id_khachsan
-       INNER JOIN ho_so_ncc ncc ON ncc.id_ncc = ks.id_ncc
-       WHERE tt.id_thanhtoan = $1
-       LIMIT 1`,
-      [paymentId]
-    );
+    const payment = await prisma.thanh_toan.findUnique({
+      where: { id_thanhtoan: paymentId },
+      include: {
+        hoa_don: true,
+        don_dat_phong: {
+          include: { khach_san: { include: { ho_so_ncc: true } } },
+        },
+      },
+    });
 
-    if (payRes.rowCount === 0) {
+    if (!payment) {
       return res.status(404).json({ success: false, message: 'Không tìm thấy giao dịch thanh toán.' });
     }
 
-    const payment = payRes.rows[0];
     const isAllowed =
       req.user.vai_tro === ROLES.ADMIN ||
-      Number(payment.booking_user_id) === Number(req.user.id_nguoidung) ||
-      Number(payment.vendor_user_id) === Number(req.user.id_nguoidung);
+      Number(payment.don_dat_phong.id_nguoidung) === Number(req.user.id_nguoidung) ||
+      Number(payment.don_dat_phong.khach_san.ho_so_ncc.id_nguoidung) === Number(req.user.id_nguoidung);
 
     if (!isAllowed) {
       return res.status(403).json({
@@ -341,34 +557,31 @@ const createInvoice = async (req, res, next) => {
       });
     }
 
-    const dupCheck = await db.query(
-      'SELECT id_hoadon FROM hoa_don WHERE id_thanhtoan = $1 LIMIT 1',
-      [paymentId]
-    );
-    if (dupCheck.rowCount > 0) {
+    if (payment.hoa_don) {
       return res.status(409).json({
         success: false,
         message: 'Giao dịch thanh toán này đã được xuất hóa đơn trước đó.',
       });
     }
 
-    const inserted = await db.query(
-      `INSERT INTO hoa_don (id_thanhtoan, ma_so_thue, ten_cong_ty, email_nhan_hd)
-       VALUES ($1, $2, $3, $4)
-       RETURNING *`,
-      [paymentId, String(ma_so_thue).trim(), String(ten_cong_ty).trim(), invoiceEmail]
-    );
+    const invoice = await prisma.hoa_don.create({
+      data: {
+        id_thanhtoan: paymentId,
+        ma_so_thue: String(ma_so_thue).trim(),
+        ten_cong_ty: String(ten_cong_ty).trim(),
+        email_nhan_hd: invoiceEmail,
+      },
+    });
 
-    const invoice = inserted.rows[0];
-
+    const hotelName = payment.don_dat_phong.khach_san.ten_khachsan;
     sendMail({
       to: invoiceEmail,
-      subject: `[StayWithUs] Hóa đơn điện tử #${invoice.id_hoadon} - ${payment.ten_khachsan}`,
+      subject: `[StayWithUs] Hóa đơn điện tử #${invoice.id_hoadon} - ${hotelName}`,
       text: `Hóa đơn #${invoice.id_hoadon} cho đơn vị ${invoice.ten_cong_ty} (MST: ${invoice.ma_so_thue}), số tiền: ${Number(payment.so_tien).toLocaleString('vi-VN')} VNĐ, mã giao dịch: ${payment.ma_giao_dich}.`,
       html: `<h3>Hóa đơn điện tử #${invoice.id_hoadon}</h3>
              <p><strong>Đơn vị mua hàng:</strong> ${invoice.ten_cong_ty}</p>
              <p><strong>Mã số thuế:</strong> ${invoice.ma_so_thue}</p>
-             <p><strong>Khách sạn:</strong> ${payment.ten_khachsan}</p>
+             <p><strong>Khách sạn:</strong> ${hotelName}</p>
              <p><strong>Mã giao dịch:</strong> ${payment.ma_giao_dich}</p>
              <p><strong>Tổng tiền thanh toán:</strong> ${Number(payment.so_tien).toLocaleString('vi-VN')} VNĐ</p>`,
     }).catch((err) => console.warn('[Mailer] Không gửi được email hóa đơn:', err.message));
@@ -387,36 +600,36 @@ const createInvoice = async (req, res, next) => {
   }
 };
 
-/**
- * GET /api/payments/invoices/my
- */
 const listMyInvoices = async (req, res, next) => {
   try {
-    const result = await db.query(
-      `SELECT
-         hd.*,
-         tt.id_dondat,
-         tt.phuong_thuc,
-         tt.so_tien,
-         tt.ma_giao_dich,
-         ks.ten_khachsan
-       FROM hoa_don hd
-       INNER JOIN thanh_toan tt ON tt.id_thanhtoan = hd.id_thanhtoan
-       INNER JOIN don_dat_phong ddp ON ddp.id_dondat = tt.id_dondat
-       INNER JOIN khach_san ks ON ks.id_khachsan = ddp.id_khachsan
-       WHERE ddp.id_nguoidung = $1
-       ORDER BY hd.ngay_xuat DESC`,
-      [req.user.id_nguoidung]
-    );
+    const invoices = await prisma.hoa_don.findMany({
+      where: {
+        thanh_toan: { don_dat_phong: { id_nguoidung: BigInt(req.user.id_nguoidung) } },
+      },
+      include: {
+        thanh_toan: {
+          include: {
+            don_dat_phong: { include: { khach_san: { select: { ten_khachsan: true } } } },
+          },
+        },
+      },
+      orderBy: { ngay_xuat: 'desc' },
+    });
 
     return res.status(200).json({
       success: true,
-      data: result.rows.map((r) => ({
-        ...r,
-        id_hoadon: Number(r.id_hoadon),
-        id_thanhtoan: Number(r.id_thanhtoan),
-        id_dondat: Number(r.id_dondat),
-        so_tien: Number(r.so_tien),
+      data: invoices.map((inv) => ({
+        id_hoadon: Number(inv.id_hoadon),
+        id_thanhtoan: Number(inv.id_thanhtoan),
+        ma_so_thue: inv.ma_so_thue,
+        ten_cong_ty: inv.ten_cong_ty,
+        email_nhan_hd: inv.email_nhan_hd,
+        ngay_xuat: inv.ngay_xuat,
+        id_dondat: Number(inv.thanh_toan.id_dondat),
+        phuong_thuc: inv.thanh_toan.phuong_thuc,
+        so_tien: Number(inv.thanh_toan.so_tien),
+        ma_giao_dich: inv.thanh_toan.ma_giao_dich,
+        ten_khachsan: inv.thanh_toan.don_dat_phong.khach_san.ten_khachsan,
       })),
     });
   } catch (error) {
@@ -424,61 +637,55 @@ const listMyInvoices = async (req, res, next) => {
   }
 };
 
-/**
- * GET /api/payments/invoices/:id
- */
 const getInvoiceById = async (req, res, next) => {
   try {
-    const invoiceId = Number(req.params.id);
-    const result = await db.query(
-      `SELECT
-         hd.*,
-         tt.id_dondat,
-         tt.phuong_thuc,
-         tt.so_tien,
-         tt.ma_giao_dich,
-         tt.trang_thai_tt,
-         ddp.id_nguoidung AS booking_user_id,
-         ddp.ngay_nhan_phong,
-         ddp.ngay_tra_phong,
-         ks.ten_khachsan,
-         ks.dia_chi,
-         ncc.id_nguoidung AS vendor_user_id,
-         ncc.ten_doanh_nghiep AS ncc_ten_doanh_nghiep,
-         ncc.ma_so_thue AS ncc_ma_so_thue
-       FROM hoa_don hd
-       INNER JOIN thanh_toan tt ON tt.id_thanhtoan = hd.id_thanhtoan
-       INNER JOIN don_dat_phong ddp ON ddp.id_dondat = tt.id_dondat
-       INNER JOIN khach_san ks ON ks.id_khachsan = ddp.id_khachsan
-       INNER JOIN ho_so_ncc ncc ON ncc.id_ncc = ks.id_ncc
-       WHERE hd.id_hoadon = $1
-       LIMIT 1`,
-      [invoiceId]
-    );
+    const inv = await prisma.hoa_don.findUnique({
+      where: { id_hoadon: BigInt(req.params.id) },
+      include: {
+        thanh_toan: {
+          include: {
+            don_dat_phong: {
+              include: { khach_san: { include: { ho_so_ncc: true } } },
+            },
+          },
+        },
+      },
+    });
 
-    if (result.rowCount === 0) {
+    if (!inv) {
       return res.status(404).json({ success: false, message: 'Không tìm thấy hóa đơn.' });
     }
 
-    const row = result.rows[0];
+    const ddp = inv.thanh_toan.don_dat_phong;
     const isAllowed =
       req.user.vai_tro === ROLES.ADMIN ||
-      Number(row.booking_user_id) === Number(req.user.id_nguoidung) ||
-      Number(row.vendor_user_id) === Number(req.user.id_nguoidung);
+      Number(ddp.id_nguoidung) === Number(req.user.id_nguoidung) ||
+      Number(ddp.khach_san.ho_so_ncc.id_nguoidung) === Number(req.user.id_nguoidung);
 
     if (!isAllowed) {
       return res.status(403).json({ success: false, message: 'Bạn không có quyền xem hóa đơn này.' });
     }
 
-    const { booking_user_id, vendor_user_id, ...safeData } = row;
     return res.status(200).json({
       success: true,
       data: {
-        ...safeData,
-        id_hoadon: Number(safeData.id_hoadon),
-        id_thanhtoan: Number(safeData.id_thanhtoan),
-        id_dondat: Number(safeData.id_dondat),
-        so_tien: Number(safeData.so_tien),
+        id_hoadon: Number(inv.id_hoadon),
+        id_thanhtoan: Number(inv.id_thanhtoan),
+        ma_so_thue: inv.ma_so_thue,
+        ten_cong_ty: inv.ten_cong_ty,
+        email_nhan_hd: inv.email_nhan_hd,
+        ngay_xuat: inv.ngay_xuat,
+        id_dondat: Number(inv.thanh_toan.id_dondat),
+        phuong_thuc: inv.thanh_toan.phuong_thuc,
+        so_tien: Number(inv.thanh_toan.so_tien),
+        ma_giao_dich: inv.thanh_toan.ma_giao_dich,
+        trang_thai_tt: inv.thanh_toan.trang_thai_tt,
+        ngay_nhan_phong: ddp.ngay_nhan_phong,
+        ngay_tra_phong: ddp.ngay_tra_phong,
+        ten_khachsan: ddp.khach_san.ten_khachsan,
+        dia_chi: ddp.khach_san.dia_chi,
+        ncc_ten_doanh_nghiep: ddp.khach_san.ho_so_ncc.ten_doanh_nghiep,
+        ncc_ma_so_thue: ddp.khach_san.ho_so_ncc.ma_so_thue,
       },
     });
   } catch (error) {
@@ -488,86 +695,90 @@ const getInvoiceById = async (req, res, next) => {
 
 /**
  * GET /api/payments/admin/all (Admin)
- * Quản lý toàn bộ giao dịch thanh toán & hóa đơn VAT trên toàn hệ thống.
  */
 const listAllPaymentsAdmin = async (req, res, next) => {
   try {
     const { trang_thai_tt, phuong_thuc, keyword } = req.query;
-    const conditions = [];
-    const params = [];
+    const where = {};
 
     if (trang_thai_tt) {
-      params.push(String(trang_thai_tt).trim().toUpperCase());
-      conditions.push(`UPPER(tt.trang_thai_tt) = $${params.length}`);
+      where.trang_thai_tt = { equals: String(trang_thai_tt).trim(), mode: 'insensitive' };
     }
     if (phuong_thuc) {
-      params.push(String(phuong_thuc).trim().toUpperCase());
-      conditions.push(`UPPER(tt.phuong_thuc) = $${params.length}`);
+      where.phuong_thuc = { equals: String(phuong_thuc).trim(), mode: 'insensitive' };
     }
     if (keyword) {
-      params.push(`%${String(keyword).trim()}%`);
-      conditions.push(
-        `(tt.ma_giao_dich ILIKE $${params.length} OR nd.ho_ten ILIKE $${params.length} OR nd.email ILIKE $${params.length} OR ks.ten_khachsan ILIKE $${params.length})`
-      );
+      const kw = String(keyword).trim();
+      where.OR = [
+        { ma_giao_dich: { contains: kw, mode: 'insensitive' } },
+        { don_dat_phong: { nguoi_dung: { ho_ten: { contains: kw, mode: 'insensitive' } } } },
+        { don_dat_phong: { nguoi_dung: { email: { contains: kw, mode: 'insensitive' } } } },
+        { don_dat_phong: { khach_san: { ten_khachsan: { contains: kw, mode: 'insensitive' } } } },
+      ];
     }
 
-    const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
+    const rows = await prisma.thanh_toan.findMany({
+      where,
+      include: {
+        hoa_don: true,
+        don_dat_phong: {
+          include: {
+            nguoi_dung: { select: { id_nguoidung: true, ho_ten: true, email: true } },
+            khach_san: { select: { ten_khachsan: true } },
+          },
+        },
+      },
+      orderBy: { id_thanhtoan: 'desc' },
+    });
 
-    const result = await db.query(
-      `SELECT
-         tt.*,
-         ddp.ngay_nhan_phong,
-         ddp.ngay_tra_phong,
-         ddp.trang_thai_don,
-         ddp.phi_hoa_hong,
-         nd.id_nguoidung,
-         nd.ho_ten AS khach_ho_ten,
-         nd.email AS khach_email,
-         ks.ten_khachsan,
-         hd.id_hoadon,
-         hd.ma_so_thue AS hd_ma_so_thue,
-         hd.ten_cong_ty AS hd_ten_cong_ty,
-         hd.email_nhan_hd,
-         hd.ngay_xuat
-       FROM thanh_toan tt
-       INNER JOIN don_dat_phong ddp ON ddp.id_dondat = tt.id_dondat
-       INNER JOIN nguoi_dung nd ON nd.id_nguoidung = ddp.id_nguoidung
-       INNER JOIN khach_san ks ON ks.id_khachsan = ddp.id_khachsan
-       LEFT JOIN hoa_don hd ON hd.id_thanhtoan = tt.id_thanhtoan
-       ${whereClause}
-       ORDER BY tt.id_thanhtoan DESC`,
-      params
-    );
+    const mapped = rows.map((r) => {
+      const payStatus = String(r.trang_thai_tt || '').toUpperCase();
+      const bookStatus = String(r.don_dat_phong.trang_thai_don || '').toUpperCase();
+      const canHoanTien =
+        payStatus === 'DA_THANH_TOAN' && ['DA_HUY', 'TU_CHOI'].includes(bookStatus);
 
-    return res.status(200).json({
-      success: true,
-      data: result.rows.map((r) => ({
+      return {
         id_thanhtoan: Number(r.id_thanhtoan),
         id_dondat: Number(r.id_dondat),
         phuong_thuc: r.phuong_thuc,
         so_tien: Number(r.so_tien),
-        phi_hoa_hong: Number(r.phi_hoa_hong),
+        phi_hoa_hong: Number(r.don_dat_phong.phi_hoa_hong),
         ma_giao_dich: r.ma_giao_dich,
         trang_thai_tt: r.trang_thai_tt,
-        trang_thai_don: r.trang_thai_don,
-        ngay_nhan_phong: r.ngay_nhan_phong,
-        ngay_tra_phong: r.ngay_tra_phong,
+        trang_thai_don: r.don_dat_phong.trang_thai_don,
+        can_hoan_tien: canHoanTien,
+        ngay_nhan_phong: r.don_dat_phong.ngay_nhan_phong,
+        ngay_tra_phong: r.don_dat_phong.ngay_tra_phong,
         khach_hang: {
-          id_nguoidung: Number(r.id_nguoidung),
-          ho_ten: r.khach_ho_ten,
-          email: r.khach_email,
+          id_nguoidung: Number(r.don_dat_phong.nguoi_dung.id_nguoidung),
+          ho_ten: r.don_dat_phong.nguoi_dung.ho_ten,
+          email: r.don_dat_phong.nguoi_dung.email,
         },
-        ten_khachsan: r.ten_khachsan,
-        hoa_don: r.id_hoadon
+        ten_khachsan: r.don_dat_phong.khach_san.ten_khachsan,
+        hoa_don: r.hoa_don
           ? {
-              id_hoadon: Number(r.id_hoadon),
-              ma_so_thue: r.hd_ma_so_thue,
-              ten_cong_ty: r.hd_ten_cong_ty,
-              email_nhan_hd: r.email_nhan_hd,
-              ngay_xuat: r.ngay_xuat,
+              id_hoadon: Number(r.hoa_don.id_hoadon),
+              ma_so_thue: r.hoa_don.ma_so_thue,
+              ten_cong_ty: r.hoa_don.ten_cong_ty,
+              email_nhan_hd: r.hoa_don.email_nhan_hd,
+              ngay_xuat: r.hoa_don.ngay_xuat,
             }
           : null,
-      })),
+      };
+    });
+
+    return res.status(200).json({
+      success: true,
+      summary: {
+        tong_giao_dich: mapped.length,
+        can_hoan_tien_so_luong: mapped.filter((p) => p.can_hoan_tien).length,
+        cho_thanh_toan_so_luong: mapped.filter(
+          (p) =>
+            String(p.trang_thai_tt).toUpperCase() === 'CHO_THANH_TOAN' &&
+            !['DA_HUY', 'TU_CHOI'].includes(String(p.trang_thai_don).toUpperCase())
+        ).length,
+      },
+      data: mapped,
     });
   } catch (error) {
     return next(error);
@@ -577,6 +788,7 @@ const listAllPaymentsAdmin = async (req, res, next) => {
 module.exports = {
   createPayment,
   confirmPayment,
+  collectCashAtCounter,
   listPaymentsByBooking,
   listAllPaymentsAdmin,
   createInvoice,

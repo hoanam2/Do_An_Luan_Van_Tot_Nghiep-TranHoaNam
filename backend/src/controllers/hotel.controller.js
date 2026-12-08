@@ -1,50 +1,34 @@
-const db = require('../config/db');
-const { ROLES } = require('../middlewares/auth.middleware');
-
-const ALLOWED_HOTEL_STATUSES = ['CHO_DUYET', 'DA_DUYET', 'TU_CHOI', 'AN'];
-const DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
-
-const parseNumberArray = (input) => {
-  if (!input) return [];
-  const rawList = Array.isArray(input) ? input : String(input).split(',');
-  return [...new Set(rawList.map((v) => Number(String(v).trim())).filter((n) => Number.isInteger(n) && n > 0))];
-};
-
-const validateDateRange = (checkIn, checkOut) => {
-  if (!checkIn && !checkOut) return null;
-  if (!checkIn || !checkOut) {
-    return 'Vui lòng cung cấp đầy đủ cả ngay_nhan_phong và ngay_tra_phong (YYYY-MM-DD).';
-  }
-  if (!DATE_REGEX.test(checkIn) || !DATE_REGEX.test(checkOut)) {
-    return 'Định dạng ngày phải là YYYY-MM-DD.';
-  }
-  if (new Date(checkOut) <= new Date(checkIn)) {
-    return 'ngay_tra_phong phải lớn hơn ngay_nhan_phong.';
-  }
-  return null;
-};
+const { prisma } = require('../config/prisma');
+const { ROLES, ALLOWED_HOTEL_STATUSES, PROPERTY_TYPES } = require('../constants');
+const {
+  parseNumberArray,
+  validateDateRange,
+  validateHourlySlot,
+  isHourlyAllowedForHotel,
+  getEffectiveHourlyPrice,
+  hasBookingTimeOverlap,
+  buildAvailableRoomFilter: buildRoomAvailableWhere,
+} = require('../utils/helpers');
 
 /**
  * Kiểm tra quyền sở hữu khách sạn (Admin hoặc đúng Vendor sở hữu id_ncc).
  */
 const assertHotelOwnership = async (hotelId, user) => {
-  const res = await db.query(
-    `SELECT ks.*, ncc.id_nguoidung AS owner_user_id
-     FROM khach_san ks
-     INNER JOIN ho_so_ncc ncc ON ncc.id_ncc = ks.id_ncc
-     WHERE ks.id_khachsan = $1
-     LIMIT 1`,
-    [hotelId]
-  );
+  const hotel = await prisma.khach_san.findUnique({
+    where: { id_khachsan: BigInt(hotelId) },
+    include: { ho_so_ncc: true },
+  });
 
-  if (res.rowCount === 0) {
+  if (!hotel) {
     const err = new Error('Không tìm thấy khách sạn.');
     err.statusCode = 404;
     throw err;
   }
 
-  const hotel = res.rows[0];
-  if (user.vai_tro !== ROLES.ADMIN && Number(hotel.owner_user_id) !== Number(user.id_nguoidung)) {
+  if (
+    user.vai_tro !== ROLES.ADMIN &&
+    Number(hotel.ho_so_ncc.id_nguoidung) !== Number(user.id_nguoidung)
+  ) {
     const err = new Error('Bạn không có quyền thao tác trên khách sạn này.');
     err.statusCode = 403;
     throw err;
@@ -55,8 +39,6 @@ const assertHotelOwnership = async (hotelId, user) => {
 
 /**
  * GET /api/hotels
- * Tìm kiếm & lọc khách sạn đã duyệt (hỗ trợ địa điểm, từ khóa, hạng sao, khoảng giá,
- * danh sách tiện ích, số khách, ngày nhận/trả phòng còn trống, phân trang & sắp xếp).
  */
 const searchHotels = async (req, res, next) => {
   try {
@@ -69,6 +51,8 @@ const searchHotels = async (req, res, next) => {
       max_price,
       tien_ich,
       so_khach,
+      loai_hinh,
+      cho_phep_dat_theo_gio,
       ngay_nhan_phong,
       ngay_tra_phong,
       sort_by = 'newest',
@@ -76,198 +60,163 @@ const searchHotels = async (req, res, next) => {
       limit = 12,
     } = req.query;
 
-    const dateError = validateDateRange(ngay_nhan_phong, ngay_tra_phong);
+    const dateError = validateDateRange(ngay_nhan_phong, ngay_tra_phong, { forbidPast: true });
     if (dateError) {
       return res.status(400).json({ success: false, message: dateError });
     }
 
     const pageNum = Math.max(1, Number(page) || 1);
     const limitNum = Math.min(50, Math.max(1, Number(limit) || 12));
-    const offset = (pageNum - 1) * limitNum;
 
-    const conditions = [`ks.trang_thai_duyet = 'DA_DUYET'`];
-    const params = [];
+    const andConditions = [{ trang_thai_duyet: 'DA_DUYET' }];
+
+    if (loai_hinh) {
+      const normalizedType = String(loai_hinh).trim().toUpperCase();
+      if (PROPERTY_TYPES.includes(normalizedType)) {
+        andConditions.push({ loai_hinh: normalizedType });
+      }
+    }
+
+    if (String(cho_phep_dat_theo_gio || '').toLowerCase() === 'true') {
+      andConditions.push({ cho_phep_dat_theo_gio: true });
+    }
 
     if (keyword) {
-      params.push(`%${String(keyword).trim()}%`);
-      conditions.push(
-        `(ks.ten_khachsan ILIKE $${params.length} OR ks.dia_chi ILIKE $${params.length} OR ks.mo_ta ILIKE $${params.length} OR dd.tinh_thanh ILIKE $${params.length} OR dd.quan_huyen ILIKE $${params.length})`
-      );
+      const kw = String(keyword).trim();
+      andConditions.push({
+        OR: [
+          { ten_khachsan: { contains: kw, mode: 'insensitive' } },
+          { dia_chi: { contains: kw, mode: 'insensitive' } },
+          { mo_ta: { contains: kw, mode: 'insensitive' } },
+          { dia_diem: { tinh_thanh: { contains: kw, mode: 'insensitive' } } },
+          { dia_diem: { quan_huyen: { contains: kw, mode: 'insensitive' } } },
+        ],
+      });
     }
 
     if (id_diadiem) {
-      params.push(Number(id_diadiem));
-      conditions.push(`ks.id_diadiem = $${params.length}`);
+      andConditions.push({ id_diadiem: BigInt(id_diadiem) });
     }
 
     if (tinh_thanh) {
-      params.push(`%${String(tinh_thanh).trim()}%`);
-      conditions.push(`dd.tinh_thanh ILIKE $${params.length}`);
+      andConditions.push({
+        dia_diem: { tinh_thanh: { contains: String(tinh_thanh).trim(), mode: 'insensitive' } },
+      });
     }
 
     if (hang_sao) {
       const stars = parseNumberArray(hang_sao);
       if (stars.length > 0) {
-        params.push(stars);
-        conditions.push(`ks.hang_sao = ANY($${params.length}::int[])`);
+        andConditions.push({ hang_sao: { in: stars } });
       }
     }
 
     if (min_price !== undefined && min_price !== '') {
-      params.push(Number(min_price));
-      conditions.push(
-        `EXISTS (SELECT 1 FROM loai_phong lp WHERE lp.id_khachsan = ks.id_khachsan AND lp.gia_moi_dem >= $${params.length})`
-      );
+      andConditions.push({ loai_phong: { some: { gia_moi_dem: { gte: Number(min_price) } } } });
     }
-
     if (max_price !== undefined && max_price !== '') {
-      params.push(Number(max_price));
-      conditions.push(
-        `EXISTS (SELECT 1 FROM loai_phong lp WHERE lp.id_khachsan = ks.id_khachsan AND lp.gia_moi_dem <= $${params.length})`
-      );
+      andConditions.push({ loai_phong: { some: { gia_moi_dem: { lte: Number(max_price) } } } });
     }
 
-    // Lọc khách sạn có đủ tất cả tiện ích yêu cầu
     const amenityIds = parseNumberArray(tien_ich);
-    if (amenityIds.length > 0) {
-      params.push(amenityIds);
-      const arrParam = `$${params.length}`;
-      params.push(amenityIds.length);
-      const countParam = `$${params.length}`;
-      conditions.push(
-        `(SELECT COUNT(DISTINCT ksti.id_tienich)
-          FROM khach_san_tien_ich ksti
-          WHERE ksti.id_khachsan = ks.id_khachsan
-            AND ksti.id_tienich = ANY(${arrParam}::bigint[])) = ${countParam}`
-      );
+    for (const amId of amenityIds) {
+      andConditions.push({
+        khach_san_tien_ich: { some: { id_tienich: BigInt(amId) } },
+      });
     }
 
-    // Lọc khách sạn có ít nhất 1 phòng đủ sức chứa và còn trống trong khoảng ngày yêu cầu
     const guestCount = Number(so_khach) || 0;
     if (ngay_nhan_phong && ngay_tra_phong) {
-      params.push(ngay_nhan_phong, ngay_tra_phong);
-      const checkInParam = `$${params.length - 1}`;
-      const checkOutParam = `$${params.length}`;
-
-      let capacityCondition = '';
-      if (guestCount > 0) {
-        params.push(guestCount);
-        capacityCondition = `AND lp.suc_chua >= $${params.length}`;
-      }
-
-      conditions.push(
-        `EXISTS (
-          SELECT 1
-          FROM loai_phong lp
-          INNER JOIN phong p ON p.id_loaiphong = lp.id_loaiphong
-          WHERE lp.id_khachsan = ks.id_khachsan
-            ${capacityCondition}
-            AND UPPER(p.trang_thai_phong) NOT IN ('BAO_TRI', 'TAM_NGUNG')
-            AND NOT EXISTS (
-              SELECT 1
-              FROM chi_tiet_dat_phong ctdp
-              INNER JOIN don_dat_phong ddp ON ddp.id_dondat = ctdp.id_dondat
-              WHERE ctdp.id_phong = p.id_phong
-                AND UPPER(ddp.trang_thai_don) NOT IN ('DA_HUY', 'TU_CHOI')
-                AND ddp.ngay_nhan_phong < ${checkOutParam}::date
-                AND ddp.ngay_tra_phong > ${checkInParam}::date
-            )
-        )`
-      );
+      andConditions.push({
+        loai_phong: {
+          some: {
+            ...(guestCount > 0 ? { suc_chua: { gte: guestCount } } : {}),
+            phong: { some: buildRoomAvailableWhere(ngay_nhan_phong, ngay_tra_phong) },
+          },
+        },
+      });
     } else if (guestCount > 0) {
-      params.push(guestCount);
-      conditions.push(
-        `EXISTS (SELECT 1 FROM loai_phong lp WHERE lp.id_khachsan = ks.id_khachsan AND lp.suc_chua >= $${params.length})`
-      );
+      andConditions.push({ loai_phong: { some: { suc_chua: { gte: guestCount } } } });
     }
 
-    const whereClause = `WHERE ${conditions.join(' AND ')}`;
+    const hotels = await prisma.khach_san.findMany({
+      where: { AND: andConditions },
+      include: {
+        dia_diem: true,
+        loai_phong: { select: { gia_moi_dem: true, gia_theo_gio: true } },
+        danh_gia: {
+          where: { trang_thai_duyet: 'HIEN_THI' },
+          select: { so_sao: true },
+        },
+        khach_san_tien_ich: {
+          include: { tien_ich: true },
+          orderBy: { tien_ich: { ten_tienich: 'asc' } },
+        },
+      },
+    });
 
-    const sortMap = {
-      price_asc: 'gia_thap_nhat ASC NULLS LAST, ks.id_khachsan DESC',
-      price_desc: 'gia_thap_nhat DESC NULLS LAST, ks.id_khachsan DESC',
-      rating_desc: 'diem_danh_gia DESC, so_luot_danh_gia DESC, ks.id_khachsan DESC',
-      stars_desc: 'ks.hang_sao DESC NULLS LAST, diem_danh_gia DESC',
-      newest: 'ks.id_khachsan DESC',
-    };
-    const orderBy = sortMap[sort_by] || sortMap.newest;
+    const mapped = hotels.map((h) => {
+      const prices = h.loai_phong.map((lp) => Number(lp.gia_moi_dem));
+      const minP = prices.length > 0 ? Math.min(...prices) : 0;
+      const maxP = prices.length > 0 ? Math.max(...prices) : 0;
+      const hourlyAllowed = isHourlyAllowedForHotel(h);
+      const hourlyPrices = hourlyAllowed
+        ? h.loai_phong.map((lp) => getEffectiveHourlyPrice(lp))
+        : [];
+      const minHourlyP = hourlyPrices.length > 0 ? Math.min(...hourlyPrices) : null;
+      const reviewCount = h.danh_gia.length;
+      const avgRating =
+        reviewCount > 0
+          ? Math.round((h.danh_gia.reduce((s, r) => s + r.so_sao, 0) / reviewCount) * 100) / 100
+          : 0;
 
-    const countResult = await db.query(
-      `SELECT COUNT(*)::int AS total
-       FROM khach_san ks
-       INNER JOIN dia_diem dd ON dd.id_diadiem = ks.id_diadiem
-       ${whereClause}`,
-      params
-    );
-    const total = countResult.rows[0].total;
+      return {
+        id_khachsan: Number(h.id_khachsan),
+        id_ncc: Number(h.id_ncc),
+        id_diadiem: Number(h.id_diadiem),
+        ten_khachsan: h.ten_khachsan,
+        dia_chi: h.dia_chi,
+        mo_ta: h.mo_ta,
+        hang_sao: h.hang_sao,
+        loai_hinh: h.loai_hinh || 'KHACH_SAN',
+        cho_phep_dat_theo_gio: hourlyAllowed,
+        trang_thai_duyet: h.trang_thai_duyet,
+        tinh_thanh: h.dia_diem.tinh_thanh,
+        quan_huyen: h.dia_diem.quan_huyen,
+        dia_diem_slug: h.dia_diem.slug,
+        gia_thap_nhat: minP,
+        gia_cao_nhat: maxP,
+        gia_theo_gio_thap_nhat: minHourlyP,
+        so_loai_phong: h.loai_phong.length,
+        diem_danh_gia: avgRating,
+        so_luot_danh_gia: reviewCount,
+        tien_ich: h.khach_san_tien_ich.map((x) => ({
+          id_tienich: Number(x.tien_ich.id_tienich),
+          ten_tienich: x.tien_ich.ten_tienich,
+          loai_tienich: x.tien_ich.loai_tienich,
+          icon: x.tien_ich.icon,
+        })),
+      };
+    });
 
-    const dataParams = [...params, limitNum, offset];
-    const listResult = await db.query(
-      `SELECT
-         ks.id_khachsan,
-         ks.id_ncc,
-         ks.id_diadiem,
-         ks.ten_khachsan,
-         ks.dia_chi,
-         ks.mo_ta,
-         ks.hang_sao,
-         ks.trang_thai_duyet,
-         dd.tinh_thanh,
-         dd.quan_huyen,
-         dd.slug AS dia_diem_slug,
-         COALESCE(lp_stats.gia_thap_nhat, 0)::numeric AS gia_thap_nhat,
-         COALESCE(lp_stats.gia_cao_nhat, 0)::numeric AS gia_cao_nhat,
-         COALESCE(lp_stats.so_loai_phong, 0)::int AS so_loai_phong,
-         COALESCE(dg_stats.diem_danh_gia, 0)::numeric(3,2) AS diem_danh_gia,
-         COALESCE(dg_stats.so_luot_danh_gia, 0)::int AS so_luot_danh_gia,
-         COALESCE(ti_agg.tien_ich, '[]'::json) AS tien_ich
-       FROM khach_san ks
-       INNER JOIN dia_diem dd ON dd.id_diadiem = ks.id_diadiem
-       LEFT JOIN LATERAL (
-         SELECT
-           MIN(gia_moi_dem) AS gia_thap_nhat,
-           MAX(gia_moi_dem) AS gia_cao_nhat,
-           COUNT(*)::int AS so_loai_phong
-         FROM loai_phong
-         WHERE id_khachsan = ks.id_khachsan
-       ) lp_stats ON TRUE
-       LEFT JOIN LATERAL (
-         SELECT
-           ROUND(AVG(so_sao)::numeric, 2) AS diem_danh_gia,
-           COUNT(*)::int AS so_luot_danh_gia
-         FROM danh_gia
-         WHERE id_khachsan = ks.id_khachsan AND trang_thai_duyet = 'HIEN_THI'
-       ) dg_stats ON TRUE
-       LEFT JOIN LATERAL (
-         SELECT json_agg(
-           json_build_object(
-             'id_tienich', ti.id_tienich,
-             'ten_tienich', ti.ten_tienich,
-             'loai_tienich', ti.loai_tienich,
-             'icon', ti.icon
-           ) ORDER BY ti.ten_tienich
-         ) AS tien_ich
-         FROM khach_san_tien_ich ksti
-         INNER JOIN tien_ich ti ON ti.id_tienich = ksti.id_tienich
-         WHERE ksti.id_khachsan = ks.id_khachsan
-       ) ti_agg ON TRUE
-       ${whereClause}
-       ORDER BY ${orderBy}
-       LIMIT $${dataParams.length - 1} OFFSET $${dataParams.length}`,
-      dataParams
-    );
+    // Sắp xếp kết quả
+    mapped.sort((a, b) => {
+      if (sort_by === 'price_asc') return (a.gia_thap_nhat || Infinity) - (b.gia_thap_nhat || Infinity);
+      if (sort_by === 'price_desc') return b.gia_thap_nhat - a.gia_thap_nhat;
+      if (sort_by === 'rating_desc')
+        return b.diem_danh_gia - a.diem_danh_gia || b.so_luot_danh_gia - a.so_luot_danh_gia;
+      if (sort_by === 'stars_desc')
+        return (b.hang_sao || 0) - (a.hang_sao || 0) || b.diem_danh_gia - a.diem_danh_gia;
+      return b.id_khachsan - a.id_khachsan;
+    });
+
+    const total = mapped.length;
+    const offset = (pageNum - 1) * limitNum;
+    const paged = mapped.slice(offset, offset + limitNum);
 
     return res.status(200).json({
       success: true,
-      data: listResult.rows.map((r) => ({
-        ...r,
-        id_khachsan: Number(r.id_khachsan),
-        id_ncc: Number(r.id_ncc),
-        id_diadiem: Number(r.id_diadiem),
-        gia_thap_nhat: Number(r.gia_thap_nhat),
-        gia_cao_nhat: Number(r.gia_cao_nhat),
-        diem_danh_gia: Number(r.diem_danh_gia),
-      })),
+      data: paged,
       pagination: {
         page: pageNum,
         limit: limitNum,
@@ -282,48 +231,98 @@ const searchHotels = async (req, res, next) => {
 
 /**
  * GET /api/hotels/:id
- * Chi tiết khách sạn gồm: thông tin chung, địa điểm, tiện ích, loại phòng (kèm số phòng trống),
- * dịch vụ đi kèm và thống kê đánh giá.
  */
 const getHotelDetail = async (req, res, next) => {
   try {
-    const hotelId = Number(req.params.id);
-    const { ngay_nhan_phong, ngay_tra_phong } = req.query;
+    const hotelId = BigInt(req.params.id);
+    const {
+      ngay_nhan_phong,
+      ngay_tra_phong,
+      loai_dat_phong = 'THEO_DEM',
+      gio_nhan_phong,
+      so_gio,
+    } = req.query;
 
-    const dateError = validateDateRange(ngay_nhan_phong, ngay_tra_phong);
-    if (dateError) {
-      return res.status(400).json({ success: false, message: dateError });
+    const bookingMode = String(loai_dat_phong || 'THEO_DEM').trim().toUpperCase();
+    let requestedInterval = null;
+
+    if (bookingMode === 'THEO_GIO' && ngay_nhan_phong) {
+      const hourlyCheck = validateHourlySlot(ngay_nhan_phong, gio_nhan_phong, so_gio, {
+        forbidPast: true,
+      });
+      if (!hourlyCheck.valid) {
+        return res.status(400).json({ success: false, message: hourlyCheck.message });
+      }
+      requestedInterval = {
+        loai_dat_phong: 'THEO_GIO',
+        ngay_nhan_phong,
+        ngay_tra_phong: ngay_nhan_phong,
+        gio_nhan_phong: hourlyCheck.gio_nhan_phong,
+        gio_tra_phong: hourlyCheck.gio_tra_phong,
+      };
+    } else if (ngay_nhan_phong || ngay_tra_phong) {
+      const dateError = validateDateRange(ngay_nhan_phong, ngay_tra_phong, { forbidPast: true });
+      if (dateError) {
+        return res.status(400).json({ success: false, message: dateError });
+      }
+      requestedInterval = {
+        loai_dat_phong: 'THEO_DEM',
+        ngay_nhan_phong,
+        ngay_tra_phong,
+      };
     }
 
-    const hotelRes = await db.query(
-      `SELECT
-         ks.*,
-         dd.tinh_thanh,
-         dd.quan_huyen,
-         dd.slug AS dia_diem_slug,
-         ncc.ten_doanh_nghiep,
-         ncc.id_nguoidung AS owner_user_id,
-         COALESCE(ROUND(AVG(dg.so_sao)::numeric, 2), 0) AS diem_danh_gia,
-         COUNT(dg.id_danhgia)::int AS so_luot_danh_gia
-       FROM khach_san ks
-       INNER JOIN dia_diem dd ON dd.id_diadiem = ks.id_diadiem
-       INNER JOIN ho_so_ncc ncc ON ncc.id_ncc = ks.id_ncc
-       LEFT JOIN danh_gia dg ON dg.id_khachsan = ks.id_khachsan AND dg.trang_thai_duyet = 'HIEN_THI'
-       WHERE ks.id_khachsan = $1
-       GROUP BY ks.id_khachsan, dd.id_diadiem, ncc.id_ncc
-       LIMIT 1`,
-      [hotelId]
-    );
+    const hotel = await prisma.khach_san.findUnique({
+      where: { id_khachsan: hotelId },
+      include: {
+        dia_diem: true,
+        ho_so_ncc: true,
+        danh_gia: {
+          where: { trang_thai_duyet: 'HIEN_THI' },
+          select: { so_sao: true },
+        },
+        khach_san_tien_ich: {
+          include: { tien_ich: true },
+          orderBy: [{ tien_ich: { loai_tienich: 'asc' } }, { tien_ich: { ten_tienich: 'asc' } }],
+        },
+        loai_phong: {
+          include: {
+            _count: { select: { phong: true } },
+            phong: requestedInterval
+              ? {
+                  where: { trang_thai_phong: { notIn: ['BAO_TRI', 'TAM_NGUNG'] } },
+                  include: {
+                    chi_tiet_dat_phong: {
+                      where: {
+                        don_dat_phong: {
+                          trang_thai_don: { notIn: ['DA_HUY', 'TU_CHOI'] },
+                          ngay_nhan_phong: { lte: new Date(`${requestedInterval.ngay_tra_phong}T00:00:00.000Z`) },
+                          ngay_tra_phong: { gte: new Date(`${requestedInterval.ngay_nhan_phong}T00:00:00.000Z`) },
+                        },
+                      },
+                      include: { don_dat_phong: true },
+                    },
+                  },
+                }
+              : {
+                  where: { trang_thai_phong: { equals: 'TRONG', mode: 'insensitive' } },
+                  select: { id_phong: true },
+                },
+          },
+          orderBy: { gia_moi_dem: 'asc' },
+        },
+        dich_vu: { orderBy: { id_dichvu: 'asc' } },
+      },
+    });
 
-    if (hotelRes.rowCount === 0) {
+    if (!hotel) {
       return res.status(404).json({ success: false, message: 'Không tìm thấy khách sạn.' });
     }
 
-    const hotel = hotelRes.rows[0];
     const isOwnerOrAdmin =
       req.user &&
       (req.user.vai_tro === ROLES.ADMIN ||
-        Number(req.user.id_nguoidung) === Number(hotel.owner_user_id));
+        Number(req.user.id_nguoidung) === Number(hotel.ho_so_ncc.id_nguoidung));
 
     if (hotel.trang_thai_duyet !== 'DA_DUYET' && !isOwnerOrAdmin) {
       return res.status(404).json({
@@ -332,93 +331,67 @@ const getHotelDetail = async (req, res, next) => {
       });
     }
 
-    // Truy vấn song song tiện ích, loại phòng (+ số phòng trống), dịch vụ
-    const roomTypeQuery =
-      ngay_nhan_phong && ngay_tra_phong
-        ? db.query(
-            `SELECT
-               lp.*,
-               COUNT(p.id_phong)::int AS tong_so_phong,
-               COUNT(p.id_phong) FILTER (
-                 WHERE UPPER(p.trang_thai_phong) NOT IN ('BAO_TRI', 'TAM_NGUNG')
-                   AND NOT EXISTS (
-                     SELECT 1
-                     FROM chi_tiet_dat_phong ctdp
-                     INNER JOIN don_dat_phong ddp ON ddp.id_dondat = ctdp.id_dondat
-                     WHERE ctdp.id_phong = p.id_phong
-                       AND UPPER(ddp.trang_thai_don) NOT IN ('DA_HUY', 'TU_CHOI')
-                       AND ddp.ngay_nhan_phong < $3::date
-                       AND ddp.ngay_tra_phong > $2::date
-                   )
-               )::int AS so_phong_trong
-             FROM loai_phong lp
-             LEFT JOIN phong p ON p.id_loaiphong = lp.id_loaiphong
-             WHERE lp.id_khachsan = $1
-             GROUP BY lp.id_loaiphong
-             ORDER BY lp.gia_moi_dem ASC`,
-            [hotelId, ngay_nhan_phong, ngay_tra_phong]
-          )
-        : db.query(
-            `SELECT
-               lp.*,
-               COUNT(p.id_phong)::int AS tong_so_phong,
-               COUNT(p.id_phong) FILTER (WHERE UPPER(p.trang_thai_phong) = 'TRONG')::int AS so_phong_trong
-             FROM loai_phong lp
-             LEFT JOIN phong p ON p.id_loaiphong = lp.id_loaiphong
-             WHERE lp.id_khachsan = $1
-             GROUP BY lp.id_loaiphong
-             ORDER BY lp.gia_moi_dem ASC`,
-            [hotelId]
-          );
-
-    const [amenitiesRes, roomTypesRes, servicesRes] = await Promise.all([
-      db.query(
-        `SELECT ti.id_tienich, ti.ten_tienich, ti.loai_tienich, ti.icon
-         FROM khach_san_tien_ich ksti
-         INNER JOIN tien_ich ti ON ti.id_tienich = ksti.id_tienich
-         WHERE ksti.id_khachsan = $1
-         ORDER BY ti.loai_tienich ASC, ti.ten_tienich ASC`,
-        [hotelId]
-      ),
-      roomTypeQuery,
-      db.query(
-        `SELECT id_dichvu, id_khachsan, ten_dichvu, gia_dichvu, don_vi_tinh
-         FROM dich_vu
-         WHERE id_khachsan = $1
-         ORDER BY id_dichvu ASC`,
-        [hotelId]
-      ),
-    ]);
+    const reviewCount = hotel.danh_gia.length;
+    const avgRating =
+      reviewCount > 0
+        ? Math.round((hotel.danh_gia.reduce((s, r) => s + r.so_sao, 0) / reviewCount) * 100) / 100
+        : 0;
 
     return res.status(200).json({
       success: true,
       data: {
         id_khachsan: Number(hotel.id_khachsan),
         id_ncc: Number(hotel.id_ncc),
-        ten_doanh_nghiep: hotel.ten_doanh_nghiep,
+        ten_doanh_nghiep: hotel.ho_so_ncc.ten_doanh_nghiep,
         id_diadiem: Number(hotel.id_diadiem),
-        tinh_thanh: hotel.tinh_thanh,
-        quan_huyen: hotel.quan_huyen,
-        dia_diem_slug: hotel.dia_diem_slug,
+        tinh_thanh: hotel.dia_diem.tinh_thanh,
+        quan_huyen: hotel.dia_diem.quan_huyen,
+        dia_diem_slug: hotel.dia_diem.slug,
         ten_khachsan: hotel.ten_khachsan,
         dia_chi: hotel.dia_chi,
         mo_ta: hotel.mo_ta,
         hang_sao: hotel.hang_sao,
+        loai_hinh: hotel.loai_hinh || 'KHACH_SAN',
+        cho_phep_dat_theo_gio: isHourlyAllowedForHotel(hotel),
         trang_thai_duyet: hotel.trang_thai_duyet,
-        diem_danh_gia: Number(hotel.diem_danh_gia),
-        so_luot_danh_gia: Number(hotel.so_luot_danh_gia),
-        tien_ich: amenitiesRes.rows.map((r) => ({ ...r, id_tienich: Number(r.id_tienich) })),
-        loai_phong: roomTypesRes.rows.map((r) => ({
-          ...r,
-          id_loaiphong: Number(r.id_loaiphong),
-          id_khachsan: Number(r.id_khachsan),
-          gia_moi_dem: Number(r.gia_moi_dem),
+        diem_danh_gia: avgRating,
+        so_luot_danh_gia: reviewCount,
+        tien_ich: hotel.khach_san_tien_ich.map((x) => ({
+          id_tienich: Number(x.tien_ich.id_tienich),
+          ten_tienich: x.tien_ich.ten_tienich,
+          loai_tienich: x.tien_ich.loai_tienich,
+          icon: x.tien_ich.icon,
         })),
-        dich_vu: servicesRes.rows.map((r) => ({
-          ...r,
-          id_dichvu: Number(r.id_dichvu),
-          id_khachsan: Number(r.id_khachsan),
-          gia_dichvu: Number(r.gia_dichvu),
+        loai_phong: hotel.loai_phong.map((lp) => {
+          const availCount = requestedInterval
+            ? lp.phong.filter(
+                (p) =>
+                  !(p.chi_tiet_dat_phong || []).some((ct) =>
+                    hasBookingTimeOverlap(ct.don_dat_phong, requestedInterval)
+                  )
+              ).length
+            : lp.phong.length;
+
+          return {
+            id_loaiphong: Number(lp.id_loaiphong),
+            id_khachsan: Number(lp.id_khachsan),
+            ten_loaiphong: lp.ten_loaiphong,
+            suc_chua: lp.suc_chua,
+            gia_moi_dem: Number(lp.gia_moi_dem),
+            gia_theo_gio: lp.gia_theo_gio !== null ? Number(lp.gia_theo_gio) : null,
+            gia_theo_gio_hieu_luc: getEffectiveHourlyPrice(lp),
+            dien_tich: lp.dien_tich,
+            mo_ta_lp: lp.mo_ta_lp,
+            tong_so_phong: lp._count.phong,
+            so_phong_trong: availCount,
+          };
+        }),
+        dich_vu: hotel.dich_vu.map((dv) => ({
+          id_dichvu: Number(dv.id_dichvu),
+          id_khachsan: Number(dv.id_khachsan),
+          ten_dichvu: dv.ten_dichvu,
+          gia_dichvu: Number(dv.gia_dichvu),
+          don_vi_tinh: dv.don_vi_tinh,
         })),
       },
     });
@@ -439,30 +412,32 @@ const listMyHotels = async (req, res, next) => {
       });
     }
 
-    const result = await db.query(
-      `SELECT
-         ks.*,
-         dd.tinh_thanh,
-         dd.quan_huyen,
-         COUNT(DISTINCT lp.id_loaiphong)::int AS so_loai_phong,
-         COUNT(DISTINCT p.id_phong)::int AS tong_so_phong
-       FROM khach_san ks
-       INNER JOIN dia_diem dd ON dd.id_diadiem = ks.id_diadiem
-       LEFT JOIN loai_phong lp ON lp.id_khachsan = ks.id_khachsan
-       LEFT JOIN phong p ON p.id_loaiphong = lp.id_loaiphong
-       WHERE ks.id_ncc = $1
-       GROUP BY ks.id_khachsan, dd.id_diadiem
-       ORDER BY ks.id_khachsan DESC`,
-      [req.user.ho_so_ncc.id_ncc]
-    );
+    const rows = await prisma.khach_san.findMany({
+      where: { id_ncc: BigInt(req.user.ho_so_ncc.id_ncc) },
+      include: {
+        dia_diem: true,
+        loai_phong: { include: { _count: { select: { phong: true } } } },
+      },
+      orderBy: { id_khachsan: 'desc' },
+    });
 
     return res.status(200).json({
       success: true,
-      data: result.rows.map((r) => ({
-        ...r,
-        id_khachsan: Number(r.id_khachsan),
-        id_ncc: Number(r.id_ncc),
-        id_diadiem: Number(r.id_diadiem),
+      data: rows.map((h) => ({
+        id_khachsan: Number(h.id_khachsan),
+        id_ncc: Number(h.id_ncc),
+        id_diadiem: Number(h.id_diadiem),
+        ten_khachsan: h.ten_khachsan,
+        dia_chi: h.dia_chi,
+        mo_ta: h.mo_ta,
+        hang_sao: h.hang_sao,
+        loai_hinh: h.loai_hinh || 'KHACH_SAN',
+        cho_phep_dat_theo_gio: isHourlyAllowedForHotel(h),
+        trang_thai_duyet: h.trang_thai_duyet,
+        tinh_thanh: h.dia_diem.tinh_thanh,
+        quan_huyen: h.dia_diem.quan_huyen,
+        so_loai_phong: h.loai_phong.length,
+        tong_so_phong: h.loai_phong.reduce((sum, lp) => sum + lp._count.phong, 0),
       })),
     });
   } catch (error) {
@@ -471,8 +446,7 @@ const listMyHotels = async (req, res, next) => {
 };
 
 /**
- * POST /api/hotels (Vendor đã duyệt hoặc Admin)
- * Tạo khách sạn mới và gắn danh sách tiện ích (khach_san_tien_ich) trong cùng transaction.
+ * POST /api/hotels
  */
 const createHotel = async (req, res, next) => {
   try {
@@ -483,6 +457,8 @@ const createHotel = async (req, res, next) => {
       dia_chi,
       mo_ta = null,
       hang_sao = null,
+      loai_hinh = 'KHACH_SAN',
+      cho_phep_dat_theo_gio,
       tien_ich_ids = [],
     } = req.body;
 
@@ -495,14 +471,12 @@ const createHotel = async (req, res, next) => {
         message: 'Không xác định được id_ncc (hồ sơ nhà cung cấp).',
       });
     }
-
     if (!id_diadiem || !String(ten_khachsan || '').trim() || !String(dia_chi || '').trim()) {
       return res.status(400).json({
         success: false,
         message: 'Vui lòng cung cấp đầy đủ: id_diadiem, ten_khachsan, dia_chi.',
       });
     }
-
     if (hang_sao !== null && hang_sao !== undefined && hang_sao !== '') {
       const starNum = Number(hang_sao);
       if (!Number.isInteger(starNum) || starNum < 1 || starNum > 5) {
@@ -516,34 +490,32 @@ const createHotel = async (req, res, next) => {
     const amenityIds = parseNumberArray(tien_ich_ids);
     const initialStatus = req.user.vai_tro === ROLES.ADMIN ? 'DA_DUYET' : 'CHO_DUYET';
 
-    const created = await db.withTransaction(async (client) => {
-      const insertRes = await client.query(
-        `INSERT INTO khach_san (id_ncc, id_diadiem, ten_khachsan, dia_chi, mo_ta, hang_sao, trang_thai_duyet)
-         VALUES ($1, $2, $3, $4, $5, $6, $7)
-         RETURNING *`,
-        [
-          targetVendorId,
-          Number(id_diadiem),
-          String(ten_khachsan).trim(),
-          String(dia_chi).trim(),
-          mo_ta,
-          hang_sao ? Number(hang_sao) : null,
-          initialStatus,
-        ]
-      );
+    const starVal = hang_sao ? Number(hang_sao) : null;
+    const normalizedPropType = String(loai_hinh || 'KHACH_SAN').trim().toUpperCase();
+    const safePropType = PROPERTY_TYPES.includes(normalizedPropType)
+      ? normalizedPropType
+      : 'KHACH_SAN';
+    const allowHourly =
+      cho_phep_dat_theo_gio !== undefined
+        ? Boolean(cho_phep_dat_theo_gio)
+        : ['KHACH_SAN_MINI', 'HOMESTAY'].includes(safePropType);
 
-      const hotel = insertRes.rows[0];
-
-      if (amenityIds.length > 0) {
-        await client.query(
-          `INSERT INTO khach_san_tien_ich (id_khachsan, id_tienich)
-           SELECT $1, unnest($2::bigint[])
-           ON CONFLICT DO NOTHING`,
-          [hotel.id_khachsan, amenityIds]
-        );
-      }
-
-      return hotel;
+    const created = await prisma.khach_san.create({
+      data: {
+        id_ncc: BigInt(targetVendorId),
+        id_diadiem: BigInt(id_diadiem),
+        ten_khachsan: String(ten_khachsan).trim(),
+        dia_chi: String(dia_chi).trim(),
+        mo_ta,
+        hang_sao: starVal,
+        loai_hinh: safePropType,
+        cho_phep_dat_theo_gio: allowHourly,
+        trang_thai_duyet: initialStatus,
+        khach_san_tien_ich:
+          amenityIds.length > 0
+            ? { createMany: { data: amenityIds.map((id) => ({ id_tienich: BigInt(id) })), skipDuplicates: true } }
+            : undefined,
+      },
     });
 
     return res.status(201).json({
@@ -566,14 +538,22 @@ const createHotel = async (req, res, next) => {
 };
 
 /**
- * PUT /api/hotels/:id (Chủ sở hữu Vendor hoặc Admin)
+ * PUT /api/hotels/:id
  */
 const updateHotel = async (req, res, next) => {
   try {
     const hotelId = Number(req.params.id);
     const current = await assertHotelOwnership(hotelId, req.user);
-
-    const { id_diadiem, ten_khachsan, dia_chi, mo_ta, hang_sao, tien_ich_ids } = req.body;
+    const {
+      id_diadiem,
+      ten_khachsan,
+      dia_chi,
+      mo_ta,
+      hang_sao,
+      loai_hinh,
+      cho_phep_dat_theo_gio,
+      tien_ich_ids,
+    } = req.body;
 
     if (hang_sao !== undefined && hang_sao !== null && hang_sao !== '') {
       const starNum = Number(hang_sao);
@@ -585,41 +565,42 @@ const updateHotel = async (req, res, next) => {
       }
     }
 
-    const updated = await db.withTransaction(async (client) => {
-      const updateRes = await client.query(
-        `UPDATE khach_san
-         SET id_diadiem = $1,
-             ten_khachsan = $2,
-             dia_chi = $3,
-             mo_ta = $4,
-             hang_sao = $5
-         WHERE id_khachsan = $6
-         RETURNING *`,
-        [
-          id_diadiem !== undefined ? Number(id_diadiem) : current.id_diadiem,
-          ten_khachsan !== undefined ? String(ten_khachsan).trim() : current.ten_khachsan,
-          dia_chi !== undefined ? String(dia_chi).trim() : current.dia_chi,
-          mo_ta !== undefined ? mo_ta : current.mo_ta,
-          hang_sao !== undefined ? (hang_sao ? Number(hang_sao) : null) : current.hang_sao,
-          hotelId,
-        ]
-      );
+    const nextPropType =
+      loai_hinh !== undefined
+        ? PROPERTY_TYPES.includes(String(loai_hinh).trim().toUpperCase())
+          ? String(loai_hinh).trim().toUpperCase()
+          : current.loai_hinh
+        : current.loai_hinh;
 
-      // Đồng bộ lại tiện ích nếu client có gửi trường tien_ich_ids
+    const updated = await prisma.$transaction(async (tx) => {
+      const saved = await tx.khach_san.update({
+        where: { id_khachsan: BigInt(hotelId) },
+        data: {
+          id_diadiem: id_diadiem !== undefined ? BigInt(id_diadiem) : current.id_diadiem,
+          ten_khachsan: ten_khachsan !== undefined ? String(ten_khachsan).trim() : current.ten_khachsan,
+          dia_chi: dia_chi !== undefined ? String(dia_chi).trim() : current.dia_chi,
+          mo_ta: mo_ta !== undefined ? mo_ta : current.mo_ta,
+          hang_sao: hang_sao !== undefined ? (hang_sao ? Number(hang_sao) : null) : current.hang_sao,
+          loai_hinh: nextPropType,
+          cho_phep_dat_theo_gio:
+            cho_phep_dat_theo_gio !== undefined
+              ? Boolean(cho_phep_dat_theo_gio)
+              : current.cho_phep_dat_theo_gio,
+        },
+      });
+
       if (tien_ich_ids !== undefined) {
         const amenityIds = parseNumberArray(tien_ich_ids);
-        await client.query('DELETE FROM khach_san_tien_ich WHERE id_khachsan = $1', [hotelId]);
+        await tx.khach_san_tien_ich.deleteMany({ where: { id_khachsan: BigInt(hotelId) } });
         if (amenityIds.length > 0) {
-          await client.query(
-            `INSERT INTO khach_san_tien_ich (id_khachsan, id_tienich)
-             SELECT $1, unnest($2::bigint[])
-             ON CONFLICT DO NOTHING`,
-            [hotelId, amenityIds]
-          );
+          await tx.khach_san_tien_ich.createMany({
+            data: amenityIds.map((id) => ({ id_khachsan: BigInt(hotelId), id_tienich: BigInt(id) })),
+            skipDuplicates: true,
+          });
         }
       }
 
-      return updateRes.rows[0];
+      return saved;
     });
 
     return res.status(200).json({
@@ -638,18 +619,14 @@ const updateHotel = async (req, res, next) => {
 };
 
 /**
- * DELETE /api/hotels/:id (Chủ sở hữu Vendor hoặc Admin)
+ * DELETE /api/hotels/:id
  */
 const deleteHotel = async (req, res, next) => {
   try {
     const hotelId = Number(req.params.id);
     await assertHotelOwnership(hotelId, req.user);
-
-    await db.query('DELETE FROM khach_san WHERE id_khachsan = $1', [hotelId]);
-    return res.status(200).json({
-      success: true,
-      message: 'Xóa khách sạn thành công.',
-    });
+    await prisma.khach_san.delete({ where: { id_khachsan: BigInt(hotelId) } });
+    return res.status(200).json({ success: true, message: 'Xóa khách sạn thành công.' });
   } catch (error) {
     return next(error);
   }
@@ -661,46 +638,46 @@ const deleteHotel = async (req, res, next) => {
 const listHotelsAdmin = async (req, res, next) => {
   try {
     const { trang_thai_duyet, keyword } = req.query;
-    const conditions = [];
-    const params = [];
+    const where = {};
 
     if (trang_thai_duyet) {
-      params.push(String(trang_thai_duyet).trim().toUpperCase());
-      conditions.push(`UPPER(ks.trang_thai_duyet) = $${params.length}`);
+      where.trang_thai_duyet = { equals: String(trang_thai_duyet).trim(), mode: 'insensitive' };
     }
-
     if (keyword) {
-      params.push(`%${String(keyword).trim()}%`);
-      conditions.push(
-        `(ks.ten_khachsan ILIKE $${params.length} OR ncc.ten_doanh_nghiep ILIKE $${params.length} OR dd.tinh_thanh ILIKE $${params.length})`
-      );
+      const kw = String(keyword).trim();
+      where.OR = [
+        { ten_khachsan: { contains: kw, mode: 'insensitive' } },
+        { ho_so_ncc: { ten_doanh_nghiep: { contains: kw, mode: 'insensitive' } } },
+        { dia_diem: { tinh_thanh: { contains: kw, mode: 'insensitive' } } },
+      ];
     }
 
-    const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
-
-    const result = await db.query(
-      `SELECT
-         ks.*,
-         dd.tinh_thanh,
-         dd.quan_huyen,
-         ncc.ten_doanh_nghiep,
-         nd.email AS vendor_email
-       FROM khach_san ks
-       INNER JOIN dia_diem dd ON dd.id_diadiem = ks.id_diadiem
-       INNER JOIN ho_so_ncc ncc ON ncc.id_ncc = ks.id_ncc
-       INNER JOIN nguoi_dung nd ON nd.id_nguoidung = ncc.id_nguoidung
-       ${whereClause}
-       ORDER BY ks.id_khachsan DESC`,
-      params
-    );
+    const rows = await prisma.khach_san.findMany({
+      where,
+      include: {
+        dia_diem: true,
+        ho_so_ncc: { include: { nguoi_dung: { select: { email: true } } } },
+      },
+      orderBy: { id_khachsan: 'desc' },
+    });
 
     return res.status(200).json({
       success: true,
-      data: result.rows.map((r) => ({
-        ...r,
-        id_khachsan: Number(r.id_khachsan),
-        id_ncc: Number(r.id_ncc),
-        id_diadiem: Number(r.id_diadiem),
+      data: rows.map((h) => ({
+        id_khachsan: Number(h.id_khachsan),
+        id_ncc: Number(h.id_ncc),
+        id_diadiem: Number(h.id_diadiem),
+        ten_khachsan: h.ten_khachsan,
+        dia_chi: h.dia_chi,
+        mo_ta: h.mo_ta,
+        hang_sao: h.hang_sao,
+        loai_hinh: h.loai_hinh || 'KHACH_SAN',
+        cho_phep_dat_theo_gio: isHourlyAllowedForHotel(h),
+        trang_thai_duyet: h.trang_thai_duyet,
+        tinh_thanh: h.dia_diem.tinh_thanh,
+        quan_huyen: h.dia_diem.quan_huyen,
+        ten_doanh_nghiep: h.ho_so_ncc.ten_doanh_nghiep,
+        vendor_email: h.ho_so_ncc.nguoi_dung.email,
       })),
     });
   } catch (error) {
@@ -713,7 +690,7 @@ const listHotelsAdmin = async (req, res, next) => {
  */
 const approveHotelAdmin = async (req, res, next) => {
   try {
-    const hotelId = Number(req.params.id);
+    const hotelId = BigInt(req.params.id);
     const status = String(req.body.trang_thai_duyet || '').trim().toUpperCase();
 
     if (!ALLOWED_HOTEL_STATUSES.includes(status)) {
@@ -723,24 +700,27 @@ const approveHotelAdmin = async (req, res, next) => {
       });
     }
 
-    const updated = await db.query(
-      `UPDATE khach_san
-       SET trang_thai_duyet = $1
-       WHERE id_khachsan = $2
-       RETURNING *`,
-      [status, hotelId]
-    );
-
-    if (updated.rowCount === 0) {
+    const existing = await prisma.khach_san.findUnique({
+      where: { id_khachsan: hotelId },
+      select: { id_khachsan: true },
+    });
+    if (!existing) {
       return res.status(404).json({ success: false, message: 'Không tìm thấy khách sạn.' });
     }
+
+    const updated = await prisma.khach_san.update({
+      where: { id_khachsan: hotelId },
+      data: { trang_thai_duyet: status },
+    });
 
     return res.status(200).json({
       success: true,
       message: `Đã cập nhật trạng thái khách sạn thành "${status}".`,
       data: {
-        ...updated.rows[0],
-        id_khachsan: Number(updated.rows[0].id_khachsan),
+        ...updated,
+        id_khachsan: Number(updated.id_khachsan),
+        id_ncc: Number(updated.id_ncc),
+        id_diadiem: Number(updated.id_diadiem),
       },
     });
   } catch (error) {

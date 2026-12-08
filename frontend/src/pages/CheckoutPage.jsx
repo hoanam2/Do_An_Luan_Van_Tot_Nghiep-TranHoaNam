@@ -24,7 +24,15 @@ import {
 } from 'lucide-react';
 import apiClient, { getErrorMessage } from '../api/client';
 import { useAuth } from '../context/AuthContext';
-import { formatCurrency, getDefaultDates, getHotelCover } from '../utils/format';
+import {
+  computeHourlyCheckoutTime,
+  formatCurrency,
+  getDefaultDates,
+  getEffectiveHourlyPrice,
+  getHotelCover,
+  getTodayDateStr,
+  isHourlySlotInPast,
+} from '../utils/format';
 
 const GALLERY_POOL = [
   'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=900&q=80',
@@ -97,8 +105,13 @@ export default function CheckoutPage() {
   const roomTypeIdParam = searchParams.get('roomTypeId');
   const isExistingBooking = Boolean(bookingIdParam);
 
+  const bookingModeParam =
+    searchParams.get('bookingMode') === 'THEO_GIO' ? 'THEO_GIO' : 'THEO_DEM';
   const checkIn = searchParams.get('checkIn') || defaults.checkIn;
   const checkOut = searchParams.get('checkOut') || defaults.checkOut;
+  const startTimeParam = searchParams.get('startTime') || '09:00';
+  const hoursParam = Math.max(1, Math.min(12, Number(searchParams.get('hours')) || 2));
+  const hourlyEndTime = computeHourlyCheckoutTime(startTimeParam, hoursParam);
 
   // Dữ liệu đặt mới (chỉ đọc theo lựa chọn từ trang khách sạn)
   const [hotel, setHotel] = useState(null);
@@ -179,13 +192,36 @@ export default function CheckoutPage() {
             setLoading(false);
             return;
           }
+          const todayStr = getTodayDateStr();
+          if (bookingModeParam === 'THEO_GIO') {
+            if (isHourlySlotInPast(checkIn, startTimeParam) || !hourlyEndTime) {
+              setError('Khung giờ đặt phòng đã trôi qua hoặc không hợp lệ. Vui lòng quay lại chọn khung giờ mới.');
+              setLoading(false);
+              return;
+            }
+          } else if (checkIn < todayStr) {
+            setError('Không thể đặt phòng cho ngày trong quá khứ. Vui lòng quay lại chọn từ hôm nay trở đi.');
+            setLoading(false);
+            return;
+          }
+
+          const availParams =
+            bookingModeParam === 'THEO_GIO'
+              ? {
+                  loai_dat_phong: 'THEO_GIO',
+                  ngay_nhan_phong: checkIn,
+                  gio_nhan_phong: startTimeParam,
+                  so_gio: hoursParam,
+                }
+              : {
+                  loai_dat_phong: 'THEO_DEM',
+                  ngay_nhan_phong: checkIn,
+                  ngay_tra_phong: checkOut,
+                };
+
           const [hotelRes, roomsRes, vouchersRes] = await Promise.all([
-            apiClient.get(`/hotels/${hotelIdParam}`, {
-              params: { ngay_nhan_phong: checkIn, ngay_tra_phong: checkOut },
-            }),
-            apiClient.get(`/rooms/types/${roomTypeIdParam}/rooms`, {
-              params: { ngay_nhan_phong: checkIn, ngay_tra_phong: checkOut },
-            }),
+            apiClient.get(`/hotels/${hotelIdParam}`, { params: availParams }),
+            apiClient.get(`/rooms/types/${roomTypeIdParam}/rooms`, { params: availParams }),
             apiClient.get('/vouchers/active').catch(() => ({ data: { data: [] } })),
           ]);
           if (!active) return;
@@ -240,9 +276,12 @@ export default function CheckoutPage() {
       };
     }
 
-    const roomTotal = roomType && lockedRoomId
-      ? Number(roomType.gia_moi_dem || 0) * nights
-      : 0;
+    const roomTotal =
+      roomType && lockedRoomId
+        ? bookingModeParam === 'THEO_GIO'
+          ? getEffectiveHourlyPrice(roomType) * hoursParam
+          : Number(roomType.gia_moi_dem || 0) * nights
+        : 0;
     const origRoomTotal = Math.round(roomTotal / 0.82);
     const serviceTotal = 0;
     const subtotal = roomTotal;
@@ -308,14 +347,30 @@ export default function CheckoutPage() {
           return;
         }
 
-        const bookingRes = await apiClient.post('/bookings', {
-          id_khachsan: Number(hotelIdParam),
-          ngay_nhan_phong: checkIn,
-          ngay_tra_phong: checkOut,
-          phong_ids: [lockedRoomId],
-          dich_vu: [],
-          ma_voucher: voucherPreview?.voucher?.ma_voucher || null,
-        });
+        const bookingPayload =
+          bookingModeParam === 'THEO_GIO'
+            ? {
+                id_khachsan: Number(hotelIdParam),
+                loai_dat_phong: 'THEO_GIO',
+                ngay_nhan_phong: checkIn,
+                ngay_tra_phong: checkIn,
+                gio_nhan_phong: startTimeParam,
+                so_gio: hoursParam,
+                phong_ids: [lockedRoomId],
+                dich_vu: [],
+                ma_voucher: voucherPreview?.voucher?.ma_voucher || null,
+              }
+            : {
+                id_khachsan: Number(hotelIdParam),
+                loai_dat_phong: 'THEO_DEM',
+                ngay_nhan_phong: checkIn,
+                ngay_tra_phong: checkOut,
+                phong_ids: [lockedRoomId],
+                dich_vu: [],
+                ma_voucher: voucherPreview?.voucher?.ma_voucher || null,
+              };
+
+        const bookingRes = await apiClient.post('/bookings', bookingPayload);
         targetBookingId = bookingRes.data?.data?.id_dondat;
       }
 
@@ -461,28 +516,52 @@ export default function CheckoutPage() {
               </div>
 
               {/* Hộp thời gian lưu trú cố định (chỉ đọc, không cho thay đổi trên trang thanh toán) */}
-              <div className="co-time-box">
-                <div className="co-duration-tile">
-                  <Sparkles size={14} className="co-tile-sparkle" />
-                  <Clock size={22} />
-                  <strong>{String(nights).padStart(2, '0')} đêm</strong>
-                </div>
+              {(() => {
+                const isHourlyDisplay = isExistingBooking
+                  ? existingBooking.loai_dat_phong === 'THEO_GIO'
+                  : bookingModeParam === 'THEO_GIO';
+                const dispHours = isExistingBooking ? existingBooking.so_gio || 2 : hoursParam;
+                const dispStartTime = isExistingBooking
+                  ? existingBooking.gio_nhan_phong || '09:00'
+                  : startTimeParam;
+                const dispEndTime = isExistingBooking
+                  ? existingBooking.gio_tra_phong || '11:00'
+                  : hourlyEndTime || '11:00';
 
-                <div className="co-dates-panel">
-                  <div className="co-date-row">
-                    <div>
-                      <div className="co-date-lbl">Nhận phòng</div>
-                      <div className="co-date-val">14:00 &nbsp;•&nbsp; {displayCheckIn}</div>
+                return (
+                  <div className="co-time-box">
+                    <div className="co-duration-tile">
+                      <Sparkles size={14} className="co-tile-sparkle" />
+                      <Clock size={22} />
+                      <strong>
+                        {isHourlyDisplay
+                          ? `${String(dispHours).padStart(2, '0')} giờ`
+                          : `${String(nights).padStart(2, '0')} đêm`}
+                      </strong>
+                    </div>
+
+                    <div className="co-dates-panel">
+                      <div className="co-date-row">
+                        <div>
+                          <div className="co-date-lbl">Nhận phòng</div>
+                          <div className="co-date-val">
+                            {isHourlyDisplay ? dispStartTime : '14:00'} &nbsp;•&nbsp; {displayCheckIn}
+                          </div>
+                        </div>
+                      </div>
+                      <div className="co-date-row" style={{ marginTop: 10 }}>
+                        <div>
+                          <div className="co-date-lbl">Trả phòng</div>
+                          <div className="co-date-val">
+                            {isHourlyDisplay ? dispEndTime : '12:00'} &nbsp;•&nbsp;{' '}
+                            {isHourlyDisplay ? displayCheckIn : displayCheckOut}
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                  <div className="co-date-row" style={{ marginTop: 10 }}>
-                    <div>
-                      <div className="co-date-lbl">Trả phòng</div>
-                      <div className="co-date-val">12:00 &nbsp;•&nbsp; {displayCheckOut}</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+                );
+              })()}
             </section>
 
             {/* 2. Thông tin người đặt (User information) */}
@@ -718,48 +797,71 @@ export default function CheckoutPage() {
 
           {/* CỘT PHẢI: Chi tiết thanh toán + Phương thức thanh toán + Chính sách & Nút Thanh toán */}
           <div className="co-col">
-            {/* 1. Chi tiết thanh toán (Payment details) */}
+            {/* 1. Chi tiết thanh toán (Payment details — chuẩn bố cục ảnh 1) */}
             <section className="co-card">
               <h2 className="co-card-title">Chi tiết thanh toán</h2>
-              <div className="co-price-rows">
-                <div className="co-price-row">
-                  <span className="co-price-lbl">
-                    Giá phòng ({isExistingBooking ? existingBooking.phong?.length || 1 : 1} phòng × {nights} đêm)
-                    <Info size={13} color="#0f766e" />
-                  </span>
-                  <div className="co-price-right">
-                    {pricing.origRoomTotal > pricing.roomTotal && (
-                      <span className="co-price-strike">{formatCurrency(pricing.origRoomTotal)}</span>
+              {(() => {
+                const isHourlyPay = isExistingBooking
+                  ? existingBooking.loai_dat_phong === 'THEO_GIO'
+                  : bookingModeParam === 'THEO_GIO';
+                const roomCount = isExistingBooking ? existingBooking.phong?.length || 1 : 1;
+                const stayUnitText = isHourlyPay
+                  ? `${isExistingBooking ? existingBooking.so_gio || 2 : hoursParam} giờ`
+                  : `${nights} đêm`;
+                const roomRateTooltip = `${roomCount} phòng × ${stayUnitText}`;
+
+                return (
+                  <div className="co-price-rows">
+                    <div className="co-price-row">
+                      <span className="co-price-lbl" title={roomRateTooltip}>
+                        <span>Giá phòng</span>
+                        <Info size={14} color="#0f766e" />
+                      </span>
+                      <div className="co-price-right">
+                        {pricing.origRoomTotal > pricing.roomTotal && (
+                          <span className="co-price-strike">
+                            {formatCurrency(pricing.origRoomTotal)}
+                          </span>
+                        )}
+                        <strong>{formatCurrency(pricing.roomTotal)}</strong>
+                      </div>
+                    </div>
+
+                    <div className="co-price-row">
+                      <span
+                        className="co-price-lbl"
+                        title="Phí dịch vụ bổ sung bạn đã chọn thêm cho kỳ lưu trú"
+                      >
+                        <span>Phí dịch vụ</span>
+                        <Info size={14} color="#0f766e" />
+                      </span>
+                      <div className="co-price-right">
+                        <strong>+{formatCurrency(pricing.serviceTotal)}</strong>
+                      </div>
+                    </div>
+
+                    {pricing.discount > 0 && (
+                      <div className="co-price-row">
+                        <span className="co-price-lbl" style={{ color: '#16a34a' }}>
+                          <span>Giảm giá ưu đãi</span>
+                        </span>
+                        <div className="co-price-right">
+                          <strong style={{ color: '#16a34a' }}>
+                            -{formatCurrency(pricing.discount)}
+                          </strong>
+                        </div>
+                      </div>
                     )}
-                    <strong>{formatCurrency(pricing.roomTotal)}</strong>
+
+                    <div className="co-price-divider" />
+
+                    <div className="co-price-total-row">
+                      <span style={{ fontWeight: 500, color: '#334155' }}>Tổng thanh toán</span>
+                      <strong>{formatCurrency(pricing.finalTotal)}</strong>
+                    </div>
                   </div>
-                </div>
-
-                {pricing.serviceTotal > 0 && (
-                  <div className="co-price-row">
-                    <span className="co-price-lbl" style={{ color: '#0f766e' }}>
-                      Dịch vụ đi kèm <Info size={13} color="#0f766e" />
-                    </span>
-                    <strong>+{formatCurrency(pricing.serviceTotal)}</strong>
-                  </div>
-                )}
-
-                {pricing.discount > 0 && (
-                  <div className="co-price-row">
-                    <span className="co-price-lbl" style={{ color: '#16a34a' }}>
-                      Giảm giá ưu đãi
-                    </span>
-                    <strong style={{ color: '#16a34a' }}>-{formatCurrency(pricing.discount)}</strong>
-                  </div>
-                )}
-
-                <div className="co-price-divider" />
-
-                <div className="co-price-total-row">
-                  <span>Tổng thanh toán</span>
-                  <strong>{formatCurrency(pricing.finalTotal)}</strong>
-                </div>
-              </div>
+                );
+              })()}
             </section>
 
             {/* 2. Chọn phương thức thanh toán (Choose payment method) */}

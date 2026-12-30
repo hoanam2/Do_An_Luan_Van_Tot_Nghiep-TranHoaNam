@@ -4,8 +4,8 @@
     "ma_voucher": "WELCOME10",
     "loai_giamgia": "PHAN_TRAM",
     "gia_tri_giam": "10.00",
-    "ngay_batdau": "2026-11-19T17:37:57.816Z",
-    "ngay_ketthuc": "2027-11-20T17:37:57.816Z",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
     "id_khachsan": null
   },
   {
@@ -13,8 +13,8 @@
     "ma_voucher": "GIAM200K",
     "loai_giamgia": "SO_TIEN",
     "gia_tri_giam": "200000.00",
-    "ngay_batdau": "2026-11-19T17:37:57.816Z",
-    "ngay_ketthuc": "2027-11-20T17:37:57.816Z",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
     "id_khachsan": null
   },
   {
@@ -22,8 +22,8 @@
     "ma_voucher": "STAY20",
     "loai_giamgia": "PHAN_TRAM",
     "gia_tri_giam": "20.00",
-    "ngay_batdau": "2026-01-01T00:00:00.000Z",
-    "ngay_ketthuc": "2027-12-31T23:59:59.000Z",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
     "id_khachsan": null
   },
   {
@@ -31,8 +31,8 @@
     "ma_voucher": "TANG50K",
     "loai_giamgia": "SO_TIEN",
     "gia_tri_giam": "50000.00",
-    "ngay_batdau": "2026-01-01T00:00:00.000Z",
-    "ngay_ketthuc": "2027-12-31T23:59:59.000Z",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
     "id_khachsan": null
   },
   {
@@ -40,8 +40,8 @@
     "ma_voucher": "HOURLY30K",
     "loai_giamgia": "SO_TIEN",
     "gia_tri_giam": "30000.00",
-    "ngay_batdau": "2026-01-01T00:00:00.000Z",
-    "ngay_ketthuc": "2027-12-31T23:59:59.000Z",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
     "id_khachsan": null
   },
   {
@@ -49,8 +49,8 @@
     "ma_voucher": "WEEKEND15",
     "loai_giamgia": "PHAN_TRAM",
     "gia_tri_giam": "15.00",
-    "ngay_batdau": "2026-01-01T00:00:00.000Z",
-    "ngay_ketthuc": "2027-12-31T23:59:59.000Z",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
     "id_khachsan": null
   },
   {
@@ -58,8 +58,8 @@
     "ma_voucher": "SAIGON100K",
     "loai_giamgia": "SO_TIEN",
     "gia_tri_giam": "100000.00",
-    "ngay_batdau": "2026-01-01T00:00:00.000Z",
-    "ngay_ketthuc": "2027-12-31T23:59:59.000Z",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
     "id_khachsan": null
   },
   {
@@ -67,8 +67,2510 @@
     "ma_voucher": "VIP300K",
     "loai_giamgia": "SO_TIEN",
     "gia_tri_giam": "300000.00",
-    "ngay_batdau": "2026-01-01T00:00:00.000Z",
-    "ngay_ketthuc": "2027-12-31T23:59:59.000Z",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
     "id_khachsan": null
+  },
+  {
+    "id_khuyenmai": "9",
+    "ma_voucher": "STAY15",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "15.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": null
+  },
+  {
+    "id_khuyenmai": "10",
+    "ma_voucher": "LUXURY20",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "20.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": null
+  },
+  {
+    "id_khuyenmai": "11",
+    "ma_voucher": "DANANG150K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "150000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": null
+  },
+  {
+    "id_khuyenmai": "12",
+    "ma_voucher": "DALAT120K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "120000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": null
+  },
+  {
+    "id_khuyenmai": "13",
+    "ma_voucher": "PHUQUOC250K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "250000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": null
+  },
+  {
+    "id_khuyenmai": "14",
+    "ma_voucher": "HANOI100K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "100000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": null
+  },
+  {
+    "id_khuyenmai": "15",
+    "ma_voucher": "NHATRANG150K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "150000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": null
+  },
+  {
+    "id_khuyenmai": "16",
+    "ma_voucher": "FLASH50K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "50000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": null
+  },
+  {
+    "id_khuyenmai": "17",
+    "ma_voucher": "FAMILY250K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "250000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": null
+  },
+  {
+    "id_khuyenmai": "18",
+    "ma_voucher": "COUPLE12",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "12.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": null
+  },
+  {
+    "id_khuyenmai": "19",
+    "ma_voucher": "KS1_RESORT15",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "15.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "1"
+  },
+  {
+    "id_khuyenmai": "20",
+    "ma_voucher": "KS1_VIP250K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "250000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "1"
+  },
+  {
+    "id_khuyenmai": "21",
+    "ma_voucher": "KS2_BTQ10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "2"
+  },
+  {
+    "id_khuyenmai": "22",
+    "ma_voucher": "KS3_VILLA12",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "12.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "3"
+  },
+  {
+    "id_khuyenmai": "23",
+    "ma_voucher": "KS3_VILLA200K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "200000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "3"
+  },
+  {
+    "id_khuyenmai": "24",
+    "ma_voucher": "KS4_RESORT15",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "15.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "4"
+  },
+  {
+    "id_khuyenmai": "25",
+    "ma_voucher": "KS5_STAY10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "5"
+  },
+  {
+    "id_khuyenmai": "26",
+    "ma_voucher": "KS5_DEAL120K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "120000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "5"
+  },
+  {
+    "id_khuyenmai": "27",
+    "ma_voucher": "KS6_MINI50K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "50000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "6"
+  },
+  {
+    "id_khuyenmai": "28",
+    "ma_voucher": "KS7_MINI50K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "50000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "7"
+  },
+  {
+    "id_khuyenmai": "29",
+    "ma_voucher": "KS7_MINI10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "7"
+  },
+  {
+    "id_khuyenmai": "30",
+    "ma_voucher": "KS8_MINI50K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "50000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "8"
+  },
+  {
+    "id_khuyenmai": "31",
+    "ma_voucher": "KS9_MINI50K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "50000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "9"
+  },
+  {
+    "id_khuyenmai": "32",
+    "ma_voucher": "KS9_MINI10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "9"
+  },
+  {
+    "id_khuyenmai": "33",
+    "ma_voucher": "KS10_HOME80K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "80000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "10"
+  },
+  {
+    "id_khuyenmai": "34",
+    "ma_voucher": "KS11_VILLA12",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "12.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "11"
+  },
+  {
+    "id_khuyenmai": "35",
+    "ma_voucher": "KS11_VILLA200K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "200000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "11"
+  },
+  {
+    "id_khuyenmai": "36",
+    "ma_voucher": "KS12_BTQ10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "12"
+  },
+  {
+    "id_khuyenmai": "37",
+    "ma_voucher": "KS13_HOME80K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "80000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "13"
+  },
+  {
+    "id_khuyenmai": "38",
+    "ma_voucher": "KS13_HOME10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "13"
+  },
+  {
+    "id_khuyenmai": "39",
+    "ma_voucher": "KS14_STAY10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "14"
+  },
+  {
+    "id_khuyenmai": "40",
+    "ma_voucher": "KS15_STAY10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "15"
+  },
+  {
+    "id_khuyenmai": "41",
+    "ma_voucher": "KS15_DEAL120K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "120000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "15"
+  },
+  {
+    "id_khuyenmai": "42",
+    "ma_voucher": "KS16_BTQ10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "16"
+  },
+  {
+    "id_khuyenmai": "43",
+    "ma_voucher": "KS17_RESORT15",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "15.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "17"
+  },
+  {
+    "id_khuyenmai": "44",
+    "ma_voucher": "KS17_VIP250K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "250000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "17"
+  },
+  {
+    "id_khuyenmai": "45",
+    "ma_voucher": "KS18_STAY10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "18"
+  },
+  {
+    "id_khuyenmai": "46",
+    "ma_voucher": "KS19_BTQ10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "19"
+  },
+  {
+    "id_khuyenmai": "47",
+    "ma_voucher": "KS19_CHILL100K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "100000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "19"
+  },
+  {
+    "id_khuyenmai": "48",
+    "ma_voucher": "KS20_MINI50K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "50000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "20"
+  },
+  {
+    "id_khuyenmai": "49",
+    "ma_voucher": "KS21_MINI50K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "50000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "21"
+  },
+  {
+    "id_khuyenmai": "50",
+    "ma_voucher": "KS21_MINI10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "21"
+  },
+  {
+    "id_khuyenmai": "51",
+    "ma_voucher": "KS22_MINI50K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "50000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "22"
+  },
+  {
+    "id_khuyenmai": "52",
+    "ma_voucher": "KS23_MINI50K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "50000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "23"
+  },
+  {
+    "id_khuyenmai": "53",
+    "ma_voucher": "KS23_MINI10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "23"
+  },
+  {
+    "id_khuyenmai": "54",
+    "ma_voucher": "KS24_MINI50K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "50000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "24"
+  },
+  {
+    "id_khuyenmai": "55",
+    "ma_voucher": "KS25_MINI50K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "50000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "25"
+  },
+  {
+    "id_khuyenmai": "56",
+    "ma_voucher": "KS25_MINI10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "25"
+  },
+  {
+    "id_khuyenmai": "57",
+    "ma_voucher": "KS26_MINI50K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "50000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "26"
+  },
+  {
+    "id_khuyenmai": "58",
+    "ma_voucher": "KS27_MINI50K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "50000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "27"
+  },
+  {
+    "id_khuyenmai": "59",
+    "ma_voucher": "KS27_MINI10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "27"
+  },
+  {
+    "id_khuyenmai": "60",
+    "ma_voucher": "KS28_MINI50K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "50000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "28"
+  },
+  {
+    "id_khuyenmai": "61",
+    "ma_voucher": "KS29_MINI50K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "50000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "29"
+  },
+  {
+    "id_khuyenmai": "62",
+    "ma_voucher": "KS29_MINI10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "29"
+  },
+  {
+    "id_khuyenmai": "63",
+    "ma_voucher": "KS30_RESORT15",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "15.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "30"
+  },
+  {
+    "id_khuyenmai": "64",
+    "ma_voucher": "KS30_VIP250K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "250000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "30"
+  },
+  {
+    "id_khuyenmai": "65",
+    "ma_voucher": "KS31_VILLA12",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "12.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "31"
+  },
+  {
+    "id_khuyenmai": "66",
+    "ma_voucher": "KS32_BTQ10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "32"
+  },
+  {
+    "id_khuyenmai": "67",
+    "ma_voucher": "KS32_CHILL100K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "100000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "32"
+  },
+  {
+    "id_khuyenmai": "68",
+    "ma_voucher": "KS33_STAY10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "33"
+  },
+  {
+    "id_khuyenmai": "69",
+    "ma_voucher": "KS34_HOME80K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "80000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "34"
+  },
+  {
+    "id_khuyenmai": "70",
+    "ma_voucher": "KS34_HOME10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "34"
+  },
+  {
+    "id_khuyenmai": "71",
+    "ma_voucher": "KS35_MINI50K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "50000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "35"
+  },
+  {
+    "id_khuyenmai": "72",
+    "ma_voucher": "KS37_BTQ10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "37"
+  },
+  {
+    "id_khuyenmai": "73",
+    "ma_voucher": "KS37_CHILL100K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "100000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "37"
+  },
+  {
+    "id_khuyenmai": "74",
+    "ma_voucher": "KS38_STAY10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "38"
+  },
+  {
+    "id_khuyenmai": "75",
+    "ma_voucher": "KS36_STAY10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "36"
+  },
+  {
+    "id_khuyenmai": "76",
+    "ma_voucher": "KS36_DEAL120K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "120000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "36"
+  },
+  {
+    "id_khuyenmai": "77",
+    "ma_voucher": "KS39_VILLA12",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "12.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "39"
+  },
+  {
+    "id_khuyenmai": "78",
+    "ma_voucher": "KS40_HOME80K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "80000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "40"
+  },
+  {
+    "id_khuyenmai": "79",
+    "ma_voucher": "KS40_HOME10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "40"
+  },
+  {
+    "id_khuyenmai": "80",
+    "ma_voucher": "KS41_MINI50K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "50000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "41"
+  },
+  {
+    "id_khuyenmai": "81",
+    "ma_voucher": "KS43_VILLA12",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "12.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "43"
+  },
+  {
+    "id_khuyenmai": "82",
+    "ma_voucher": "KS43_VILLA200K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "200000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "43"
+  },
+  {
+    "id_khuyenmai": "83",
+    "ma_voucher": "KS44_BTQ10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "44"
+  },
+  {
+    "id_khuyenmai": "84",
+    "ma_voucher": "KS42_RESORT15",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "15.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "42"
+  },
+  {
+    "id_khuyenmai": "85",
+    "ma_voucher": "KS42_VIP250K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "250000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "42"
+  },
+  {
+    "id_khuyenmai": "86",
+    "ma_voucher": "KS45_STAY10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "45"
+  },
+  {
+    "id_khuyenmai": "87",
+    "ma_voucher": "KS46_HOME80K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "80000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "46"
+  },
+  {
+    "id_khuyenmai": "88",
+    "ma_voucher": "KS46_HOME10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "46"
+  },
+  {
+    "id_khuyenmai": "89",
+    "ma_voucher": "KS47_MINI50K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "50000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "47"
+  },
+  {
+    "id_khuyenmai": "90",
+    "ma_voucher": "KS49_STAY10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "49"
+  },
+  {
+    "id_khuyenmai": "91",
+    "ma_voucher": "KS49_DEAL120K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "120000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "49"
+  },
+  {
+    "id_khuyenmai": "92",
+    "ma_voucher": "KS53_MINI50K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "50000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "53"
+  },
+  {
+    "id_khuyenmai": "93",
+    "ma_voucher": "KS50_BTQ10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "50"
+  },
+  {
+    "id_khuyenmai": "94",
+    "ma_voucher": "KS50_CHILL100K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "100000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "50"
+  },
+  {
+    "id_khuyenmai": "95",
+    "ma_voucher": "KS52_HOME80K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "80000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "52"
+  },
+  {
+    "id_khuyenmai": "96",
+    "ma_voucher": "KS48_RESORT15",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "15.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "48"
+  },
+  {
+    "id_khuyenmai": "97",
+    "ma_voucher": "KS48_VIP250K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "250000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "48"
+  },
+  {
+    "id_khuyenmai": "98",
+    "ma_voucher": "KS51_VILLA12",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "12.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "51"
+  },
+  {
+    "id_khuyenmai": "99",
+    "ma_voucher": "KS54_RESORT15",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "15.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "54"
+  },
+  {
+    "id_khuyenmai": "100",
+    "ma_voucher": "KS54_VIP250K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "250000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "54"
+  },
+  {
+    "id_khuyenmai": "101",
+    "ma_voucher": "KS57_STAY10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "57"
+  },
+  {
+    "id_khuyenmai": "102",
+    "ma_voucher": "KS56_BTQ10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "56"
+  },
+  {
+    "id_khuyenmai": "103",
+    "ma_voucher": "KS56_CHILL100K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "100000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "56"
+  },
+  {
+    "id_khuyenmai": "104",
+    "ma_voucher": "KS59_MINI50K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "50000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "59"
+  },
+  {
+    "id_khuyenmai": "105",
+    "ma_voucher": "KS55_VILLA12",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "12.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "55"
+  },
+  {
+    "id_khuyenmai": "106",
+    "ma_voucher": "KS55_VILLA200K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "200000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "55"
+  },
+  {
+    "id_khuyenmai": "107",
+    "ma_voucher": "KS58_HOME80K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "80000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "58"
+  },
+  {
+    "id_khuyenmai": "108",
+    "ma_voucher": "KS60_RESORT15",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "15.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "60"
+  },
+  {
+    "id_khuyenmai": "109",
+    "ma_voucher": "KS60_VIP250K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "250000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "60"
+  },
+  {
+    "id_khuyenmai": "110",
+    "ma_voucher": "KS63_STAY10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "63"
+  },
+  {
+    "id_khuyenmai": "111",
+    "ma_voucher": "KS61_VILLA12",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "12.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "61"
+  },
+  {
+    "id_khuyenmai": "112",
+    "ma_voucher": "KS61_VILLA200K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "200000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "61"
+  },
+  {
+    "id_khuyenmai": "113",
+    "ma_voucher": "KS64_HOME80K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "80000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "64"
+  },
+  {
+    "id_khuyenmai": "114",
+    "ma_voucher": "KS62_BTQ10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "62"
+  },
+  {
+    "id_khuyenmai": "115",
+    "ma_voucher": "KS62_CHILL100K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "100000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "62"
+  },
+  {
+    "id_khuyenmai": "116",
+    "ma_voucher": "KS65_MINI50K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "50000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "65"
+  },
+  {
+    "id_khuyenmai": "117",
+    "ma_voucher": "KS66_RESORT15",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "15.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "66"
+  },
+  {
+    "id_khuyenmai": "118",
+    "ma_voucher": "KS66_VIP250K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "250000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "66"
+  },
+  {
+    "id_khuyenmai": "119",
+    "ma_voucher": "KS77_MINI50K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "50000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "77"
+  },
+  {
+    "id_khuyenmai": "120",
+    "ma_voucher": "KS88_HOME80K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "80000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "88"
+  },
+  {
+    "id_khuyenmai": "121",
+    "ma_voucher": "KS67_VILLA12",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "12.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "67"
+  },
+  {
+    "id_khuyenmai": "122",
+    "ma_voucher": "KS67_VILLA200K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "200000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "67"
+  },
+  {
+    "id_khuyenmai": "123",
+    "ma_voucher": "KS78_RESORT15",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "15.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "78"
+  },
+  {
+    "id_khuyenmai": "124",
+    "ma_voucher": "KS68_BTQ10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "68"
+  },
+  {
+    "id_khuyenmai": "125",
+    "ma_voucher": "KS68_CHILL100K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "100000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "68"
+  },
+  {
+    "id_khuyenmai": "126",
+    "ma_voucher": "KS79_VILLA12",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "12.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "79"
+  },
+  {
+    "id_khuyenmai": "127",
+    "ma_voucher": "KS69_STAY10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "69"
+  },
+  {
+    "id_khuyenmai": "128",
+    "ma_voucher": "KS69_DEAL120K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "120000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "69"
+  },
+  {
+    "id_khuyenmai": "129",
+    "ma_voucher": "KS80_BTQ10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "80"
+  },
+  {
+    "id_khuyenmai": "130",
+    "ma_voucher": "KS70_HOME80K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "80000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "70"
+  },
+  {
+    "id_khuyenmai": "131",
+    "ma_voucher": "KS70_HOME10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "70"
+  },
+  {
+    "id_khuyenmai": "132",
+    "ma_voucher": "KS81_STAY10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "81"
+  },
+  {
+    "id_khuyenmai": "133",
+    "ma_voucher": "KS71_MINI50K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "50000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "71"
+  },
+  {
+    "id_khuyenmai": "134",
+    "ma_voucher": "KS71_MINI10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "71"
+  },
+  {
+    "id_khuyenmai": "135",
+    "ma_voucher": "KS82_HOME80K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "80000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "82"
+  },
+  {
+    "id_khuyenmai": "136",
+    "ma_voucher": "KS72_RESORT15",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "15.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "72"
+  },
+  {
+    "id_khuyenmai": "137",
+    "ma_voucher": "KS72_VIP250K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "250000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "72"
+  },
+  {
+    "id_khuyenmai": "138",
+    "ma_voucher": "KS83_MINI50K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "50000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "83"
+  },
+  {
+    "id_khuyenmai": "139",
+    "ma_voucher": "KS73_VILLA12",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "12.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "73"
+  },
+  {
+    "id_khuyenmai": "140",
+    "ma_voucher": "KS73_VILLA200K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "200000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "73"
+  },
+  {
+    "id_khuyenmai": "141",
+    "ma_voucher": "KS84_RESORT15",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "15.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "84"
+  },
+  {
+    "id_khuyenmai": "142",
+    "ma_voucher": "KS74_BTQ10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "74"
+  },
+  {
+    "id_khuyenmai": "143",
+    "ma_voucher": "KS74_CHILL100K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "100000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "74"
+  },
+  {
+    "id_khuyenmai": "144",
+    "ma_voucher": "KS85_VILLA12",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "12.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "85"
+  },
+  {
+    "id_khuyenmai": "145",
+    "ma_voucher": "KS75_STAY10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "75"
+  },
+  {
+    "id_khuyenmai": "146",
+    "ma_voucher": "KS75_DEAL120K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "120000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "75"
+  },
+  {
+    "id_khuyenmai": "147",
+    "ma_voucher": "KS86_BTQ10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "86"
+  },
+  {
+    "id_khuyenmai": "148",
+    "ma_voucher": "KS76_HOME80K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "80000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "76"
+  },
+  {
+    "id_khuyenmai": "149",
+    "ma_voucher": "KS76_HOME10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "76"
+  },
+  {
+    "id_khuyenmai": "150",
+    "ma_voucher": "KS87_STAY10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "87"
+  },
+  {
+    "id_khuyenmai": "151",
+    "ma_voucher": "KS89_RESORT15",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "15.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "89"
+  },
+  {
+    "id_khuyenmai": "152",
+    "ma_voucher": "KS89_VIP250K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "250000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "89"
+  },
+  {
+    "id_khuyenmai": "153",
+    "ma_voucher": "KS100_MINI50K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "50000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "100"
+  },
+  {
+    "id_khuyenmai": "154",
+    "ma_voucher": "KS111_HOME80K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "80000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "111"
+  },
+  {
+    "id_khuyenmai": "155",
+    "ma_voucher": "KS90_VILLA12",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "12.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "90"
+  },
+  {
+    "id_khuyenmai": "156",
+    "ma_voucher": "KS90_VILLA200K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "200000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "90"
+  },
+  {
+    "id_khuyenmai": "157",
+    "ma_voucher": "KS101_RESORT15",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "15.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "101"
+  },
+  {
+    "id_khuyenmai": "158",
+    "ma_voucher": "KS91_BTQ10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "91"
+  },
+  {
+    "id_khuyenmai": "159",
+    "ma_voucher": "KS91_CHILL100K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "100000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "91"
+  },
+  {
+    "id_khuyenmai": "160",
+    "ma_voucher": "KS102_VILLA12",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "12.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "102"
+  },
+  {
+    "id_khuyenmai": "161",
+    "ma_voucher": "KS92_STAY10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "92"
+  },
+  {
+    "id_khuyenmai": "162",
+    "ma_voucher": "KS92_DEAL120K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "120000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "92"
+  },
+  {
+    "id_khuyenmai": "163",
+    "ma_voucher": "KS103_BTQ10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "103"
+  },
+  {
+    "id_khuyenmai": "164",
+    "ma_voucher": "KS93_HOME80K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "80000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "93"
+  },
+  {
+    "id_khuyenmai": "165",
+    "ma_voucher": "KS93_HOME10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "93"
+  },
+  {
+    "id_khuyenmai": "166",
+    "ma_voucher": "KS104_STAY10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "104"
+  },
+  {
+    "id_khuyenmai": "167",
+    "ma_voucher": "KS94_MINI50K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "50000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "94"
+  },
+  {
+    "id_khuyenmai": "168",
+    "ma_voucher": "KS94_MINI10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "94"
+  },
+  {
+    "id_khuyenmai": "169",
+    "ma_voucher": "KS105_HOME80K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "80000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "105"
+  },
+  {
+    "id_khuyenmai": "170",
+    "ma_voucher": "KS95_RESORT15",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "15.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "95"
+  },
+  {
+    "id_khuyenmai": "171",
+    "ma_voucher": "KS95_VIP250K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "250000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "95"
+  },
+  {
+    "id_khuyenmai": "172",
+    "ma_voucher": "KS106_MINI50K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "50000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "106"
+  },
+  {
+    "id_khuyenmai": "173",
+    "ma_voucher": "KS96_VILLA12",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "12.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "96"
+  },
+  {
+    "id_khuyenmai": "174",
+    "ma_voucher": "KS96_VILLA200K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "200000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "96"
+  },
+  {
+    "id_khuyenmai": "175",
+    "ma_voucher": "KS107_RESORT15",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "15.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "107"
+  },
+  {
+    "id_khuyenmai": "176",
+    "ma_voucher": "KS97_BTQ10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "97"
+  },
+  {
+    "id_khuyenmai": "177",
+    "ma_voucher": "KS97_CHILL100K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "100000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "97"
+  },
+  {
+    "id_khuyenmai": "178",
+    "ma_voucher": "KS108_VILLA12",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "12.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "108"
+  },
+  {
+    "id_khuyenmai": "179",
+    "ma_voucher": "KS98_STAY10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "98"
+  },
+  {
+    "id_khuyenmai": "180",
+    "ma_voucher": "KS98_DEAL120K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "120000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "98"
+  },
+  {
+    "id_khuyenmai": "181",
+    "ma_voucher": "KS109_BTQ10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "109"
+  },
+  {
+    "id_khuyenmai": "182",
+    "ma_voucher": "KS99_HOME80K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "80000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "99"
+  },
+  {
+    "id_khuyenmai": "183",
+    "ma_voucher": "KS99_HOME10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "99"
+  },
+  {
+    "id_khuyenmai": "184",
+    "ma_voucher": "KS110_STAY10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "110"
+  },
+  {
+    "id_khuyenmai": "185",
+    "ma_voucher": "KS112_RESORT15",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "15.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "112"
+  },
+  {
+    "id_khuyenmai": "186",
+    "ma_voucher": "KS112_VIP250K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "250000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "112"
+  },
+  {
+    "id_khuyenmai": "187",
+    "ma_voucher": "KS123_MINI50K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "50000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "123"
+  },
+  {
+    "id_khuyenmai": "188",
+    "ma_voucher": "KS134_HOME80K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "80000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "134"
+  },
+  {
+    "id_khuyenmai": "189",
+    "ma_voucher": "KS113_VILLA12",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "12.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "113"
+  },
+  {
+    "id_khuyenmai": "190",
+    "ma_voucher": "KS113_VILLA200K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "200000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "113"
+  },
+  {
+    "id_khuyenmai": "191",
+    "ma_voucher": "KS124_RESORT15",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "15.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "124"
+  },
+  {
+    "id_khuyenmai": "192",
+    "ma_voucher": "KS114_BTQ10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "114"
+  },
+  {
+    "id_khuyenmai": "193",
+    "ma_voucher": "KS114_CHILL100K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "100000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "114"
+  },
+  {
+    "id_khuyenmai": "194",
+    "ma_voucher": "KS125_VILLA12",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "12.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "125"
+  },
+  {
+    "id_khuyenmai": "195",
+    "ma_voucher": "KS115_STAY10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "115"
+  },
+  {
+    "id_khuyenmai": "196",
+    "ma_voucher": "KS115_DEAL120K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "120000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "115"
+  },
+  {
+    "id_khuyenmai": "197",
+    "ma_voucher": "KS126_BTQ10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "126"
+  },
+  {
+    "id_khuyenmai": "198",
+    "ma_voucher": "KS116_HOME80K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "80000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "116"
+  },
+  {
+    "id_khuyenmai": "199",
+    "ma_voucher": "KS116_HOME10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "116"
+  },
+  {
+    "id_khuyenmai": "200",
+    "ma_voucher": "KS127_STAY10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "127"
+  },
+  {
+    "id_khuyenmai": "201",
+    "ma_voucher": "KS117_MINI50K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "50000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "117"
+  },
+  {
+    "id_khuyenmai": "202",
+    "ma_voucher": "KS117_MINI10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "117"
+  },
+  {
+    "id_khuyenmai": "203",
+    "ma_voucher": "KS128_HOME80K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "80000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "128"
+  },
+  {
+    "id_khuyenmai": "204",
+    "ma_voucher": "KS118_RESORT15",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "15.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "118"
+  },
+  {
+    "id_khuyenmai": "205",
+    "ma_voucher": "KS118_VIP250K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "250000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "118"
+  },
+  {
+    "id_khuyenmai": "206",
+    "ma_voucher": "KS129_MINI50K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "50000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "129"
+  },
+  {
+    "id_khuyenmai": "207",
+    "ma_voucher": "KS119_VILLA12",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "12.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "119"
+  },
+  {
+    "id_khuyenmai": "208",
+    "ma_voucher": "KS119_VILLA200K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "200000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "119"
+  },
+  {
+    "id_khuyenmai": "209",
+    "ma_voucher": "KS130_RESORT15",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "15.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "130"
+  },
+  {
+    "id_khuyenmai": "210",
+    "ma_voucher": "KS120_BTQ10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "120"
+  },
+  {
+    "id_khuyenmai": "211",
+    "ma_voucher": "KS120_CHILL100K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "100000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "120"
+  },
+  {
+    "id_khuyenmai": "212",
+    "ma_voucher": "KS131_VILLA12",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "12.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "131"
+  },
+  {
+    "id_khuyenmai": "213",
+    "ma_voucher": "KS121_STAY10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "121"
+  },
+  {
+    "id_khuyenmai": "214",
+    "ma_voucher": "KS121_DEAL120K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "120000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "121"
+  },
+  {
+    "id_khuyenmai": "215",
+    "ma_voucher": "KS132_BTQ10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "132"
+  },
+  {
+    "id_khuyenmai": "216",
+    "ma_voucher": "KS122_HOME80K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "80000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "122"
+  },
+  {
+    "id_khuyenmai": "217",
+    "ma_voucher": "KS122_HOME10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "122"
+  },
+  {
+    "id_khuyenmai": "218",
+    "ma_voucher": "KS133_STAY10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "133"
+  },
+  {
+    "id_khuyenmai": "219",
+    "ma_voucher": "KS135_RESORT15",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "15.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "135"
+  },
+  {
+    "id_khuyenmai": "220",
+    "ma_voucher": "KS135_VIP250K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "250000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "135"
+  },
+  {
+    "id_khuyenmai": "221",
+    "ma_voucher": "KS146_MINI50K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "50000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "146"
+  },
+  {
+    "id_khuyenmai": "222",
+    "ma_voucher": "KS157_HOME80K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "80000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "157"
+  },
+  {
+    "id_khuyenmai": "223",
+    "ma_voucher": "KS136_VILLA12",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "12.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "136"
+  },
+  {
+    "id_khuyenmai": "224",
+    "ma_voucher": "KS136_VILLA200K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "200000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "136"
+  },
+  {
+    "id_khuyenmai": "225",
+    "ma_voucher": "KS147_RESORT15",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "15.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "147"
+  },
+  {
+    "id_khuyenmai": "226",
+    "ma_voucher": "KS137_BTQ10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "137"
+  },
+  {
+    "id_khuyenmai": "227",
+    "ma_voucher": "KS137_CHILL100K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "100000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "137"
+  },
+  {
+    "id_khuyenmai": "228",
+    "ma_voucher": "KS148_VILLA12",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "12.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "148"
+  },
+  {
+    "id_khuyenmai": "229",
+    "ma_voucher": "KS138_STAY10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "138"
+  },
+  {
+    "id_khuyenmai": "230",
+    "ma_voucher": "KS138_DEAL120K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "120000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "138"
+  },
+  {
+    "id_khuyenmai": "231",
+    "ma_voucher": "KS149_BTQ10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "149"
+  },
+  {
+    "id_khuyenmai": "232",
+    "ma_voucher": "KS139_HOME80K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "80000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "139"
+  },
+  {
+    "id_khuyenmai": "233",
+    "ma_voucher": "KS139_HOME10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "139"
+  },
+  {
+    "id_khuyenmai": "234",
+    "ma_voucher": "KS150_STAY10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "150"
+  },
+  {
+    "id_khuyenmai": "235",
+    "ma_voucher": "KS140_MINI50K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "50000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "140"
+  },
+  {
+    "id_khuyenmai": "236",
+    "ma_voucher": "KS140_MINI10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "140"
+  },
+  {
+    "id_khuyenmai": "237",
+    "ma_voucher": "KS151_HOME80K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "80000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "151"
+  },
+  {
+    "id_khuyenmai": "238",
+    "ma_voucher": "KS141_RESORT15",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "15.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "141"
+  },
+  {
+    "id_khuyenmai": "239",
+    "ma_voucher": "KS141_VIP250K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "250000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "141"
+  },
+  {
+    "id_khuyenmai": "240",
+    "ma_voucher": "KS152_MINI50K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "50000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "152"
+  },
+  {
+    "id_khuyenmai": "241",
+    "ma_voucher": "KS142_VILLA12",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "12.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "142"
+  },
+  {
+    "id_khuyenmai": "242",
+    "ma_voucher": "KS142_VILLA200K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "200000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "142"
+  },
+  {
+    "id_khuyenmai": "243",
+    "ma_voucher": "KS153_RESORT15",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "15.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "153"
+  },
+  {
+    "id_khuyenmai": "244",
+    "ma_voucher": "KS143_BTQ10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "143"
+  },
+  {
+    "id_khuyenmai": "245",
+    "ma_voucher": "KS143_CHILL100K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "100000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "143"
+  },
+  {
+    "id_khuyenmai": "246",
+    "ma_voucher": "KS154_VILLA12",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "12.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "154"
+  },
+  {
+    "id_khuyenmai": "247",
+    "ma_voucher": "KS144_STAY10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "144"
+  },
+  {
+    "id_khuyenmai": "248",
+    "ma_voucher": "KS144_DEAL120K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "120000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "144"
+  },
+  {
+    "id_khuyenmai": "249",
+    "ma_voucher": "KS155_BTQ10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "155"
+  },
+  {
+    "id_khuyenmai": "250",
+    "ma_voucher": "KS145_HOME80K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "80000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "145"
+  },
+  {
+    "id_khuyenmai": "251",
+    "ma_voucher": "KS145_HOME10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "145"
+  },
+  {
+    "id_khuyenmai": "252",
+    "ma_voucher": "KS156_STAY10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "156"
+  },
+  {
+    "id_khuyenmai": "253",
+    "ma_voucher": "KS158_RESORT15",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "15.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "158"
+  },
+  {
+    "id_khuyenmai": "254",
+    "ma_voucher": "KS158_VIP250K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "250000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "158"
+  },
+  {
+    "id_khuyenmai": "255",
+    "ma_voucher": "KS169_MINI50K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "50000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "169"
+  },
+  {
+    "id_khuyenmai": "256",
+    "ma_voucher": "KS180_HOME80K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "80000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "180"
+  },
+  {
+    "id_khuyenmai": "257",
+    "ma_voucher": "KS159_VILLA12",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "12.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "159"
+  },
+  {
+    "id_khuyenmai": "258",
+    "ma_voucher": "KS159_VILLA200K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "200000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "159"
+  },
+  {
+    "id_khuyenmai": "259",
+    "ma_voucher": "KS170_RESORT15",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "15.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "170"
+  },
+  {
+    "id_khuyenmai": "260",
+    "ma_voucher": "KS160_BTQ10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "160"
+  },
+  {
+    "id_khuyenmai": "261",
+    "ma_voucher": "KS160_CHILL100K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "100000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "160"
+  },
+  {
+    "id_khuyenmai": "262",
+    "ma_voucher": "KS171_VILLA12",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "12.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "171"
+  },
+  {
+    "id_khuyenmai": "263",
+    "ma_voucher": "KS161_STAY10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "161"
+  },
+  {
+    "id_khuyenmai": "264",
+    "ma_voucher": "KS161_DEAL120K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "120000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "161"
+  },
+  {
+    "id_khuyenmai": "265",
+    "ma_voucher": "KS172_BTQ10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "172"
+  },
+  {
+    "id_khuyenmai": "266",
+    "ma_voucher": "KS162_HOME80K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "80000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "162"
+  },
+  {
+    "id_khuyenmai": "267",
+    "ma_voucher": "KS162_HOME10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "162"
+  },
+  {
+    "id_khuyenmai": "268",
+    "ma_voucher": "KS173_STAY10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "173"
+  },
+  {
+    "id_khuyenmai": "269",
+    "ma_voucher": "KS163_MINI50K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "50000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "163"
+  },
+  {
+    "id_khuyenmai": "270",
+    "ma_voucher": "KS163_MINI10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "163"
+  },
+  {
+    "id_khuyenmai": "271",
+    "ma_voucher": "KS174_HOME80K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "80000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "174"
+  },
+  {
+    "id_khuyenmai": "272",
+    "ma_voucher": "KS164_RESORT15",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "15.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "164"
+  },
+  {
+    "id_khuyenmai": "273",
+    "ma_voucher": "KS164_VIP250K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "250000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "164"
+  },
+  {
+    "id_khuyenmai": "274",
+    "ma_voucher": "KS175_MINI50K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "50000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "175"
+  },
+  {
+    "id_khuyenmai": "275",
+    "ma_voucher": "KS165_VILLA12",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "12.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "165"
+  },
+  {
+    "id_khuyenmai": "276",
+    "ma_voucher": "KS165_VILLA200K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "200000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "165"
+  },
+  {
+    "id_khuyenmai": "277",
+    "ma_voucher": "KS176_RESORT15",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "15.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "176"
+  },
+  {
+    "id_khuyenmai": "278",
+    "ma_voucher": "KS166_BTQ10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "166"
+  },
+  {
+    "id_khuyenmai": "279",
+    "ma_voucher": "KS166_CHILL100K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "100000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "166"
+  },
+  {
+    "id_khuyenmai": "280",
+    "ma_voucher": "KS177_VILLA12",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "12.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "177"
+  },
+  {
+    "id_khuyenmai": "281",
+    "ma_voucher": "KS167_STAY10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "167"
+  },
+  {
+    "id_khuyenmai": "282",
+    "ma_voucher": "KS167_DEAL120K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "120000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "167"
+  },
+  {
+    "id_khuyenmai": "283",
+    "ma_voucher": "KS178_BTQ10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "178"
+  },
+  {
+    "id_khuyenmai": "284",
+    "ma_voucher": "KS168_HOME80K",
+    "loai_giamgia": "SO_TIEN",
+    "gia_tri_giam": "80000.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "168"
+  },
+  {
+    "id_khuyenmai": "285",
+    "ma_voucher": "KS168_HOME10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "168"
+  },
+  {
+    "id_khuyenmai": "286",
+    "ma_voucher": "KS179_STAY10",
+    "loai_giamgia": "PHAN_TRAM",
+    "gia_tri_giam": "10.00",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "id_khachsan": "179"
   }
 ]

@@ -133,5 +133,662 @@
     "so_tai_khoan": "0071001100011 - Techcombank",
     "ty_le_chiet_khau": "12.00",
     "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "19",
+    "id_nguoidung": "38",
+    "ten_doanh_nghiep": "My Khe Coastal Hospitality",
+    "ma_so_thue": "0402100001",
+    "so_tai_khoan": "VCB - 0041000112233",
+    "ty_le_chiet_khau": "10.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "20",
+    "id_nguoidung": "39",
+    "ten_doanh_nghiep": "Han River Boutique Group",
+    "ma_so_thue": "0402100002",
+    "so_tai_khoan": "TCB - 1903456789012",
+    "ty_le_chiet_khau": "11.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "21",
+    "id_nguoidung": "40",
+    "ten_doanh_nghiep": "Sơn Trà Retreat Stays",
+    "ma_so_thue": "0402100003",
+    "so_tai_khoan": "MB - 090123456789",
+    "ty_le_chiet_khau": "10.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "22",
+    "id_nguoidung": "41",
+    "ten_doanh_nghiep": "Thăng Long Heritage Hotels",
+    "ma_so_thue": "0108200001",
+    "so_tai_khoan": "BIDV - 2151000123456",
+    "ty_le_chiet_khau": "10.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "23",
+    "id_nguoidung": "42",
+    "ten_doanh_nghiep": "Westlake Luxury Living",
+    "ma_so_thue": "0108200002",
+    "so_tai_khoan": "VCB - 0011000998877",
+    "ty_le_chiet_khau": "12.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "24",
+    "id_nguoidung": "43",
+    "ten_doanh_nghiep": "Capital Urban Stays",
+    "ma_so_thue": "0108200003",
+    "so_tai_khoan": "ACB - 8899776655",
+    "ty_le_chiet_khau": "10.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "25",
+    "id_nguoidung": "44",
+    "ten_doanh_nghiep": "Dalat Pine & Mist Hospitality",
+    "ma_so_thue": "5802300001",
+    "so_tai_khoan": "VCB - 0561000223344",
+    "ty_le_chiet_khau": "11.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "26",
+    "id_nguoidung": "45",
+    "ten_doanh_nghiep": "Hồ Tuyền Lâm Resort Group",
+    "ma_so_thue": "5802300002",
+    "so_tai_khoan": "TCB - 1908889990011",
+    "ty_le_chiet_khau": "12.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "27",
+    "id_nguoidung": "46",
+    "ten_doanh_nghiep": "Xứ Sương Mù Homestay Co.",
+    "ma_so_thue": "5802300003",
+    "so_tai_khoan": "VPB - 202611223344",
+    "ty_le_chiet_khau": "10.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "28",
+    "id_nguoidung": "47",
+    "ten_doanh_nghiep": "Nha Trang Bay Hospitality",
+    "ma_so_thue": "4202400001",
+    "so_tai_khoan": "VCB - 0061000334455",
+    "ty_le_chiet_khau": "11.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "29",
+    "id_nguoidung": "48",
+    "ten_doanh_nghiep": "Hòn Chồng Ocean Stays",
+    "ma_so_thue": "4202400002",
+    "so_tai_khoan": "MB - 091234567890",
+    "ty_le_chiet_khau": "10.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "30",
+    "id_nguoidung": "49",
+    "ten_doanh_nghiep": "Bãi Dài Resort Holdings",
+    "ma_so_thue": "4202400003",
+    "so_tai_khoan": "BIDV - 6011000556677",
+    "ty_le_chiet_khau": "12.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "31",
+    "id_nguoidung": "50",
+    "ten_doanh_nghiep": "Pearl Island Resorts",
+    "ma_so_thue": "1702500001",
+    "so_tai_khoan": "VCB - 0091000778899",
+    "ty_le_chiet_khau": "12.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "32",
+    "id_nguoidung": "51",
+    "ten_doanh_nghiep": "Sunset Town Hospitality",
+    "ma_so_thue": "1702500002",
+    "so_tai_khoan": "TCB - 1907776665544",
+    "ty_le_chiet_khau": "11.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "33",
+    "id_nguoidung": "52",
+    "ten_doanh_nghiep": "Ông Lang Eco Villas",
+    "ma_so_thue": "1702500003",
+    "so_tai_khoan": "ACB - 6677889900",
+    "ty_le_chiet_khau": "10.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "34",
+    "id_nguoidung": "53",
+    "ten_doanh_nghiep": "Ben Thanh Urban Stays & Resorts",
+    "ma_so_thue": "0318200001",
+    "so_tai_khoan": "TCB - 190001000001",
+    "ty_le_chiet_khau": "11.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "35",
+    "id_nguoidung": "54",
+    "ten_doanh_nghiep": "Thao Dien Silk Boutique Holdings",
+    "ma_so_thue": "0318200002",
+    "so_tai_khoan": "MB - 190001000002",
+    "ty_le_chiet_khau": "12.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "36",
+    "id_nguoidung": "55",
+    "ten_doanh_nghiep": "Pearl District Travel Living",
+    "ma_so_thue": "0318200003",
+    "so_tai_khoan": "BIDV - 190001000003",
+    "ty_le_chiet_khau": "10.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "37",
+    "id_nguoidung": "56",
+    "ten_doanh_nghiep": "Sơn Trà Bay Boutique Holdings",
+    "ma_so_thue": "0403200101",
+    "so_tai_khoan": "MB - 190002000001",
+    "ty_le_chiet_khau": "11.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "38",
+    "id_nguoidung": "57",
+    "ten_doanh_nghiep": "Cầu Rồng Vista Travel Living",
+    "ma_so_thue": "0403200102",
+    "so_tai_khoan": "BIDV - 190002000002",
+    "ty_le_chiet_khau": "12.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "39",
+    "id_nguoidung": "58",
+    "ten_doanh_nghiep": "Bạch Đằng Pearl Hotel Management",
+    "ma_so_thue": "0403200103",
+    "so_tai_khoan": "ACB - 190002000003",
+    "ty_le_chiet_khau": "10.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "40",
+    "id_nguoidung": "59",
+    "ten_doanh_nghiep": "Non Nước Breeze Retreat Co.",
+    "ma_so_thue": "0403200104",
+    "so_tai_khoan": "VPB - 190002000004",
+    "ty_le_chiet_khau": "11.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "41",
+    "id_nguoidung": "60",
+    "ten_doanh_nghiep": "Hàn River Crown Hospitality Group",
+    "ma_so_thue": "0403200105",
+    "so_tai_khoan": "VCB - 190002000005",
+    "ty_le_chiet_khau": "12.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "42",
+    "id_nguoidung": "61",
+    "ten_doanh_nghiep": "Đà Nẵng Marina Stays & Resorts",
+    "ma_so_thue": "0403200106",
+    "so_tai_khoan": "TCB - 190002000006",
+    "ty_le_chiet_khau": "10.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "43",
+    "id_nguoidung": "62",
+    "ten_doanh_nghiep": "Biển Đông Azure Boutique Holdings",
+    "ma_so_thue": "0403200107",
+    "so_tai_khoan": "MB - 190002000007",
+    "ty_le_chiet_khau": "11.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "44",
+    "id_nguoidung": "63",
+    "ten_doanh_nghiep": "Golden Sand Travel Living",
+    "ma_so_thue": "0403200108",
+    "so_tai_khoan": "BIDV - 190002000008",
+    "ty_le_chiet_khau": "12.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "45",
+    "id_nguoidung": "64",
+    "ten_doanh_nghiep": "Linh Ứng Retreat Hotel Management",
+    "ma_so_thue": "0403200109",
+    "so_tai_khoan": "ACB - 190002000009",
+    "ty_le_chiet_khau": "10.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "46",
+    "id_nguoidung": "65",
+    "ten_doanh_nghiep": "Phước Mỹ Ocean Retreat Co.",
+    "ma_so_thue": "0403200110",
+    "so_tai_khoan": "VPB - 190002000010",
+    "ty_le_chiet_khau": "11.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "47",
+    "id_nguoidung": "66",
+    "ten_doanh_nghiep": "An Thượng Chill Hospitality Group",
+    "ma_so_thue": "0403200111",
+    "so_tai_khoan": "VCB - 190002000011",
+    "ty_le_chiet_khau": "12.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "48",
+    "id_nguoidung": "67",
+    "ten_doanh_nghiep": "Thăng Long Crown Travel Living",
+    "ma_so_thue": "0109200201",
+    "so_tai_khoan": "BIDV - 190003000001",
+    "ty_le_chiet_khau": "11.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "49",
+    "id_nguoidung": "68",
+    "ten_doanh_nghiep": "Phố Cổ Lotus Hotel Management",
+    "ma_so_thue": "0109200202",
+    "so_tai_khoan": "ACB - 190003000002",
+    "ty_le_chiet_khau": "12.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "50",
+    "id_nguoidung": "69",
+    "ten_doanh_nghiep": "Tây Hồ Breeze Retreat Co.",
+    "ma_so_thue": "0109200203",
+    "so_tai_khoan": "VPB - 190003000003",
+    "ty_le_chiet_khau": "10.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "51",
+    "id_nguoidung": "70",
+    "ten_doanh_nghiep": "Tràng An Heritage Hospitality Group",
+    "ma_so_thue": "0109200204",
+    "so_tai_khoan": "VCB - 190003000004",
+    "ty_le_chiet_khau": "11.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "52",
+    "id_nguoidung": "71",
+    "ten_doanh_nghiep": "Hoàn Kiếm Pearl Stays & Resorts",
+    "ma_so_thue": "0109200205",
+    "so_tai_khoan": "TCB - 190003000005",
+    "ty_le_chiet_khau": "12.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "53",
+    "id_nguoidung": "72",
+    "ten_doanh_nghiep": "Ba Đình Imperial Boutique Holdings",
+    "ma_so_thue": "0109200206",
+    "so_tai_khoan": "MB - 190003000006",
+    "ty_le_chiet_khau": "10.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "54",
+    "id_nguoidung": "73",
+    "ten_doanh_nghiep": "Kinh Kỳ Boutique Travel Living",
+    "ma_so_thue": "0109200207",
+    "so_tai_khoan": "BIDV - 190003000007",
+    "ty_le_chiet_khau": "11.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "55",
+    "id_nguoidung": "74",
+    "ten_doanh_nghiep": "Hàng Đào Classic Hotel Management",
+    "ma_so_thue": "0109200208",
+    "so_tai_khoan": "ACB - 190003000008",
+    "ty_le_chiet_khau": "12.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "56",
+    "id_nguoidung": "75",
+    "ten_doanh_nghiep": "Xuân Diệu Lake Retreat Co.",
+    "ma_so_thue": "0109200209",
+    "so_tai_khoan": "VPB - 190003000009",
+    "ty_le_chiet_khau": "10.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "57",
+    "id_nguoidung": "76",
+    "ten_doanh_nghiep": "Lý Thường Kiệt Grand Hospitality Group",
+    "ma_so_thue": "0109200210",
+    "so_tai_khoan": "VCB - 190003000010",
+    "ty_le_chiet_khau": "11.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "58",
+    "id_nguoidung": "77",
+    "ten_doanh_nghiep": "Cầu Giấy Executive Stays & Resorts",
+    "ma_so_thue": "0109200211",
+    "so_tai_khoan": "TCB - 190003000011",
+    "ty_le_chiet_khau": "12.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "59",
+    "id_nguoidung": "78",
+    "ten_doanh_nghiep": "Hồ Xuân Hương View Hotel Management",
+    "ma_so_thue": "5803200301",
+    "so_tai_khoan": "ACB - 190004000001",
+    "ty_le_chiet_khau": "11.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "60",
+    "id_nguoidung": "79",
+    "ten_doanh_nghiep": "Tuyền Lâm Cedar Retreat Co.",
+    "ma_so_thue": "5803200302",
+    "so_tai_khoan": "VPB - 190004000002",
+    "ty_le_chiet_khau": "12.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "61",
+    "id_nguoidung": "80",
+    "ten_doanh_nghiep": "Đồi Cỏ Hồng Hospitality Group",
+    "ma_so_thue": "5803200303",
+    "so_tai_khoan": "VCB - 190004000003",
+    "ty_le_chiet_khau": "10.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "62",
+    "id_nguoidung": "81",
+    "ten_doanh_nghiep": "Thung Lũng Hoa Stays & Resorts",
+    "ma_so_thue": "5803200304",
+    "so_tai_khoan": "TCB - 190004000004",
+    "ty_le_chiet_khau": "11.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "63",
+    "id_nguoidung": "82",
+    "ten_doanh_nghiep": "Sương Mù Valley Boutique Holdings",
+    "ma_so_thue": "5803200305",
+    "so_tai_khoan": "MB - 190004000005",
+    "ty_le_chiet_khau": "12.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "64",
+    "id_nguoidung": "83",
+    "ten_doanh_nghiep": "Cẩm Tú Cầu Travel Living",
+    "ma_so_thue": "5803200306",
+    "so_tai_khoan": "BIDV - 190004000006",
+    "ty_le_chiet_khau": "10.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "65",
+    "id_nguoidung": "84",
+    "ten_doanh_nghiep": "Mimosa Hillside Hotel Management",
+    "ma_so_thue": "5803200307",
+    "so_tai_khoan": "ACB - 190004000007",
+    "ty_le_chiet_khau": "11.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "66",
+    "id_nguoidung": "85",
+    "ten_doanh_nghiep": "Langbiang Cloud Retreat Co.",
+    "ma_so_thue": "5803200308",
+    "so_tai_khoan": "VPB - 190004000008",
+    "ty_le_chiet_khau": "12.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "67",
+    "id_nguoidung": "86",
+    "ten_doanh_nghiep": "Dã Quỳ Garden Hospitality Group",
+    "ma_so_thue": "5803200309",
+    "so_tai_khoan": "VCB - 190004000009",
+    "ty_le_chiet_khau": "10.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "68",
+    "id_nguoidung": "87",
+    "ten_doanh_nghiep": "Biệt Thự Pháp Cổ Stays & Resorts",
+    "ma_so_thue": "5803200310",
+    "so_tai_khoan": "TCB - 190004000010",
+    "ty_le_chiet_khau": "11.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "69",
+    "id_nguoidung": "88",
+    "ten_doanh_nghiep": "Thông Reo Retreat Boutique Holdings",
+    "ma_so_thue": "5803200311",
+    "so_tai_khoan": "MB - 190004000011",
+    "ty_le_chiet_khau": "12.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "70",
+    "id_nguoidung": "89",
+    "ten_doanh_nghiep": "Trần Phú Marina Retreat Co.",
+    "ma_so_thue": "4203200401",
+    "so_tai_khoan": "VPB - 190005000001",
+    "ty_le_chiet_khau": "11.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "71",
+    "id_nguoidung": "90",
+    "ten_doanh_nghiep": "Hòn Chồng Pearl Hospitality Group",
+    "ma_so_thue": "4203200402",
+    "so_tai_khoan": "VCB - 190005000002",
+    "ty_le_chiet_khau": "12.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "72",
+    "id_nguoidung": "91",
+    "ten_doanh_nghiep": "Bãi Dài Crystal Stays & Resorts",
+    "ma_so_thue": "4203200403",
+    "so_tai_khoan": "TCB - 190005000003",
+    "ty_le_chiet_khau": "10.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "73",
+    "id_nguoidung": "92",
+    "ten_doanh_nghiep": "Cam Ranh Azure Boutique Holdings",
+    "ma_so_thue": "4203200404",
+    "so_tai_khoan": "MB - 190005000004",
+    "ty_le_chiet_khau": "11.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "74",
+    "id_nguoidung": "93",
+    "ten_doanh_nghiep": "Hòn Tre Horizon Travel Living",
+    "ma_so_thue": "4203200405",
+    "so_tai_khoan": "BIDV - 190005000005",
+    "ty_le_chiet_khau": "12.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "75",
+    "id_nguoidung": "94",
+    "ten_doanh_nghiep": "Nha Trang Coral Hotel Management",
+    "ma_so_thue": "4203200406",
+    "so_tai_khoan": "ACB - 190005000006",
+    "ty_le_chiet_khau": "10.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "76",
+    "id_nguoidung": "95",
+    "ten_doanh_nghiep": "Biển Nhớ Boutique Retreat Co.",
+    "ma_so_thue": "4203200407",
+    "so_tai_khoan": "VPB - 190005000007",
+    "ty_le_chiet_khau": "11.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "77",
+    "id_nguoidung": "96",
+    "ten_doanh_nghiep": "Tháp Bà Sunset Hospitality Group",
+    "ma_so_thue": "4203200408",
+    "so_tai_khoan": "VCB - 190005000008",
+    "ty_le_chiet_khau": "12.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "78",
+    "id_nguoidung": "97",
+    "ten_doanh_nghiep": "An Viên Bay Stays & Resorts",
+    "ma_so_thue": "4203200409",
+    "so_tai_khoan": "TCB - 190005000009",
+    "ty_le_chiet_khau": "10.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "79",
+    "id_nguoidung": "98",
+    "ten_doanh_nghiep": "Đảo Yến Retreat Boutique Holdings",
+    "ma_so_thue": "4203200410",
+    "so_tai_khoan": "MB - 190005000010",
+    "ty_le_chiet_khau": "11.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "80",
+    "id_nguoidung": "99",
+    "ten_doanh_nghiep": "Phạm Văn Đồng Sea Travel Living",
+    "ma_so_thue": "4203200411",
+    "so_tai_khoan": "BIDV - 190005000011",
+    "ty_le_chiet_khau": "12.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "81",
+    "id_nguoidung": "100",
+    "ten_doanh_nghiep": "Bãi Trường Sunset Hospitality Group",
+    "ma_so_thue": "1703200501",
+    "so_tai_khoan": "VCB - 190006000001",
+    "ty_le_chiet_khau": "11.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "82",
+    "id_nguoidung": "101",
+    "ten_doanh_nghiep": "Bãi Sao Crystal Stays & Resorts",
+    "ma_so_thue": "1703200502",
+    "so_tai_khoan": "TCB - 190006000002",
+    "ty_le_chiet_khau": "12.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "83",
+    "id_nguoidung": "102",
+    "ten_doanh_nghiep": "Bãi Khem Emerald Boutique Holdings",
+    "ma_so_thue": "1703200503",
+    "so_tai_khoan": "MB - 190006000003",
+    "ty_le_chiet_khau": "10.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "84",
+    "id_nguoidung": "103",
+    "ten_doanh_nghiep": "Ông Lang Coconut Travel Living",
+    "ma_so_thue": "1703200504",
+    "so_tai_khoan": "BIDV - 190006000004",
+    "ty_le_chiet_khau": "11.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "85",
+    "id_nguoidung": "104",
+    "ten_doanh_nghiep": "Hoàng Hôn An Thới Hotel Management",
+    "ma_so_thue": "1703200505",
+    "so_tai_khoan": "ACB - 190006000005",
+    "ty_le_chiet_khau": "12.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "86",
+    "id_nguoidung": "105",
+    "ten_doanh_nghiep": "Dương Đông Marina Retreat Co.",
+    "ma_so_thue": "1703200506",
+    "so_tai_khoan": "VPB - 190006000006",
+    "ty_le_chiet_khau": "10.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "87",
+    "id_nguoidung": "106",
+    "ten_doanh_nghiep": "Gành Dầu Wild Hospitality Group",
+    "ma_so_thue": "1703200507",
+    "so_tai_khoan": "VCB - 190006000007",
+    "ty_le_chiet_khau": "11.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "88",
+    "id_nguoidung": "107",
+    "ten_doanh_nghiep": "Hòn Thơm Vista Stays & Resorts",
+    "ma_so_thue": "1703200508",
+    "so_tai_khoan": "TCB - 190006000008",
+    "ty_le_chiet_khau": "12.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "89",
+    "id_nguoidung": "108",
+    "ten_doanh_nghiep": "Cửa Cạn Lagoon Boutique Holdings",
+    "ma_so_thue": "1703200509",
+    "so_tai_khoan": "MB - 190006000009",
+    "ty_le_chiet_khau": "10.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "90",
+    "id_nguoidung": "109",
+    "ten_doanh_nghiep": "Rạch Vẹm Starfish Travel Living",
+    "ma_so_thue": "1703200510",
+    "so_tai_khoan": "BIDV - 190006000010",
+    "ty_le_chiet_khau": "11.00",
+    "trang_thai_duyet": "DA_DUYET"
+  },
+  {
+    "id_ncc": "91",
+    "id_nguoidung": "110",
+    "ten_doanh_nghiep": "Bãi Dài Lagoon Hotel Management",
+    "ma_so_thue": "1703200511",
+    "so_tai_khoan": "ACB - 190006000011",
+    "ty_le_chiet_khau": "12.00",
+    "trang_thai_duyet": "DA_DUYET"
   }
 ]

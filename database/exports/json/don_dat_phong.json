@@ -88,5 +88,20 @@
     "gio_nhan_phong": "16:00",
     "gio_tra_phong": "18:00",
     "so_gio": 2
+  },
+  {
+    "id_dondat": "7",
+    "id_nguoidung": "37",
+    "id_khachsan": "12",
+    "id_khuyenmai": null,
+    "ngay_nhan_phong": "2026-12-08T17:00:00.000Z",
+    "ngay_tra_phong": "2026-12-08T17:00:00.000Z",
+    "tong_tien": "420000.00",
+    "phi_hoa_hong": "46200.00",
+    "trang_thai_don": "DA_XAC_NHAN",
+    "loai_dat_phong": "THEO_GIO",
+    "gio_nhan_phong": "14:30",
+    "gio_tra_phong": "16:30",
+    "so_gio": 2
   }
 ]

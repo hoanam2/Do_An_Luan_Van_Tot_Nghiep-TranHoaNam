@@ -22,5 +22,77 @@
     "ngay_ketthuc": "2027-03-21T06:05:43.022Z",
     "trang_thai": "DANG_DIEN_RA",
     "ngay_tao": "2026-11-21T06:05:43.022Z"
+  },
+  {
+    "id_sukien": "3",
+    "tieu_de": "Lễ Hội Săn Mây Đà Lạt – Giảm Ngay 120K",
+    "mo_ta": "Ưu đãi dành riêng cho các tín đồ du lịch thành phố ngàn hoa đặt phòng homestay, villa và boutique hotel trên StayWithUs.",
+    "doi_tuong": "KHÁCH DU LỊCH ĐÀ LẠT",
+    "dac_quyen": "Giảm 120.000đ + Miễn phí check-in sớm tùy tình trạng phòng",
+    "ma_voucher_kem": "DALAT120K",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "trang_thai": "DANG_DIEN_RA",
+    "ngay_tao": "2026-12-13T11:43:46.533Z"
+  },
+  {
+    "id_sukien": "4",
+    "tieu_de": "Tuần Lễ Đặt Phòng Theo Giờ Linh Hoạt",
+    "mo_ta": "Nghỉ ngơi thư giãn ngắn hạn trong khung 09:00 – 22:00 với mức giá tiết kiệm tối đa tại hàng trăm khách sạn trung tâm.",
+    "doi_tuong": "ĐẶT PHÒNG THEO GIỜ",
+    "dac_quyen": "Giảm trực tiếp 30.000đ – 50.000đ cho đơn từ 2 giờ trở lên",
+    "ma_voucher_kem": "HOURLY30K",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "trang_thai": "DANG_DIEN_RA",
+    "ngay_tao": "2026-12-13T11:43:46.536Z"
+  },
+  {
+    "id_sukien": "5",
+    "tieu_de": "Siêu Hội Biển Đảo Đà Nẵng – Nha Trang – Phú Quốc",
+    "mo_ta": "Trải nghiệm resort 4–5 sao sát biển có hồ bơi vô cực và buffet sáng với mức ưu đãi lớn nhất mùa lễ hội.",
+    "doi_tuong": "NGHỈ DƯỠNG BIỂN",
+    "dac_quyen": "Giảm đến 250.000đ + Nâng hạng phòng hướng biển (tùy đối tác)",
+    "ma_voucher_kem": "PHUQUOC250K",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "trang_thai": "DANG_DIEN_RA",
+    "ngay_tao": "2026-12-13T11:43:46.538Z"
+  },
+  {
+    "id_sukien": "6",
+    "tieu_de": "Đặc Quyền Doanh Nhân & Công Tác Trung Tâm",
+    "mo_ta": "Dành cho khách hàng đặt phòng công tác tại Quận 1 TP.HCM và Hoàn Kiếm Hà Nội với đầy đủ xuất hóa đơn VAT điện tử.",
+    "doi_tuong": "DOANH NHÂN & CÔNG TÁC",
+    "dac_quyen": "Giảm ngay 100.000đ + Hỗ trợ xuất hóa đơn VAT tự động 1-1",
+    "ma_voucher_kem": "SAIGON100K",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "trang_thai": "DANG_DIEN_RA",
+    "ngay_tao": "2026-12-13T11:43:46.540Z"
+  },
+  {
+    "id_sukien": "7",
+    "tieu_de": "Combo Gia Đình Hạnh Phúc – Ưu Đãi 250K",
+    "mo_ta": "Áp dụng khi đặt từ 2 phòng hoặc chọn hạng phòng Gia đình / Villa nguyên căn cuối tuần trên toàn hệ thống.",
+    "doi_tuong": "GIA ĐÌNH & NHÓM BẠN",
+    "dac_quyen": "Giảm thẳng 250.000đ + Tặng nước uống chào mừng tại quầy",
+    "ma_voucher_kem": "FAMILY250K",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "trang_thai": "DANG_DIEN_RA",
+    "ngay_tao": "2026-12-13T11:43:46.542Z"
+  },
+  {
+    "id_sukien": "8",
+    "tieu_de": "Mùa Yêu Thương – Deal Cặp Đôi Giảm 12%",
+    "mo_ta": "Không gian riêng tư, lãng mạn tại các khách sạn Boutique & Villa dành cho kỳ nghỉ của hai người.",
+    "doi_tuong": "CẶP ĐÔI LÃNG MẠN",
+    "dac_quyen": "Giảm 12% tổng đơn + Ưu tiên phòng tầng cao view đẹp",
+    "ma_voucher_kem": "COUPLE12",
+    "ngay_batdau": "2025-12-31T17:00:00.000Z",
+    "ngay_ketthuc": "2027-06-30T16:59:59.000Z",
+    "trang_thai": "DANG_DIEN_RA",
+    "ngay_tao": "2026-12-13T11:43:46.544Z"
   }
 ]

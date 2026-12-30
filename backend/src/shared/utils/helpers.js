@@ -1,0 +1,89 @@
+const crypto = require('crypto');
+const slugify = require('slugify');
+const dateTimeUtils = require('./dateTime.util.js');
+const validationUtils = require('./validation.util.js');
+
+const toSlug = (str) =>
+  slugify(String(str || ''), {
+    lower: true,
+    locale: 'vi',
+    strict: true,
+    trim: true,
+  });
+
+const parseNumberArray = (input) => {
+  if (!input) return [];
+  const rawList = Array.isArray(input) ? input : String(input).split(',');
+  return [
+    ...new Set(
+      rawList
+        .map((v) => Number(String(v).trim()))
+        .filter((n) => Number.isInteger(n) && n > 0)
+    ),
+  ];
+};
+
+const getEffectiveHourlyPrice = (roomType) => {
+  const explicit = Number(roomType?.gia_theo_gio);
+  if (Number.isFinite(explicit) && explicit > 0) return explicit;
+  const nightly = Number(roomType?.gia_moi_dem) || 0;
+  return Math.max(50000, Math.round((nightly * 0.25) / 10000) * 10000);
+};
+
+const buildAvailableRoomFilter = (checkInStr, checkOutStr) => ({
+  trang_thai_phong: { notIn: ['BAO_TRI', 'TAM_NGUNG'] },
+  chi_tiet_dat_phong: {
+    none: {
+      don_dat_phong: {
+        trang_thai_don: { notIn: ['DA_HUY', 'TU_CHOI'] },
+        ngay_nhan_phong: { lt: new Date(`${checkOutStr}T00:00:00.000Z`) },
+        ngay_tra_phong: { gt: new Date(`${checkInStr}T00:00:00.000Z`) },
+      },
+    },
+  },
+});
+
+const maskEmail = (email) => {
+  const [local = '', domain = ''] = String(email || '').split('@');
+  if (!domain) return email;
+  const visible = local.slice(0, Math.min(2, local.length));
+  return `${visible}***@${domain}`;
+};
+
+const generateOtpCode = () => String(crypto.randomInt(100000, 1000000));
+
+const generateTransactionCode = (method) => {
+  const prefix = String(method || 'PAY').slice(0, 4).toUpperCase();
+  const rand = crypto.randomBytes(3).toString('hex').toUpperCase();
+  return `${prefix}-${Date.now()}-${rand}`;
+};
+
+const fillTwelveMonths = (byMonthMap) => {
+  const result = [];
+  for (let m = 1; m <= 12; m += 1) {
+    const row = byMonthMap.get(m);
+    const doanhThu = row ? row.doanh_thu : 0;
+    const hoaHong = row ? row.phi_hoa_hong : 0;
+    result.push({
+      thang: m,
+      so_don: row ? row.so_don : 0,
+      doanh_thu: doanhThu,
+      phi_hoa_hong: hoaHong,
+      thuc_nhan_ncc: doanhThu - hoaHong,
+    });
+  }
+  return result;
+};
+
+module.exports = {
+  ...validationUtils,
+  ...dateTimeUtils,
+  toSlug,
+  parseNumberArray,
+  getEffectiveHourlyPrice,
+  buildAvailableRoomFilter,
+  maskEmail,
+  generateOtpCode,
+  generateTransactionCode,
+  fillTwelveMonths,
+};

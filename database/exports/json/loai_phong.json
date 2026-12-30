@@ -568,5 +568,3025 @@
     "dien_tich": 27,
     "mo_ta_lp": "Có máy chiếu HD, ghế sofa lười và ban công nhỏ.",
     "gia_theo_gio": "100000.00"
+  },
+  {
+    "id_loaiphong": "58",
+    "id_khachsan": "30",
+    "ten_loaiphong": "Oceanfront Deluxe Balcony",
+    "suc_chua": 2,
+    "gia_moi_dem": "2150000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Ban công rộng hướng biển Mỹ Khê, bồn tắm nằm cao cấp, Smart TV.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "59",
+    "id_khachsan": "30",
+    "ten_loaiphong": "Family Ocean Suite 2 Phòng Ngủ",
+    "suc_chua": 4,
+    "gia_moi_dem": "3650000.00",
+    "dien_tich": 78,
+    "mo_ta_lp": "Phù hợp gia đình 4 người, phòng khách riêng, view biển toàn cảnh.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "60",
+    "id_khachsan": "31",
+    "ten_loaiphong": "Villa 2 Phòng Ngủ Hồ Bơi Riêng",
+    "suc_chua": 4,
+    "gia_moi_dem": "4200000.00",
+    "dien_tich": 120,
+    "mo_ta_lp": "Hồ bơi riêng, bếp đầy đủ dụng cụ, sân BBQ ngoài trời.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "61",
+    "id_khachsan": "31",
+    "ten_loaiphong": "Villa 3 Phòng Ngủ Sát Biển",
+    "suc_chua": 6,
+    "gia_moi_dem": "5800000.00",
+    "dien_tich": 165,
+    "mo_ta_lp": "Lối đi thẳng ra bãi cát trắng, không gian riêng tư tuyệt đối.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "62",
+    "id_khachsan": "32",
+    "ten_loaiphong": "River View Executive",
+    "suc_chua": 2,
+    "gia_moi_dem": "1250000.00",
+    "dien_tich": 32,
+    "mo_ta_lp": "Cửa kính lớn nhìn thẳng ra sông Hàn và Cầu Rồng, bàn làm việc rộng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "63",
+    "id_khachsan": "32",
+    "ten_loaiphong": "Boutique Corner Suite",
+    "suc_chua": 2,
+    "gia_moi_dem": "1750000.00",
+    "dien_tich": 46,
+    "mo_ta_lp": "Bồn tắm nằm ngắm phố đêm, máy pha cà phê espresso.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "64",
+    "id_khachsan": "33",
+    "ten_loaiphong": "Superior Business Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "890000.00",
+    "dien_tich": 28,
+    "mo_ta_lp": "Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",
+    "gia_theo_gio": "180000.00"
+  },
+  {
+    "id_loaiphong": "65",
+    "id_khachsan": "33",
+    "ten_loaiphong": "Deluxe Twin City View",
+    "suc_chua": 3,
+    "gia_moi_dem": "1180000.00",
+    "dien_tich": 34,
+    "mo_ta_lp": "Hai giường lớn êm ái, view trung tâm thành phố.",
+    "gia_theo_gio": "240000.00"
+  },
+  {
+    "id_loaiphong": "66",
+    "id_khachsan": "34",
+    "ten_loaiphong": "Studio Cine & Ban Công",
+    "suc_chua": 2,
+    "gia_moi_dem": "560000.00",
+    "dien_tich": 26,
+    "mo_ta_lp": "Trang bị máy chiếu Netflix, ban công nắng sáng, bếp nhỏ tiện nghi.",
+    "gia_theo_gio": "130000.00"
+  },
+  {
+    "id_loaiphong": "67",
+    "id_khachsan": "34",
+    "ten_loaiphong": "Loft Căn Hộ 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "850000.00",
+    "dien_tich": 40,
+    "mo_ta_lp": "Thiết kế gác lửng trẻ trung cho nhóm bạn hoặc gia đình nhỏ.",
+    "gia_theo_gio": "190000.00"
+  },
+  {
+    "id_loaiphong": "68",
+    "id_khachsan": "35",
+    "ten_loaiphong": "Standard Transit Room",
+    "suc_chua": 2,
+    "gia_moi_dem": "390000.00",
+    "dien_tich": 20,
+    "mo_ta_lp": "Gọn gàng, máy lạnh mát sâu, phù hợp nghỉ ngắn 2-4 giờ.",
+    "gia_theo_gio": "95000.00"
+  },
+  {
+    "id_loaiphong": "69",
+    "id_khachsan": "35",
+    "ten_loaiphong": "Deluxe Window Couple",
+    "suc_chua": 2,
+    "gia_moi_dem": "520000.00",
+    "dien_tich": 25,
+    "mo_ta_lp": "Cửa sổ lớn thoáng sáng, Smart TV, nước nóng ổn định.",
+    "gia_theo_gio": "120000.00"
+  },
+  {
+    "id_loaiphong": "70",
+    "id_khachsan": "36",
+    "ten_loaiphong": "Grand Lake View Deluxe",
+    "suc_chua": 2,
+    "gia_moi_dem": "2450000.00",
+    "dien_tich": 40,
+    "mo_ta_lp": "View Hồ Tây thoáng đãng, bồn tắm đá cẩm thạch, nội thất tân cổ điển.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "71",
+    "id_khachsan": "36",
+    "ten_loaiphong": "Executive Presidential Suite",
+    "suc_chua": 4,
+    "gia_moi_dem": "4200000.00",
+    "dien_tich": 75,
+    "mo_ta_lp": "Phòng khách riêng sang trọng, quyền lợi Lounge VIP.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "72",
+    "id_khachsan": "37",
+    "ten_loaiphong": "Indochine Deluxe Room",
+    "suc_chua": 2,
+    "gia_moi_dem": "1480000.00",
+    "dien_tich": 28,
+    "mo_ta_lp": "Thiết kế gỗ trầm ấm áp, ban công kiểu Pháp nhìn ra Phố Cổ.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "73",
+    "id_khachsan": "37",
+    "ten_loaiphong": "Hồ Gươm Honeymoon Suite",
+    "suc_chua": 2,
+    "gia_moi_dem": "2100000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Lãng mạn cho cặp đôi, bồn tắm nằm cổ điển và góc trà đạo.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "74",
+    "id_khachsan": "38",
+    "ten_loaiphong": "Executive Business King",
+    "suc_chua": 2,
+    "gia_moi_dem": "1320000.00",
+    "dien_tich": 32,
+    "mo_ta_lp": "Wi-Fi tốc độ cao, bàn làm việc lớn, cách âm chuẩn văn phòng.",
+    "gia_theo_gio": "260000.00"
+  },
+  {
+    "id_loaiphong": "75",
+    "id_khachsan": "38",
+    "ten_loaiphong": "Family Connecting Suite",
+    "suc_chua": 4,
+    "gia_moi_dem": "2150000.00",
+    "dien_tich": 56,
+    "mo_ta_lp": "Phòng thông nhau rộng rãi cho gia đình 4 người.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "76",
+    "id_khachsan": "39",
+    "ten_loaiphong": "Garden Suite Ban Công",
+    "suc_chua": 2,
+    "gia_moi_dem": "1450000.00",
+    "dien_tich": 45,
+    "mo_ta_lp": "Ban công phủ hoa giấy, bồn tắm ngâm thảo mộc, cực kỳ yên tĩnh.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "77",
+    "id_khachsan": "39",
+    "ten_loaiphong": "Nguyên Căn Villa 3 Phòng Ngủ",
+    "suc_chua": 6,
+    "gia_moi_dem": "3900000.00",
+    "dien_tich": 140,
+    "mo_ta_lp": "Sân vườn BBQ riêng, phòng khách rộng cho đại gia đình.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "78",
+    "id_khachsan": "40",
+    "ten_loaiphong": "Cine Studio Máy Chiếu 4K",
+    "suc_chua": 2,
+    "gia_moi_dem": "590000.00",
+    "dien_tich": 26,
+    "mo_ta_lp": "Máy chiếu 4K có sẵn Netflix, ánh đèn ấm áp lãng mạn.",
+    "gia_theo_gio": "140000.00"
+  },
+  {
+    "id_loaiphong": "79",
+    "id_khachsan": "40",
+    "ten_loaiphong": "Bathtub Loft Couple",
+    "suc_chua": 2,
+    "gia_moi_dem": "750000.00",
+    "dien_tich": 32,
+    "mo_ta_lp": "Bồn tắm nằm cạnh cửa sổ lớn, tinh dầu thư giãn miễn phí.",
+    "gia_theo_gio": "175000.00"
+  },
+  {
+    "id_loaiphong": "80",
+    "id_khachsan": "41",
+    "ten_loaiphong": "Standard Mini Room",
+    "suc_chua": 2,
+    "gia_moi_dem": "360000.00",
+    "dien_tich": 19,
+    "mo_ta_lp": "Sạch thơm, check-in nhanh, phù hợp nghỉ trưa văn phòng.",
+    "gia_theo_gio": "85000.00"
+  },
+  {
+    "id_loaiphong": "81",
+    "id_khachsan": "41",
+    "ten_loaiphong": "Superior Balcony Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "480000.00",
+    "dien_tich": 24,
+    "mo_ta_lp": "Có ban công thoáng mát, Smart TV, minibar.",
+    "gia_theo_gio": "110000.00"
+  },
+  {
+    "id_loaiphong": "82",
+    "id_khachsan": "42",
+    "ten_loaiphong": "Pine Forest Deluxe Balcony",
+    "suc_chua": 2,
+    "gia_moi_dem": "2350000.00",
+    "dien_tich": 40,
+    "mo_ta_lp": "Ban công ngắm rừng thông và sương sớm, bồn tắm nước nóng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "83",
+    "id_khachsan": "42",
+    "ten_loaiphong": "Lakefront Honeymoon Villa",
+    "suc_chua": 2,
+    "gia_moi_dem": "3800000.00",
+    "dien_tich": 68,
+    "mo_ta_lp": "Biệt thự riêng hướng Hồ Tuyền Lâm, lò sưởi ấm cúng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "84",
+    "id_khachsan": "43",
+    "ten_loaiphong": "Cloud View Couple Room",
+    "suc_chua": 2,
+    "gia_moi_dem": "1150000.00",
+    "dien_tich": 32,
+    "mo_ta_lp": "Cửa kính tràn viền săn mây mỗi sáng, máy sưởi và bồn tắm gỗ.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "85",
+    "id_khachsan": "43",
+    "ten_loaiphong": "Pine Hill Family Villa 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "2250000.00",
+    "dien_tich": 75,
+    "mo_ta_lp": "2 phòng ngủ riêng, phòng khách có lò sưởi và sân BBQ.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "86",
+    "id_khachsan": "44",
+    "ten_loaiphong": "Classic French Garden Room",
+    "suc_chua": 2,
+    "gia_moi_dem": "1290000.00",
+    "dien_tich": 30,
+    "mo_ta_lp": "View vườn hoa cẩm tú cầu, nội thất cổ điển tinh tế.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "87",
+    "id_khachsan": "44",
+    "ten_loaiphong": "Romantic Attic Suite",
+    "suc_chua": 2,
+    "gia_moi_dem": "1680000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Phòng áp mái ấm cúng, bồn tắm nằm ngắm bầu trời sao.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "88",
+    "id_khachsan": "45",
+    "ten_loaiphong": "Deluxe City & Lake View",
+    "suc_chua": 2,
+    "gia_moi_dem": "1090000.00",
+    "dien_tich": 30,
+    "mo_ta_lp": "Nhìn thẳng ra Hồ Xuân Hương, đi bộ 2 phút tới Chợ Đêm.",
+    "gia_theo_gio": "220000.00"
+  },
+  {
+    "id_loaiphong": "89",
+    "id_khachsan": "45",
+    "ten_loaiphong": "Family Quadruple Room",
+    "suc_chua": 4,
+    "gia_moi_dem": "1690000.00",
+    "dien_tich": 46,
+    "mo_ta_lp": "Hai giường King rộng rãi cho gia đình 4 người.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "90",
+    "id_khachsan": "46",
+    "ten_loaiphong": "Bungalow Gỗ View Thung Lũng",
+    "suc_chua": 2,
+    "gia_moi_dem": "680000.00",
+    "dien_tich": 26,
+    "mo_ta_lp": "Bungalow riêng tư, ban công gỗ, có máy chiếu Netflix.",
+    "gia_theo_gio": "150000.00"
+  },
+  {
+    "id_loaiphong": "91",
+    "id_khachsan": "46",
+    "ten_loaiphong": "Phòng Đôi Bồn Tắm Kính",
+    "suc_chua": 2,
+    "gia_moi_dem": "890000.00",
+    "dien_tich": 32,
+    "mo_ta_lp": "Bồn tắm nước nóng ngắm rừng thông, cực kỳ lãng mạn.",
+    "gia_theo_gio": "190000.00"
+  },
+  {
+    "id_loaiphong": "92",
+    "id_khachsan": "47",
+    "ten_loaiphong": "Standard Warm Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "380000.00",
+    "dien_tich": 20,
+    "mo_ta_lp": "Chăn ga dày ấm, nước nóng nhanh, ngay gần chợ Đà Lạt.",
+    "gia_theo_gio": "90000.00"
+  },
+  {
+    "id_loaiphong": "93",
+    "id_khachsan": "47",
+    "ten_loaiphong": "Twin View Phố Núi",
+    "suc_chua": 4,
+    "gia_moi_dem": "620000.00",
+    "dien_tich": 30,
+    "mo_ta_lp": "2 giường đôi phù hợp nhóm bạn 4 người tiết kiệm.",
+    "gia_theo_gio": "140000.00"
+  },
+  {
+    "id_loaiphong": "94",
+    "id_khachsan": "48",
+    "ten_loaiphong": "Oceanfront Suite Balcony",
+    "suc_chua": 2,
+    "gia_moi_dem": "2490000.00",
+    "dien_tich": 48,
+    "mo_ta_lp": "Hướng biển Bãi Dài trực diện, ban công ngắm bình minh.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "95",
+    "id_khachsan": "48",
+    "ten_loaiphong": "Family Pavilion 4 Người",
+    "suc_chua": 4,
+    "gia_moi_dem": "3950000.00",
+    "dien_tich": 88,
+    "mo_ta_lp": "Phòng rộng rãi cho gia đình 4 người, gần khu hồ bơi trẻ em.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "96",
+    "id_khachsan": "49",
+    "ten_loaiphong": "Premier Ocean View King",
+    "suc_chua": 2,
+    "gia_moi_dem": "1750000.00",
+    "dien_tich": 36,
+    "mo_ta_lp": "Tầng cao nhìn toàn cảnh vịnh Nha Trang, bồn tắm nằm kính.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "97",
+    "id_khachsan": "49",
+    "ten_loaiphong": "Family Ocean Corner 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "2790000.00",
+    "dien_tich": 58,
+    "mo_ta_lp": "2 giường lớn, góc kính 180 độ ngắm biển cực đẹp.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "98",
+    "id_khachsan": "50",
+    "ten_loaiphong": "Sea Breeze Deluxe",
+    "suc_chua": 2,
+    "gia_moi_dem": "980000.00",
+    "dien_tich": 30,
+    "mo_ta_lp": "Ban công đón gió biển Hòn Chồng, nội thất trẻ trung.",
+    "gia_theo_gio": "210000.00"
+  },
+  {
+    "id_loaiphong": "99",
+    "id_khachsan": "50",
+    "ten_loaiphong": "Sunset Family Suite",
+    "suc_chua": 4,
+    "gia_moi_dem": "1580000.00",
+    "dien_tich": 48,
+    "mo_ta_lp": "Phù hợp gia đình 4 người, giá tốt gần biển.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "100",
+    "id_khachsan": "51",
+    "ten_loaiphong": "Villa Biển 3 Phòng Ngủ",
+    "suc_chua": 6,
+    "gia_moi_dem": "4500000.00",
+    "dien_tich": 160,
+    "mo_ta_lp": "Hồ bơi riêng, sân BBQ, bếp đầy đủ cho gia đình lớn.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "101",
+    "id_khachsan": "51",
+    "ten_loaiphong": "Villa Biển 2 Phòng Ngủ",
+    "suc_chua": 4,
+    "gia_moi_dem": "3200000.00",
+    "dien_tich": 115,
+    "mo_ta_lp": "Không gian sang trọng, riêng tư sát biển An Viên.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "102",
+    "id_khachsan": "52",
+    "ten_loaiphong": "Studio Gần Biển Ban Công",
+    "suc_chua": 2,
+    "gia_moi_dem": "540000.00",
+    "dien_tich": 28,
+    "mo_ta_lp": "Có bếp mini, máy giặt, máy chiếu Netflix, cách biển 300m.",
+    "gia_theo_gio": "120000.00"
+  },
+  {
+    "id_loaiphong": "103",
+    "id_khachsan": "52",
+    "ten_loaiphong": "Căn Hộ Gia Đình 2PN",
+    "suc_chua": 4,
+    "gia_moi_dem": "920000.00",
+    "dien_tich": 52,
+    "mo_ta_lp": "Rộng rãi cho gia đình 4 người đi du lịch biển tiết kiệm.",
+    "gia_theo_gio": "200000.00"
+  },
+  {
+    "id_loaiphong": "104",
+    "id_khachsan": "53",
+    "ten_loaiphong": "Standard Queen Gần Biển",
+    "suc_chua": 2,
+    "gia_moi_dem": "370000.00",
+    "dien_tich": 20,
+    "mo_ta_lp": "Phòng mới sạch sẽ, máy lạnh êm, hỗ trợ nghỉ 2-4 giờ.",
+    "gia_theo_gio": "85000.00"
+  },
+  {
+    "id_loaiphong": "105",
+    "id_khachsan": "53",
+    "ten_loaiphong": "Deluxe Twin 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "590000.00",
+    "dien_tich": 28,
+    "mo_ta_lp": "Hai giường đôi rộng, gần các quán hải sản nổi tiếng.",
+    "gia_theo_gio": "135000.00"
+  },
+  {
+    "id_loaiphong": "106",
+    "id_khachsan": "54",
+    "ten_loaiphong": "Sunset Ocean Deluxe",
+    "suc_chua": 2,
+    "gia_moi_dem": "2550000.00",
+    "dien_tich": 45,
+    "mo_ta_lp": "Ban công ngắm hoàng hôn Phú Quốc, bồn tắm nằm hướng biển.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "107",
+    "id_khachsan": "54",
+    "ten_loaiphong": "Beachfront Pool Bungalow",
+    "suc_chua": 4,
+    "gia_moi_dem": "4600000.00",
+    "dien_tich": 85,
+    "mo_ta_lp": "Bungalow riêng có hồ bơi sát biển cho cặp đôi hoặc gia đình.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "108",
+    "id_khachsan": "55",
+    "ten_loaiphong": "Garden Pool Villa 1PN",
+    "suc_chua": 2,
+    "gia_moi_dem": "2850000.00",
+    "dien_tich": 72,
+    "mo_ta_lp": "Hồ bơi riêng giữa vườn xanh, bồn tắm ngoài trời siêu chill.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "109",
+    "id_khachsan": "55",
+    "ten_loaiphong": "Tropical Family Villa 3PN",
+    "suc_chua": 6,
+    "gia_moi_dem": "5400000.00",
+    "dien_tich": 160,
+    "mo_ta_lp": "Biệt thự lớn cho nhóm bạn/gia đình, bếp riêng và sân BBQ.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "110",
+    "id_khachsan": "56",
+    "ten_loaiphong": "Kiss Bridge Ocean View",
+    "suc_chua": 2,
+    "gia_moi_dem": "1620000.00",
+    "dien_tich": 34,
+    "mo_ta_lp": "Ban công ngắm Cầu Hôn và show pháo hoa mỗi tối.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "111",
+    "id_khachsan": "56",
+    "ten_loaiphong": "Mediterranean Family Suite",
+    "suc_chua": 4,
+    "gia_moi_dem": "2350000.00",
+    "dien_tich": 54,
+    "mo_ta_lp": "Nội thất Ý sang trọng, 2 giường lớn cho gia đình.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "112",
+    "id_khachsan": "57",
+    "ten_loaiphong": "Deluxe Pool & Sea View",
+    "suc_chua": 2,
+    "gia_moi_dem": "1190000.00",
+    "dien_tich": 32,
+    "mo_ta_lp": "Gần chợ đêm và biển, ban công thoáng, hỗ trợ nghỉ theo giờ.",
+    "gia_theo_gio": "250000.00"
+  },
+  {
+    "id_loaiphong": "113",
+    "id_khachsan": "57",
+    "ten_loaiphong": "Senior Family Ocean Room",
+    "suc_chua": 4,
+    "gia_moi_dem": "1790000.00",
+    "dien_tich": 48,
+    "mo_ta_lp": "Rộng rãi cho gia đình 4 người, tiện đi lại khắp đảo.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "114",
+    "id_khachsan": "58",
+    "ten_loaiphong": "Bungalow Vườn Dừa Couple",
+    "suc_chua": 2,
+    "gia_moi_dem": "620000.00",
+    "dien_tich": 26,
+    "mo_ta_lp": "Hiên gỗ có võng thư giãn, không gian xanh mát yên tĩnh.",
+    "gia_theo_gio": "140000.00"
+  },
+  {
+    "id_loaiphong": "115",
+    "id_khachsan": "58",
+    "ten_loaiphong": "Family Bungalow 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "980000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "2 giường lớn, sân hiên rộng cho gia đình nhỏ.",
+    "gia_theo_gio": "210000.00"
+  },
+  {
+    "id_loaiphong": "116",
+    "id_khachsan": "59",
+    "ten_loaiphong": "Standard Transit Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "420000.00",
+    "dien_tich": 22,
+    "mo_ta_lp": "Phòng mới thoáng sạch, máy lạnh mát, hỗ trợ nhận phòng nhanh.",
+    "gia_theo_gio": "100000.00"
+  },
+  {
+    "id_loaiphong": "117",
+    "id_khachsan": "59",
+    "ten_loaiphong": "Superior Balcony Room",
+    "suc_chua": 2,
+    "gia_moi_dem": "550000.00",
+    "dien_tich": 26,
+    "mo_ta_lp": "Có ban công, Smart TV Netflix, gần bãi biển Bãi Trường.",
+    "gia_theo_gio": "130000.00"
+  },
+  {
+    "id_loaiphong": "118",
+    "id_khachsan": "60",
+    "ten_loaiphong": "Deluxe Balcony View Đẹp",
+    "suc_chua": 2,
+    "gia_moi_dem": "2070000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "119",
+    "id_khachsan": "60",
+    "ten_loaiphong": "Family Grand Suite 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "3420000.00",
+    "dien_tich": 78,
+    "mo_ta_lp": "Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "120",
+    "id_khachsan": "61",
+    "ten_loaiphong": "Private Pool Villa 2 Phòng Ngủ",
+    "suc_chua": 4,
+    "gia_moi_dem": "2980000.00",
+    "dien_tich": 115,
+    "mo_ta_lp": "Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "121",
+    "id_khachsan": "61",
+    "ten_loaiphong": "Luxury Villa 3 Phòng Ngủ",
+    "suc_chua": 6,
+    "gia_moi_dem": "4320000.00",
+    "dien_tich": 160,
+    "mo_ta_lp": "Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "122",
+    "id_khachsan": "62",
+    "ten_loaiphong": "Signature Boutique Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "1310000.00",
+    "dien_tich": 30,
+    "mo_ta_lp": "Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "123",
+    "id_khachsan": "62",
+    "ten_loaiphong": "Romantic Bathtub Suite",
+    "suc_chua": 2,
+    "gia_moi_dem": "1830000.00",
+    "dien_tich": 44,
+    "mo_ta_lp": "Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "124",
+    "id_khachsan": "63",
+    "ten_loaiphong": "Superior Business King",
+    "suc_chua": 2,
+    "gia_moi_dem": "1130000.00",
+    "dien_tich": 28,
+    "mo_ta_lp": "Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",
+    "gia_theo_gio": "260000.00"
+  },
+  {
+    "id_loaiphong": "125",
+    "id_khachsan": "63",
+    "ten_loaiphong": "Family Deluxe 2 Giường Đôi",
+    "suc_chua": 4,
+    "gia_moi_dem": "1700000.00",
+    "dien_tich": 46,
+    "mo_ta_lp": "Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",
+    "gia_theo_gio": "390000.00"
+  },
+  {
+    "id_loaiphong": "126",
+    "id_khachsan": "64",
+    "ten_loaiphong": "Cine Studio Máy Chiếu & Ban Công",
+    "suc_chua": 2,
+    "gia_moi_dem": "640000.00",
+    "dien_tich": 26,
+    "mo_ta_lp": "Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",
+    "gia_theo_gio": "145000.00"
+  },
+  {
+    "id_loaiphong": "127",
+    "id_khachsan": "64",
+    "ten_loaiphong": "Loft Căn Hộ Nhóm Bạn 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "990000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.",
+    "gia_theo_gio": "230000.00"
+  },
+  {
+    "id_loaiphong": "128",
+    "id_khachsan": "65",
+    "ten_loaiphong": "Standard Cozy Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "320000.00",
+    "dien_tich": 20,
+    "mo_ta_lp": "Sạch sẽ, máy lạnh Inverter, hỗ trợ đặt theo giờ linh hoạt 2h–6h.",
+    "gia_theo_gio": "75000.00"
+  },
+  {
+    "id_loaiphong": "129",
+    "id_khachsan": "65",
+    "ten_loaiphong": "Deluxe Cửa Sổ Thoáng",
+    "suc_chua": 2,
+    "gia_moi_dem": "430000.00",
+    "dien_tich": 25,
+    "mo_ta_lp": "Phòng rộng có cửa sổ lớn, Smart TV, nước nóng ổn định.",
+    "gia_theo_gio": "100000.00"
+  },
+  {
+    "id_loaiphong": "130",
+    "id_khachsan": "66",
+    "ten_loaiphong": "Deluxe Balcony View Đẹp",
+    "suc_chua": 2,
+    "gia_moi_dem": "2070000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "131",
+    "id_khachsan": "66",
+    "ten_loaiphong": "Family Grand Suite 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "3420000.00",
+    "dien_tich": 78,
+    "mo_ta_lp": "Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "132",
+    "id_khachsan": "67",
+    "ten_loaiphong": "Private Pool Villa 2 Phòng Ngủ",
+    "suc_chua": 4,
+    "gia_moi_dem": "2980000.00",
+    "dien_tich": 115,
+    "mo_ta_lp": "Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "133",
+    "id_khachsan": "67",
+    "ten_loaiphong": "Luxury Villa 3 Phòng Ngủ",
+    "suc_chua": 6,
+    "gia_moi_dem": "4320000.00",
+    "dien_tich": 160,
+    "mo_ta_lp": "Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "134",
+    "id_khachsan": "68",
+    "ten_loaiphong": "Signature Boutique Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "1310000.00",
+    "dien_tich": 30,
+    "mo_ta_lp": "Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "135",
+    "id_khachsan": "68",
+    "ten_loaiphong": "Romantic Bathtub Suite",
+    "suc_chua": 2,
+    "gia_moi_dem": "1830000.00",
+    "dien_tich": 44,
+    "mo_ta_lp": "Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "136",
+    "id_khachsan": "69",
+    "ten_loaiphong": "Superior Business King",
+    "suc_chua": 2,
+    "gia_moi_dem": "1130000.00",
+    "dien_tich": 28,
+    "mo_ta_lp": "Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",
+    "gia_theo_gio": "260000.00"
+  },
+  {
+    "id_loaiphong": "137",
+    "id_khachsan": "69",
+    "ten_loaiphong": "Family Deluxe 2 Giường Đôi",
+    "suc_chua": 4,
+    "gia_moi_dem": "1700000.00",
+    "dien_tich": 46,
+    "mo_ta_lp": "Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",
+    "gia_theo_gio": "390000.00"
+  },
+  {
+    "id_loaiphong": "138",
+    "id_khachsan": "70",
+    "ten_loaiphong": "Cine Studio Máy Chiếu & Ban Công",
+    "suc_chua": 2,
+    "gia_moi_dem": "640000.00",
+    "dien_tich": 26,
+    "mo_ta_lp": "Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",
+    "gia_theo_gio": "145000.00"
+  },
+  {
+    "id_loaiphong": "139",
+    "id_khachsan": "70",
+    "ten_loaiphong": "Loft Căn Hộ Nhóm Bạn 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "990000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.",
+    "gia_theo_gio": "230000.00"
+  },
+  {
+    "id_loaiphong": "140",
+    "id_khachsan": "71",
+    "ten_loaiphong": "Standard Cozy Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "320000.00",
+    "dien_tich": 20,
+    "mo_ta_lp": "Sạch sẽ, máy lạnh Inverter, hỗ trợ đặt theo giờ linh hoạt 2h–6h.",
+    "gia_theo_gio": "75000.00"
+  },
+  {
+    "id_loaiphong": "141",
+    "id_khachsan": "71",
+    "ten_loaiphong": "Deluxe Cửa Sổ Thoáng",
+    "suc_chua": 2,
+    "gia_moi_dem": "430000.00",
+    "dien_tich": 25,
+    "mo_ta_lp": "Phòng rộng có cửa sổ lớn, Smart TV, nước nóng ổn định.",
+    "gia_theo_gio": "100000.00"
+  },
+  {
+    "id_loaiphong": "142",
+    "id_khachsan": "72",
+    "ten_loaiphong": "Deluxe Balcony View Đẹp",
+    "suc_chua": 2,
+    "gia_moi_dem": "2210000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "143",
+    "id_khachsan": "72",
+    "ten_loaiphong": "Family Grand Suite 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "3650000.00",
+    "dien_tich": 78,
+    "mo_ta_lp": "Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "144",
+    "id_khachsan": "73",
+    "ten_loaiphong": "Private Pool Villa 2 Phòng Ngủ",
+    "suc_chua": 4,
+    "gia_moi_dem": "3160000.00",
+    "dien_tich": 115,
+    "mo_ta_lp": "Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "145",
+    "id_khachsan": "73",
+    "ten_loaiphong": "Luxury Villa 3 Phòng Ngủ",
+    "suc_chua": 6,
+    "gia_moi_dem": "4580000.00",
+    "dien_tich": 160,
+    "mo_ta_lp": "Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "146",
+    "id_khachsan": "74",
+    "ten_loaiphong": "Signature Boutique Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "1380000.00",
+    "dien_tich": 30,
+    "mo_ta_lp": "Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "147",
+    "id_khachsan": "74",
+    "ten_loaiphong": "Romantic Bathtub Suite",
+    "suc_chua": 2,
+    "gia_moi_dem": "1930000.00",
+    "dien_tich": 44,
+    "mo_ta_lp": "Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "148",
+    "id_khachsan": "75",
+    "ten_loaiphong": "Superior Business King",
+    "suc_chua": 2,
+    "gia_moi_dem": "1200000.00",
+    "dien_tich": 28,
+    "mo_ta_lp": "Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",
+    "gia_theo_gio": "275000.00"
+  },
+  {
+    "id_loaiphong": "149",
+    "id_khachsan": "75",
+    "ten_loaiphong": "Family Deluxe 2 Giường Đôi",
+    "suc_chua": 4,
+    "gia_moi_dem": "1800000.00",
+    "dien_tich": 46,
+    "mo_ta_lp": "Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",
+    "gia_theo_gio": "415000.00"
+  },
+  {
+    "id_loaiphong": "150",
+    "id_khachsan": "76",
+    "ten_loaiphong": "Cine Studio Máy Chiếu & Ban Công",
+    "suc_chua": 2,
+    "gia_moi_dem": "500000.00",
+    "dien_tich": 26,
+    "mo_ta_lp": "Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",
+    "gia_theo_gio": "115000.00"
+  },
+  {
+    "id_loaiphong": "151",
+    "id_khachsan": "76",
+    "ten_loaiphong": "Loft Căn Hộ Nhóm Bạn 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "780000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.",
+    "gia_theo_gio": "180000.00"
+  },
+  {
+    "id_loaiphong": "152",
+    "id_khachsan": "77",
+    "ten_loaiphong": "Standard Cozy Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "350000.00",
+    "dien_tich": 20,
+    "mo_ta_lp": "Sạch sẽ, máy lạnh Inverter, hỗ trợ đặt theo giờ linh hoạt 2h–6h.",
+    "gia_theo_gio": "80000.00"
+  },
+  {
+    "id_loaiphong": "153",
+    "id_khachsan": "77",
+    "ten_loaiphong": "Deluxe Cửa Sổ Thoáng",
+    "suc_chua": 2,
+    "gia_moi_dem": "470000.00",
+    "dien_tich": 25,
+    "mo_ta_lp": "Phòng rộng có cửa sổ lớn, Smart TV, nước nóng ổn định.",
+    "gia_theo_gio": "110000.00"
+  },
+  {
+    "id_loaiphong": "154",
+    "id_khachsan": "78",
+    "ten_loaiphong": "Deluxe Balcony View Đẹp",
+    "suc_chua": 2,
+    "gia_moi_dem": "2350000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "155",
+    "id_khachsan": "78",
+    "ten_loaiphong": "Family Grand Suite 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "3880000.00",
+    "dien_tich": 78,
+    "mo_ta_lp": "Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "156",
+    "id_khachsan": "79",
+    "ten_loaiphong": "Private Pool Villa 2 Phòng Ngủ",
+    "suc_chua": 4,
+    "gia_moi_dem": "3350000.00",
+    "dien_tich": 115,
+    "mo_ta_lp": "Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "157",
+    "id_khachsan": "79",
+    "ten_loaiphong": "Luxury Villa 3 Phòng Ngủ",
+    "suc_chua": 6,
+    "gia_moi_dem": "4860000.00",
+    "dien_tich": 160,
+    "mo_ta_lp": "Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "158",
+    "id_khachsan": "80",
+    "ten_loaiphong": "Signature Boutique Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "1460000.00",
+    "dien_tich": 30,
+    "mo_ta_lp": "Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "159",
+    "id_khachsan": "80",
+    "ten_loaiphong": "Romantic Bathtub Suite",
+    "suc_chua": 2,
+    "gia_moi_dem": "2040000.00",
+    "dien_tich": 44,
+    "mo_ta_lp": "Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "160",
+    "id_khachsan": "81",
+    "ten_loaiphong": "Superior Business King",
+    "suc_chua": 2,
+    "gia_moi_dem": "950000.00",
+    "dien_tich": 28,
+    "mo_ta_lp": "Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",
+    "gia_theo_gio": "220000.00"
+  },
+  {
+    "id_loaiphong": "161",
+    "id_khachsan": "81",
+    "ten_loaiphong": "Family Deluxe 2 Giường Đôi",
+    "suc_chua": 4,
+    "gia_moi_dem": "1430000.00",
+    "dien_tich": 46,
+    "mo_ta_lp": "Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",
+    "gia_theo_gio": "330000.00"
+  },
+  {
+    "id_loaiphong": "162",
+    "id_khachsan": "82",
+    "ten_loaiphong": "Cine Studio Máy Chiếu & Ban Công",
+    "suc_chua": 2,
+    "gia_moi_dem": "540000.00",
+    "dien_tich": 26,
+    "mo_ta_lp": "Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",
+    "gia_theo_gio": "125000.00"
+  },
+  {
+    "id_loaiphong": "163",
+    "id_khachsan": "82",
+    "ten_loaiphong": "Loft Căn Hộ Nhóm Bạn 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "840000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.",
+    "gia_theo_gio": "195000.00"
+  },
+  {
+    "id_loaiphong": "164",
+    "id_khachsan": "83",
+    "ten_loaiphong": "Standard Cozy Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "370000.00",
+    "dien_tich": 20,
+    "mo_ta_lp": "Sạch sẽ, máy lạnh Inverter, hỗ trợ đặt theo giờ linh hoạt 2h–6h.",
+    "gia_theo_gio": "85000.00"
+  },
+  {
+    "id_loaiphong": "165",
+    "id_khachsan": "83",
+    "ten_loaiphong": "Deluxe Cửa Sổ Thoáng",
+    "suc_chua": 2,
+    "gia_moi_dem": "500000.00",
+    "dien_tich": 25,
+    "mo_ta_lp": "Phòng rộng có cửa sổ lớn, Smart TV, nước nóng ổn định.",
+    "gia_theo_gio": "115000.00"
+  },
+  {
+    "id_loaiphong": "166",
+    "id_khachsan": "84",
+    "ten_loaiphong": "Deluxe Balcony View Đẹp",
+    "suc_chua": 2,
+    "gia_moi_dem": "2480000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "167",
+    "id_khachsan": "84",
+    "ten_loaiphong": "Family Grand Suite 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "4090000.00",
+    "dien_tich": 78,
+    "mo_ta_lp": "Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "168",
+    "id_khachsan": "85",
+    "ten_loaiphong": "Private Pool Villa 2 Phòng Ngủ",
+    "suc_chua": 4,
+    "gia_moi_dem": "3530000.00",
+    "dien_tich": 115,
+    "mo_ta_lp": "Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "169",
+    "id_khachsan": "85",
+    "ten_loaiphong": "Luxury Villa 3 Phòng Ngủ",
+    "suc_chua": 6,
+    "gia_moi_dem": "5120000.00",
+    "dien_tich": 160,
+    "mo_ta_lp": "Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "170",
+    "id_khachsan": "86",
+    "ten_loaiphong": "Signature Boutique Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "1150000.00",
+    "dien_tich": 30,
+    "mo_ta_lp": "Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "171",
+    "id_khachsan": "86",
+    "ten_loaiphong": "Romantic Bathtub Suite",
+    "suc_chua": 2,
+    "gia_moi_dem": "1610000.00",
+    "dien_tich": 44,
+    "mo_ta_lp": "Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "172",
+    "id_khachsan": "87",
+    "ten_loaiphong": "Superior Business King",
+    "suc_chua": 2,
+    "gia_moi_dem": "1010000.00",
+    "dien_tich": 28,
+    "mo_ta_lp": "Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",
+    "gia_theo_gio": "230000.00"
+  },
+  {
+    "id_loaiphong": "173",
+    "id_khachsan": "87",
+    "ten_loaiphong": "Family Deluxe 2 Giường Đôi",
+    "suc_chua": 4,
+    "gia_moi_dem": "1520000.00",
+    "dien_tich": 46,
+    "mo_ta_lp": "Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",
+    "gia_theo_gio": "350000.00"
+  },
+  {
+    "id_loaiphong": "174",
+    "id_khachsan": "88",
+    "ten_loaiphong": "Cine Studio Máy Chiếu & Ban Công",
+    "suc_chua": 2,
+    "gia_moi_dem": "570000.00",
+    "dien_tich": 26,
+    "mo_ta_lp": "Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",
+    "gia_theo_gio": "130000.00"
+  },
+  {
+    "id_loaiphong": "175",
+    "id_khachsan": "88",
+    "ten_loaiphong": "Loft Căn Hộ Nhóm Bạn 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "880000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.",
+    "gia_theo_gio": "200000.00"
+  },
+  {
+    "id_loaiphong": "176",
+    "id_khachsan": "89",
+    "ten_loaiphong": "Deluxe Balcony View Đẹp",
+    "suc_chua": 2,
+    "gia_moi_dem": "2070000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "177",
+    "id_khachsan": "89",
+    "ten_loaiphong": "Family Grand Suite 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "3420000.00",
+    "dien_tich": 78,
+    "mo_ta_lp": "Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "178",
+    "id_khachsan": "90",
+    "ten_loaiphong": "Private Pool Villa 2 Phòng Ngủ",
+    "suc_chua": 4,
+    "gia_moi_dem": "2980000.00",
+    "dien_tich": 115,
+    "mo_ta_lp": "Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "179",
+    "id_khachsan": "90",
+    "ten_loaiphong": "Luxury Villa 3 Phòng Ngủ",
+    "suc_chua": 6,
+    "gia_moi_dem": "4320000.00",
+    "dien_tich": 160,
+    "mo_ta_lp": "Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "180",
+    "id_khachsan": "91",
+    "ten_loaiphong": "Signature Boutique Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "1310000.00",
+    "dien_tich": 30,
+    "mo_ta_lp": "Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "181",
+    "id_khachsan": "91",
+    "ten_loaiphong": "Romantic Bathtub Suite",
+    "suc_chua": 2,
+    "gia_moi_dem": "1830000.00",
+    "dien_tich": 44,
+    "mo_ta_lp": "Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "182",
+    "id_khachsan": "92",
+    "ten_loaiphong": "Superior Business King",
+    "suc_chua": 2,
+    "gia_moi_dem": "1130000.00",
+    "dien_tich": 28,
+    "mo_ta_lp": "Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",
+    "gia_theo_gio": "260000.00"
+  },
+  {
+    "id_loaiphong": "183",
+    "id_khachsan": "92",
+    "ten_loaiphong": "Family Deluxe 2 Giường Đôi",
+    "suc_chua": 4,
+    "gia_moi_dem": "1700000.00",
+    "dien_tich": 46,
+    "mo_ta_lp": "Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",
+    "gia_theo_gio": "390000.00"
+  },
+  {
+    "id_loaiphong": "184",
+    "id_khachsan": "93",
+    "ten_loaiphong": "Cine Studio Máy Chiếu & Ban Công",
+    "suc_chua": 2,
+    "gia_moi_dem": "640000.00",
+    "dien_tich": 26,
+    "mo_ta_lp": "Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",
+    "gia_theo_gio": "145000.00"
+  },
+  {
+    "id_loaiphong": "185",
+    "id_khachsan": "93",
+    "ten_loaiphong": "Loft Căn Hộ Nhóm Bạn 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "990000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.",
+    "gia_theo_gio": "230000.00"
+  },
+  {
+    "id_loaiphong": "186",
+    "id_khachsan": "94",
+    "ten_loaiphong": "Standard Cozy Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "320000.00",
+    "dien_tich": 20,
+    "mo_ta_lp": "Sạch sẽ, máy lạnh Inverter, hỗ trợ đặt theo giờ linh hoạt 2h–6h.",
+    "gia_theo_gio": "75000.00"
+  },
+  {
+    "id_loaiphong": "187",
+    "id_khachsan": "94",
+    "ten_loaiphong": "Deluxe Cửa Sổ Thoáng",
+    "suc_chua": 2,
+    "gia_moi_dem": "430000.00",
+    "dien_tich": 25,
+    "mo_ta_lp": "Phòng rộng có cửa sổ lớn, Smart TV, nước nóng ổn định.",
+    "gia_theo_gio": "100000.00"
+  },
+  {
+    "id_loaiphong": "188",
+    "id_khachsan": "95",
+    "ten_loaiphong": "Deluxe Balcony View Đẹp",
+    "suc_chua": 2,
+    "gia_moi_dem": "2210000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "189",
+    "id_khachsan": "95",
+    "ten_loaiphong": "Family Grand Suite 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "3650000.00",
+    "dien_tich": 78,
+    "mo_ta_lp": "Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "190",
+    "id_khachsan": "96",
+    "ten_loaiphong": "Private Pool Villa 2 Phòng Ngủ",
+    "suc_chua": 4,
+    "gia_moi_dem": "3160000.00",
+    "dien_tich": 115,
+    "mo_ta_lp": "Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "191",
+    "id_khachsan": "96",
+    "ten_loaiphong": "Luxury Villa 3 Phòng Ngủ",
+    "suc_chua": 6,
+    "gia_moi_dem": "4580000.00",
+    "dien_tich": 160,
+    "mo_ta_lp": "Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "192",
+    "id_khachsan": "97",
+    "ten_loaiphong": "Signature Boutique Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "1380000.00",
+    "dien_tich": 30,
+    "mo_ta_lp": "Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "193",
+    "id_khachsan": "97",
+    "ten_loaiphong": "Romantic Bathtub Suite",
+    "suc_chua": 2,
+    "gia_moi_dem": "1930000.00",
+    "dien_tich": 44,
+    "mo_ta_lp": "Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "194",
+    "id_khachsan": "98",
+    "ten_loaiphong": "Superior Business King",
+    "suc_chua": 2,
+    "gia_moi_dem": "1200000.00",
+    "dien_tich": 28,
+    "mo_ta_lp": "Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",
+    "gia_theo_gio": "275000.00"
+  },
+  {
+    "id_loaiphong": "195",
+    "id_khachsan": "98",
+    "ten_loaiphong": "Family Deluxe 2 Giường Đôi",
+    "suc_chua": 4,
+    "gia_moi_dem": "1800000.00",
+    "dien_tich": 46,
+    "mo_ta_lp": "Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",
+    "gia_theo_gio": "415000.00"
+  },
+  {
+    "id_loaiphong": "196",
+    "id_khachsan": "99",
+    "ten_loaiphong": "Cine Studio Máy Chiếu & Ban Công",
+    "suc_chua": 2,
+    "gia_moi_dem": "500000.00",
+    "dien_tich": 26,
+    "mo_ta_lp": "Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",
+    "gia_theo_gio": "115000.00"
+  },
+  {
+    "id_loaiphong": "197",
+    "id_khachsan": "99",
+    "ten_loaiphong": "Loft Căn Hộ Nhóm Bạn 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "780000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.",
+    "gia_theo_gio": "180000.00"
+  },
+  {
+    "id_loaiphong": "198",
+    "id_khachsan": "100",
+    "ten_loaiphong": "Standard Cozy Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "350000.00",
+    "dien_tich": 20,
+    "mo_ta_lp": "Sạch sẽ, máy lạnh Inverter, hỗ trợ đặt theo giờ linh hoạt 2h–6h.",
+    "gia_theo_gio": "80000.00"
+  },
+  {
+    "id_loaiphong": "199",
+    "id_khachsan": "100",
+    "ten_loaiphong": "Deluxe Cửa Sổ Thoáng",
+    "suc_chua": 2,
+    "gia_moi_dem": "470000.00",
+    "dien_tich": 25,
+    "mo_ta_lp": "Phòng rộng có cửa sổ lớn, Smart TV, nước nóng ổn định.",
+    "gia_theo_gio": "110000.00"
+  },
+  {
+    "id_loaiphong": "200",
+    "id_khachsan": "101",
+    "ten_loaiphong": "Deluxe Balcony View Đẹp",
+    "suc_chua": 2,
+    "gia_moi_dem": "2350000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "201",
+    "id_khachsan": "101",
+    "ten_loaiphong": "Family Grand Suite 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "3880000.00",
+    "dien_tich": 78,
+    "mo_ta_lp": "Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "202",
+    "id_khachsan": "102",
+    "ten_loaiphong": "Private Pool Villa 2 Phòng Ngủ",
+    "suc_chua": 4,
+    "gia_moi_dem": "3350000.00",
+    "dien_tich": 115,
+    "mo_ta_lp": "Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "203",
+    "id_khachsan": "102",
+    "ten_loaiphong": "Luxury Villa 3 Phòng Ngủ",
+    "suc_chua": 6,
+    "gia_moi_dem": "4860000.00",
+    "dien_tich": 160,
+    "mo_ta_lp": "Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "204",
+    "id_khachsan": "103",
+    "ten_loaiphong": "Signature Boutique Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "1460000.00",
+    "dien_tich": 30,
+    "mo_ta_lp": "Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "205",
+    "id_khachsan": "103",
+    "ten_loaiphong": "Romantic Bathtub Suite",
+    "suc_chua": 2,
+    "gia_moi_dem": "2040000.00",
+    "dien_tich": 44,
+    "mo_ta_lp": "Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "206",
+    "id_khachsan": "104",
+    "ten_loaiphong": "Superior Business King",
+    "suc_chua": 2,
+    "gia_moi_dem": "950000.00",
+    "dien_tich": 28,
+    "mo_ta_lp": "Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",
+    "gia_theo_gio": "220000.00"
+  },
+  {
+    "id_loaiphong": "207",
+    "id_khachsan": "104",
+    "ten_loaiphong": "Family Deluxe 2 Giường Đôi",
+    "suc_chua": 4,
+    "gia_moi_dem": "1430000.00",
+    "dien_tich": 46,
+    "mo_ta_lp": "Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",
+    "gia_theo_gio": "330000.00"
+  },
+  {
+    "id_loaiphong": "208",
+    "id_khachsan": "105",
+    "ten_loaiphong": "Cine Studio Máy Chiếu & Ban Công",
+    "suc_chua": 2,
+    "gia_moi_dem": "540000.00",
+    "dien_tich": 26,
+    "mo_ta_lp": "Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",
+    "gia_theo_gio": "125000.00"
+  },
+  {
+    "id_loaiphong": "209",
+    "id_khachsan": "105",
+    "ten_loaiphong": "Loft Căn Hộ Nhóm Bạn 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "840000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.",
+    "gia_theo_gio": "195000.00"
+  },
+  {
+    "id_loaiphong": "210",
+    "id_khachsan": "106",
+    "ten_loaiphong": "Standard Cozy Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "370000.00",
+    "dien_tich": 20,
+    "mo_ta_lp": "Sạch sẽ, máy lạnh Inverter, hỗ trợ đặt theo giờ linh hoạt 2h–6h.",
+    "gia_theo_gio": "85000.00"
+  },
+  {
+    "id_loaiphong": "211",
+    "id_khachsan": "106",
+    "ten_loaiphong": "Deluxe Cửa Sổ Thoáng",
+    "suc_chua": 2,
+    "gia_moi_dem": "500000.00",
+    "dien_tich": 25,
+    "mo_ta_lp": "Phòng rộng có cửa sổ lớn, Smart TV, nước nóng ổn định.",
+    "gia_theo_gio": "115000.00"
+  },
+  {
+    "id_loaiphong": "212",
+    "id_khachsan": "107",
+    "ten_loaiphong": "Deluxe Balcony View Đẹp",
+    "suc_chua": 2,
+    "gia_moi_dem": "2480000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "213",
+    "id_khachsan": "107",
+    "ten_loaiphong": "Family Grand Suite 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "4090000.00",
+    "dien_tich": 78,
+    "mo_ta_lp": "Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "214",
+    "id_khachsan": "108",
+    "ten_loaiphong": "Private Pool Villa 2 Phòng Ngủ",
+    "suc_chua": 4,
+    "gia_moi_dem": "3530000.00",
+    "dien_tich": 115,
+    "mo_ta_lp": "Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "215",
+    "id_khachsan": "108",
+    "ten_loaiphong": "Luxury Villa 3 Phòng Ngủ",
+    "suc_chua": 6,
+    "gia_moi_dem": "5120000.00",
+    "dien_tich": 160,
+    "mo_ta_lp": "Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "216",
+    "id_khachsan": "109",
+    "ten_loaiphong": "Signature Boutique Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "1150000.00",
+    "dien_tich": 30,
+    "mo_ta_lp": "Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "217",
+    "id_khachsan": "109",
+    "ten_loaiphong": "Romantic Bathtub Suite",
+    "suc_chua": 2,
+    "gia_moi_dem": "1610000.00",
+    "dien_tich": 44,
+    "mo_ta_lp": "Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "218",
+    "id_khachsan": "110",
+    "ten_loaiphong": "Superior Business King",
+    "suc_chua": 2,
+    "gia_moi_dem": "1010000.00",
+    "dien_tich": 28,
+    "mo_ta_lp": "Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",
+    "gia_theo_gio": "230000.00"
+  },
+  {
+    "id_loaiphong": "219",
+    "id_khachsan": "110",
+    "ten_loaiphong": "Family Deluxe 2 Giường Đôi",
+    "suc_chua": 4,
+    "gia_moi_dem": "1520000.00",
+    "dien_tich": 46,
+    "mo_ta_lp": "Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",
+    "gia_theo_gio": "350000.00"
+  },
+  {
+    "id_loaiphong": "220",
+    "id_khachsan": "111",
+    "ten_loaiphong": "Cine Studio Máy Chiếu & Ban Công",
+    "suc_chua": 2,
+    "gia_moi_dem": "570000.00",
+    "dien_tich": 26,
+    "mo_ta_lp": "Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",
+    "gia_theo_gio": "130000.00"
+  },
+  {
+    "id_loaiphong": "221",
+    "id_khachsan": "111",
+    "ten_loaiphong": "Loft Căn Hộ Nhóm Bạn 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "880000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.",
+    "gia_theo_gio": "200000.00"
+  },
+  {
+    "id_loaiphong": "222",
+    "id_khachsan": "112",
+    "ten_loaiphong": "Deluxe Balcony View Đẹp",
+    "suc_chua": 2,
+    "gia_moi_dem": "2070000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "223",
+    "id_khachsan": "112",
+    "ten_loaiphong": "Family Grand Suite 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "3420000.00",
+    "dien_tich": 78,
+    "mo_ta_lp": "Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "224",
+    "id_khachsan": "113",
+    "ten_loaiphong": "Private Pool Villa 2 Phòng Ngủ",
+    "suc_chua": 4,
+    "gia_moi_dem": "2980000.00",
+    "dien_tich": 115,
+    "mo_ta_lp": "Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "225",
+    "id_khachsan": "113",
+    "ten_loaiphong": "Luxury Villa 3 Phòng Ngủ",
+    "suc_chua": 6,
+    "gia_moi_dem": "4320000.00",
+    "dien_tich": 160,
+    "mo_ta_lp": "Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "226",
+    "id_khachsan": "114",
+    "ten_loaiphong": "Signature Boutique Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "1310000.00",
+    "dien_tich": 30,
+    "mo_ta_lp": "Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "227",
+    "id_khachsan": "114",
+    "ten_loaiphong": "Romantic Bathtub Suite",
+    "suc_chua": 2,
+    "gia_moi_dem": "1830000.00",
+    "dien_tich": 44,
+    "mo_ta_lp": "Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "228",
+    "id_khachsan": "115",
+    "ten_loaiphong": "Superior Business King",
+    "suc_chua": 2,
+    "gia_moi_dem": "1130000.00",
+    "dien_tich": 28,
+    "mo_ta_lp": "Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",
+    "gia_theo_gio": "260000.00"
+  },
+  {
+    "id_loaiphong": "229",
+    "id_khachsan": "115",
+    "ten_loaiphong": "Family Deluxe 2 Giường Đôi",
+    "suc_chua": 4,
+    "gia_moi_dem": "1700000.00",
+    "dien_tich": 46,
+    "mo_ta_lp": "Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",
+    "gia_theo_gio": "390000.00"
+  },
+  {
+    "id_loaiphong": "230",
+    "id_khachsan": "116",
+    "ten_loaiphong": "Cine Studio Máy Chiếu & Ban Công",
+    "suc_chua": 2,
+    "gia_moi_dem": "640000.00",
+    "dien_tich": 26,
+    "mo_ta_lp": "Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",
+    "gia_theo_gio": "145000.00"
+  },
+  {
+    "id_loaiphong": "231",
+    "id_khachsan": "116",
+    "ten_loaiphong": "Loft Căn Hộ Nhóm Bạn 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "990000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.",
+    "gia_theo_gio": "230000.00"
+  },
+  {
+    "id_loaiphong": "232",
+    "id_khachsan": "117",
+    "ten_loaiphong": "Standard Cozy Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "320000.00",
+    "dien_tich": 20,
+    "mo_ta_lp": "Sạch sẽ, máy lạnh Inverter, hỗ trợ đặt theo giờ linh hoạt 2h–6h.",
+    "gia_theo_gio": "75000.00"
+  },
+  {
+    "id_loaiphong": "233",
+    "id_khachsan": "117",
+    "ten_loaiphong": "Deluxe Cửa Sổ Thoáng",
+    "suc_chua": 2,
+    "gia_moi_dem": "430000.00",
+    "dien_tich": 25,
+    "mo_ta_lp": "Phòng rộng có cửa sổ lớn, Smart TV, nước nóng ổn định.",
+    "gia_theo_gio": "100000.00"
+  },
+  {
+    "id_loaiphong": "234",
+    "id_khachsan": "118",
+    "ten_loaiphong": "Deluxe Balcony View Đẹp",
+    "suc_chua": 2,
+    "gia_moi_dem": "2210000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "235",
+    "id_khachsan": "118",
+    "ten_loaiphong": "Family Grand Suite 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "3650000.00",
+    "dien_tich": 78,
+    "mo_ta_lp": "Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "236",
+    "id_khachsan": "119",
+    "ten_loaiphong": "Private Pool Villa 2 Phòng Ngủ",
+    "suc_chua": 4,
+    "gia_moi_dem": "3160000.00",
+    "dien_tich": 115,
+    "mo_ta_lp": "Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "237",
+    "id_khachsan": "119",
+    "ten_loaiphong": "Luxury Villa 3 Phòng Ngủ",
+    "suc_chua": 6,
+    "gia_moi_dem": "4580000.00",
+    "dien_tich": 160,
+    "mo_ta_lp": "Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "238",
+    "id_khachsan": "120",
+    "ten_loaiphong": "Signature Boutique Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "1380000.00",
+    "dien_tich": 30,
+    "mo_ta_lp": "Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "239",
+    "id_khachsan": "120",
+    "ten_loaiphong": "Romantic Bathtub Suite",
+    "suc_chua": 2,
+    "gia_moi_dem": "1930000.00",
+    "dien_tich": 44,
+    "mo_ta_lp": "Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "240",
+    "id_khachsan": "121",
+    "ten_loaiphong": "Superior Business King",
+    "suc_chua": 2,
+    "gia_moi_dem": "1200000.00",
+    "dien_tich": 28,
+    "mo_ta_lp": "Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",
+    "gia_theo_gio": "275000.00"
+  },
+  {
+    "id_loaiphong": "241",
+    "id_khachsan": "121",
+    "ten_loaiphong": "Family Deluxe 2 Giường Đôi",
+    "suc_chua": 4,
+    "gia_moi_dem": "1800000.00",
+    "dien_tich": 46,
+    "mo_ta_lp": "Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",
+    "gia_theo_gio": "415000.00"
+  },
+  {
+    "id_loaiphong": "242",
+    "id_khachsan": "122",
+    "ten_loaiphong": "Cine Studio Máy Chiếu & Ban Công",
+    "suc_chua": 2,
+    "gia_moi_dem": "500000.00",
+    "dien_tich": 26,
+    "mo_ta_lp": "Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",
+    "gia_theo_gio": "115000.00"
+  },
+  {
+    "id_loaiphong": "243",
+    "id_khachsan": "122",
+    "ten_loaiphong": "Loft Căn Hộ Nhóm Bạn 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "780000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.",
+    "gia_theo_gio": "180000.00"
+  },
+  {
+    "id_loaiphong": "244",
+    "id_khachsan": "123",
+    "ten_loaiphong": "Standard Cozy Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "350000.00",
+    "dien_tich": 20,
+    "mo_ta_lp": "Sạch sẽ, máy lạnh Inverter, hỗ trợ đặt theo giờ linh hoạt 2h–6h.",
+    "gia_theo_gio": "80000.00"
+  },
+  {
+    "id_loaiphong": "245",
+    "id_khachsan": "123",
+    "ten_loaiphong": "Deluxe Cửa Sổ Thoáng",
+    "suc_chua": 2,
+    "gia_moi_dem": "470000.00",
+    "dien_tich": 25,
+    "mo_ta_lp": "Phòng rộng có cửa sổ lớn, Smart TV, nước nóng ổn định.",
+    "gia_theo_gio": "110000.00"
+  },
+  {
+    "id_loaiphong": "246",
+    "id_khachsan": "124",
+    "ten_loaiphong": "Deluxe Balcony View Đẹp",
+    "suc_chua": 2,
+    "gia_moi_dem": "2350000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "247",
+    "id_khachsan": "124",
+    "ten_loaiphong": "Family Grand Suite 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "3880000.00",
+    "dien_tich": 78,
+    "mo_ta_lp": "Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "248",
+    "id_khachsan": "125",
+    "ten_loaiphong": "Private Pool Villa 2 Phòng Ngủ",
+    "suc_chua": 4,
+    "gia_moi_dem": "3350000.00",
+    "dien_tich": 115,
+    "mo_ta_lp": "Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "249",
+    "id_khachsan": "125",
+    "ten_loaiphong": "Luxury Villa 3 Phòng Ngủ",
+    "suc_chua": 6,
+    "gia_moi_dem": "4860000.00",
+    "dien_tich": 160,
+    "mo_ta_lp": "Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "250",
+    "id_khachsan": "126",
+    "ten_loaiphong": "Signature Boutique Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "1460000.00",
+    "dien_tich": 30,
+    "mo_ta_lp": "Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "251",
+    "id_khachsan": "126",
+    "ten_loaiphong": "Romantic Bathtub Suite",
+    "suc_chua": 2,
+    "gia_moi_dem": "2040000.00",
+    "dien_tich": 44,
+    "mo_ta_lp": "Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "252",
+    "id_khachsan": "127",
+    "ten_loaiphong": "Superior Business King",
+    "suc_chua": 2,
+    "gia_moi_dem": "950000.00",
+    "dien_tich": 28,
+    "mo_ta_lp": "Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",
+    "gia_theo_gio": "220000.00"
+  },
+  {
+    "id_loaiphong": "253",
+    "id_khachsan": "127",
+    "ten_loaiphong": "Family Deluxe 2 Giường Đôi",
+    "suc_chua": 4,
+    "gia_moi_dem": "1430000.00",
+    "dien_tich": 46,
+    "mo_ta_lp": "Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",
+    "gia_theo_gio": "330000.00"
+  },
+  {
+    "id_loaiphong": "254",
+    "id_khachsan": "128",
+    "ten_loaiphong": "Cine Studio Máy Chiếu & Ban Công",
+    "suc_chua": 2,
+    "gia_moi_dem": "540000.00",
+    "dien_tich": 26,
+    "mo_ta_lp": "Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",
+    "gia_theo_gio": "125000.00"
+  },
+  {
+    "id_loaiphong": "255",
+    "id_khachsan": "128",
+    "ten_loaiphong": "Loft Căn Hộ Nhóm Bạn 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "840000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.",
+    "gia_theo_gio": "195000.00"
+  },
+  {
+    "id_loaiphong": "256",
+    "id_khachsan": "129",
+    "ten_loaiphong": "Standard Cozy Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "370000.00",
+    "dien_tich": 20,
+    "mo_ta_lp": "Sạch sẽ, máy lạnh Inverter, hỗ trợ đặt theo giờ linh hoạt 2h–6h.",
+    "gia_theo_gio": "85000.00"
+  },
+  {
+    "id_loaiphong": "257",
+    "id_khachsan": "129",
+    "ten_loaiphong": "Deluxe Cửa Sổ Thoáng",
+    "suc_chua": 2,
+    "gia_moi_dem": "500000.00",
+    "dien_tich": 25,
+    "mo_ta_lp": "Phòng rộng có cửa sổ lớn, Smart TV, nước nóng ổn định.",
+    "gia_theo_gio": "115000.00"
+  },
+  {
+    "id_loaiphong": "258",
+    "id_khachsan": "130",
+    "ten_loaiphong": "Deluxe Balcony View Đẹp",
+    "suc_chua": 2,
+    "gia_moi_dem": "2480000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "259",
+    "id_khachsan": "130",
+    "ten_loaiphong": "Family Grand Suite 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "4090000.00",
+    "dien_tich": 78,
+    "mo_ta_lp": "Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "260",
+    "id_khachsan": "131",
+    "ten_loaiphong": "Private Pool Villa 2 Phòng Ngủ",
+    "suc_chua": 4,
+    "gia_moi_dem": "3530000.00",
+    "dien_tich": 115,
+    "mo_ta_lp": "Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "261",
+    "id_khachsan": "131",
+    "ten_loaiphong": "Luxury Villa 3 Phòng Ngủ",
+    "suc_chua": 6,
+    "gia_moi_dem": "5120000.00",
+    "dien_tich": 160,
+    "mo_ta_lp": "Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "262",
+    "id_khachsan": "132",
+    "ten_loaiphong": "Signature Boutique Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "1150000.00",
+    "dien_tich": 30,
+    "mo_ta_lp": "Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "263",
+    "id_khachsan": "132",
+    "ten_loaiphong": "Romantic Bathtub Suite",
+    "suc_chua": 2,
+    "gia_moi_dem": "1610000.00",
+    "dien_tich": 44,
+    "mo_ta_lp": "Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "264",
+    "id_khachsan": "133",
+    "ten_loaiphong": "Superior Business King",
+    "suc_chua": 2,
+    "gia_moi_dem": "1010000.00",
+    "dien_tich": 28,
+    "mo_ta_lp": "Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",
+    "gia_theo_gio": "230000.00"
+  },
+  {
+    "id_loaiphong": "265",
+    "id_khachsan": "133",
+    "ten_loaiphong": "Family Deluxe 2 Giường Đôi",
+    "suc_chua": 4,
+    "gia_moi_dem": "1520000.00",
+    "dien_tich": 46,
+    "mo_ta_lp": "Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",
+    "gia_theo_gio": "350000.00"
+  },
+  {
+    "id_loaiphong": "266",
+    "id_khachsan": "134",
+    "ten_loaiphong": "Cine Studio Máy Chiếu & Ban Công",
+    "suc_chua": 2,
+    "gia_moi_dem": "570000.00",
+    "dien_tich": 26,
+    "mo_ta_lp": "Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",
+    "gia_theo_gio": "130000.00"
+  },
+  {
+    "id_loaiphong": "267",
+    "id_khachsan": "134",
+    "ten_loaiphong": "Loft Căn Hộ Nhóm Bạn 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "880000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.",
+    "gia_theo_gio": "200000.00"
+  },
+  {
+    "id_loaiphong": "268",
+    "id_khachsan": "135",
+    "ten_loaiphong": "Deluxe Balcony View Đẹp",
+    "suc_chua": 2,
+    "gia_moi_dem": "2070000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "269",
+    "id_khachsan": "135",
+    "ten_loaiphong": "Family Grand Suite 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "3420000.00",
+    "dien_tich": 78,
+    "mo_ta_lp": "Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "270",
+    "id_khachsan": "136",
+    "ten_loaiphong": "Private Pool Villa 2 Phòng Ngủ",
+    "suc_chua": 4,
+    "gia_moi_dem": "2980000.00",
+    "dien_tich": 115,
+    "mo_ta_lp": "Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "271",
+    "id_khachsan": "136",
+    "ten_loaiphong": "Luxury Villa 3 Phòng Ngủ",
+    "suc_chua": 6,
+    "gia_moi_dem": "4320000.00",
+    "dien_tich": 160,
+    "mo_ta_lp": "Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "272",
+    "id_khachsan": "137",
+    "ten_loaiphong": "Signature Boutique Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "1310000.00",
+    "dien_tich": 30,
+    "mo_ta_lp": "Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "273",
+    "id_khachsan": "137",
+    "ten_loaiphong": "Romantic Bathtub Suite",
+    "suc_chua": 2,
+    "gia_moi_dem": "1830000.00",
+    "dien_tich": 44,
+    "mo_ta_lp": "Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "274",
+    "id_khachsan": "138",
+    "ten_loaiphong": "Superior Business King",
+    "suc_chua": 2,
+    "gia_moi_dem": "1130000.00",
+    "dien_tich": 28,
+    "mo_ta_lp": "Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",
+    "gia_theo_gio": "260000.00"
+  },
+  {
+    "id_loaiphong": "275",
+    "id_khachsan": "138",
+    "ten_loaiphong": "Family Deluxe 2 Giường Đôi",
+    "suc_chua": 4,
+    "gia_moi_dem": "1700000.00",
+    "dien_tich": 46,
+    "mo_ta_lp": "Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",
+    "gia_theo_gio": "390000.00"
+  },
+  {
+    "id_loaiphong": "276",
+    "id_khachsan": "139",
+    "ten_loaiphong": "Cine Studio Máy Chiếu & Ban Công",
+    "suc_chua": 2,
+    "gia_moi_dem": "640000.00",
+    "dien_tich": 26,
+    "mo_ta_lp": "Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",
+    "gia_theo_gio": "145000.00"
+  },
+  {
+    "id_loaiphong": "277",
+    "id_khachsan": "139",
+    "ten_loaiphong": "Loft Căn Hộ Nhóm Bạn 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "990000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.",
+    "gia_theo_gio": "230000.00"
+  },
+  {
+    "id_loaiphong": "278",
+    "id_khachsan": "140",
+    "ten_loaiphong": "Standard Cozy Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "320000.00",
+    "dien_tich": 20,
+    "mo_ta_lp": "Sạch sẽ, máy lạnh Inverter, hỗ trợ đặt theo giờ linh hoạt 2h–6h.",
+    "gia_theo_gio": "75000.00"
+  },
+  {
+    "id_loaiphong": "279",
+    "id_khachsan": "140",
+    "ten_loaiphong": "Deluxe Cửa Sổ Thoáng",
+    "suc_chua": 2,
+    "gia_moi_dem": "430000.00",
+    "dien_tich": 25,
+    "mo_ta_lp": "Phòng rộng có cửa sổ lớn, Smart TV, nước nóng ổn định.",
+    "gia_theo_gio": "100000.00"
+  },
+  {
+    "id_loaiphong": "280",
+    "id_khachsan": "141",
+    "ten_loaiphong": "Deluxe Balcony View Đẹp",
+    "suc_chua": 2,
+    "gia_moi_dem": "2210000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "281",
+    "id_khachsan": "141",
+    "ten_loaiphong": "Family Grand Suite 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "3650000.00",
+    "dien_tich": 78,
+    "mo_ta_lp": "Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "282",
+    "id_khachsan": "142",
+    "ten_loaiphong": "Private Pool Villa 2 Phòng Ngủ",
+    "suc_chua": 4,
+    "gia_moi_dem": "3160000.00",
+    "dien_tich": 115,
+    "mo_ta_lp": "Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "283",
+    "id_khachsan": "142",
+    "ten_loaiphong": "Luxury Villa 3 Phòng Ngủ",
+    "suc_chua": 6,
+    "gia_moi_dem": "4580000.00",
+    "dien_tich": 160,
+    "mo_ta_lp": "Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "284",
+    "id_khachsan": "143",
+    "ten_loaiphong": "Signature Boutique Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "1380000.00",
+    "dien_tich": 30,
+    "mo_ta_lp": "Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "285",
+    "id_khachsan": "143",
+    "ten_loaiphong": "Romantic Bathtub Suite",
+    "suc_chua": 2,
+    "gia_moi_dem": "1930000.00",
+    "dien_tich": 44,
+    "mo_ta_lp": "Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "286",
+    "id_khachsan": "144",
+    "ten_loaiphong": "Superior Business King",
+    "suc_chua": 2,
+    "gia_moi_dem": "1200000.00",
+    "dien_tich": 28,
+    "mo_ta_lp": "Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",
+    "gia_theo_gio": "275000.00"
+  },
+  {
+    "id_loaiphong": "287",
+    "id_khachsan": "144",
+    "ten_loaiphong": "Family Deluxe 2 Giường Đôi",
+    "suc_chua": 4,
+    "gia_moi_dem": "1800000.00",
+    "dien_tich": 46,
+    "mo_ta_lp": "Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",
+    "gia_theo_gio": "415000.00"
+  },
+  {
+    "id_loaiphong": "288",
+    "id_khachsan": "145",
+    "ten_loaiphong": "Cine Studio Máy Chiếu & Ban Công",
+    "suc_chua": 2,
+    "gia_moi_dem": "500000.00",
+    "dien_tich": 26,
+    "mo_ta_lp": "Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",
+    "gia_theo_gio": "115000.00"
+  },
+  {
+    "id_loaiphong": "289",
+    "id_khachsan": "145",
+    "ten_loaiphong": "Loft Căn Hộ Nhóm Bạn 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "780000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.",
+    "gia_theo_gio": "180000.00"
+  },
+  {
+    "id_loaiphong": "290",
+    "id_khachsan": "146",
+    "ten_loaiphong": "Standard Cozy Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "350000.00",
+    "dien_tich": 20,
+    "mo_ta_lp": "Sạch sẽ, máy lạnh Inverter, hỗ trợ đặt theo giờ linh hoạt 2h–6h.",
+    "gia_theo_gio": "80000.00"
+  },
+  {
+    "id_loaiphong": "291",
+    "id_khachsan": "146",
+    "ten_loaiphong": "Deluxe Cửa Sổ Thoáng",
+    "suc_chua": 2,
+    "gia_moi_dem": "470000.00",
+    "dien_tich": 25,
+    "mo_ta_lp": "Phòng rộng có cửa sổ lớn, Smart TV, nước nóng ổn định.",
+    "gia_theo_gio": "110000.00"
+  },
+  {
+    "id_loaiphong": "292",
+    "id_khachsan": "147",
+    "ten_loaiphong": "Deluxe Balcony View Đẹp",
+    "suc_chua": 2,
+    "gia_moi_dem": "2350000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "293",
+    "id_khachsan": "147",
+    "ten_loaiphong": "Family Grand Suite 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "3880000.00",
+    "dien_tich": 78,
+    "mo_ta_lp": "Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "294",
+    "id_khachsan": "148",
+    "ten_loaiphong": "Private Pool Villa 2 Phòng Ngủ",
+    "suc_chua": 4,
+    "gia_moi_dem": "3350000.00",
+    "dien_tich": 115,
+    "mo_ta_lp": "Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "295",
+    "id_khachsan": "148",
+    "ten_loaiphong": "Luxury Villa 3 Phòng Ngủ",
+    "suc_chua": 6,
+    "gia_moi_dem": "4860000.00",
+    "dien_tich": 160,
+    "mo_ta_lp": "Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "296",
+    "id_khachsan": "149",
+    "ten_loaiphong": "Signature Boutique Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "1460000.00",
+    "dien_tich": 30,
+    "mo_ta_lp": "Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "297",
+    "id_khachsan": "149",
+    "ten_loaiphong": "Romantic Bathtub Suite",
+    "suc_chua": 2,
+    "gia_moi_dem": "2040000.00",
+    "dien_tich": 44,
+    "mo_ta_lp": "Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "298",
+    "id_khachsan": "150",
+    "ten_loaiphong": "Superior Business King",
+    "suc_chua": 2,
+    "gia_moi_dem": "950000.00",
+    "dien_tich": 28,
+    "mo_ta_lp": "Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",
+    "gia_theo_gio": "220000.00"
+  },
+  {
+    "id_loaiphong": "299",
+    "id_khachsan": "150",
+    "ten_loaiphong": "Family Deluxe 2 Giường Đôi",
+    "suc_chua": 4,
+    "gia_moi_dem": "1430000.00",
+    "dien_tich": 46,
+    "mo_ta_lp": "Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",
+    "gia_theo_gio": "330000.00"
+  },
+  {
+    "id_loaiphong": "300",
+    "id_khachsan": "151",
+    "ten_loaiphong": "Cine Studio Máy Chiếu & Ban Công",
+    "suc_chua": 2,
+    "gia_moi_dem": "540000.00",
+    "dien_tich": 26,
+    "mo_ta_lp": "Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",
+    "gia_theo_gio": "125000.00"
+  },
+  {
+    "id_loaiphong": "301",
+    "id_khachsan": "151",
+    "ten_loaiphong": "Loft Căn Hộ Nhóm Bạn 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "840000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.",
+    "gia_theo_gio": "195000.00"
+  },
+  {
+    "id_loaiphong": "302",
+    "id_khachsan": "152",
+    "ten_loaiphong": "Standard Cozy Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "370000.00",
+    "dien_tich": 20,
+    "mo_ta_lp": "Sạch sẽ, máy lạnh Inverter, hỗ trợ đặt theo giờ linh hoạt 2h–6h.",
+    "gia_theo_gio": "85000.00"
+  },
+  {
+    "id_loaiphong": "303",
+    "id_khachsan": "152",
+    "ten_loaiphong": "Deluxe Cửa Sổ Thoáng",
+    "suc_chua": 2,
+    "gia_moi_dem": "500000.00",
+    "dien_tich": 25,
+    "mo_ta_lp": "Phòng rộng có cửa sổ lớn, Smart TV, nước nóng ổn định.",
+    "gia_theo_gio": "115000.00"
+  },
+  {
+    "id_loaiphong": "304",
+    "id_khachsan": "153",
+    "ten_loaiphong": "Deluxe Balcony View Đẹp",
+    "suc_chua": 2,
+    "gia_moi_dem": "2480000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "305",
+    "id_khachsan": "153",
+    "ten_loaiphong": "Family Grand Suite 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "4090000.00",
+    "dien_tich": 78,
+    "mo_ta_lp": "Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "306",
+    "id_khachsan": "154",
+    "ten_loaiphong": "Private Pool Villa 2 Phòng Ngủ",
+    "suc_chua": 4,
+    "gia_moi_dem": "3530000.00",
+    "dien_tich": 115,
+    "mo_ta_lp": "Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "307",
+    "id_khachsan": "154",
+    "ten_loaiphong": "Luxury Villa 3 Phòng Ngủ",
+    "suc_chua": 6,
+    "gia_moi_dem": "5120000.00",
+    "dien_tich": 160,
+    "mo_ta_lp": "Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "308",
+    "id_khachsan": "155",
+    "ten_loaiphong": "Signature Boutique Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "1150000.00",
+    "dien_tich": 30,
+    "mo_ta_lp": "Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "309",
+    "id_khachsan": "155",
+    "ten_loaiphong": "Romantic Bathtub Suite",
+    "suc_chua": 2,
+    "gia_moi_dem": "1610000.00",
+    "dien_tich": 44,
+    "mo_ta_lp": "Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "310",
+    "id_khachsan": "156",
+    "ten_loaiphong": "Superior Business King",
+    "suc_chua": 2,
+    "gia_moi_dem": "1010000.00",
+    "dien_tich": 28,
+    "mo_ta_lp": "Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",
+    "gia_theo_gio": "230000.00"
+  },
+  {
+    "id_loaiphong": "311",
+    "id_khachsan": "156",
+    "ten_loaiphong": "Family Deluxe 2 Giường Đôi",
+    "suc_chua": 4,
+    "gia_moi_dem": "1520000.00",
+    "dien_tich": 46,
+    "mo_ta_lp": "Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",
+    "gia_theo_gio": "350000.00"
+  },
+  {
+    "id_loaiphong": "312",
+    "id_khachsan": "157",
+    "ten_loaiphong": "Cine Studio Máy Chiếu & Ban Công",
+    "suc_chua": 2,
+    "gia_moi_dem": "570000.00",
+    "dien_tich": 26,
+    "mo_ta_lp": "Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",
+    "gia_theo_gio": "130000.00"
+  },
+  {
+    "id_loaiphong": "313",
+    "id_khachsan": "157",
+    "ten_loaiphong": "Loft Căn Hộ Nhóm Bạn 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "880000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.",
+    "gia_theo_gio": "200000.00"
+  },
+  {
+    "id_loaiphong": "314",
+    "id_khachsan": "158",
+    "ten_loaiphong": "Deluxe Balcony View Đẹp",
+    "suc_chua": 2,
+    "gia_moi_dem": "2070000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "315",
+    "id_khachsan": "158",
+    "ten_loaiphong": "Family Grand Suite 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "3420000.00",
+    "dien_tich": 78,
+    "mo_ta_lp": "Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "316",
+    "id_khachsan": "159",
+    "ten_loaiphong": "Private Pool Villa 2 Phòng Ngủ",
+    "suc_chua": 4,
+    "gia_moi_dem": "2980000.00",
+    "dien_tich": 115,
+    "mo_ta_lp": "Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "317",
+    "id_khachsan": "159",
+    "ten_loaiphong": "Luxury Villa 3 Phòng Ngủ",
+    "suc_chua": 6,
+    "gia_moi_dem": "4320000.00",
+    "dien_tich": 160,
+    "mo_ta_lp": "Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "318",
+    "id_khachsan": "160",
+    "ten_loaiphong": "Signature Boutique Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "1310000.00",
+    "dien_tich": 30,
+    "mo_ta_lp": "Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "319",
+    "id_khachsan": "160",
+    "ten_loaiphong": "Romantic Bathtub Suite",
+    "suc_chua": 2,
+    "gia_moi_dem": "1830000.00",
+    "dien_tich": 44,
+    "mo_ta_lp": "Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "320",
+    "id_khachsan": "161",
+    "ten_loaiphong": "Superior Business King",
+    "suc_chua": 2,
+    "gia_moi_dem": "1130000.00",
+    "dien_tich": 28,
+    "mo_ta_lp": "Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",
+    "gia_theo_gio": "260000.00"
+  },
+  {
+    "id_loaiphong": "321",
+    "id_khachsan": "161",
+    "ten_loaiphong": "Family Deluxe 2 Giường Đôi",
+    "suc_chua": 4,
+    "gia_moi_dem": "1700000.00",
+    "dien_tich": 46,
+    "mo_ta_lp": "Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",
+    "gia_theo_gio": "390000.00"
+  },
+  {
+    "id_loaiphong": "322",
+    "id_khachsan": "162",
+    "ten_loaiphong": "Cine Studio Máy Chiếu & Ban Công",
+    "suc_chua": 2,
+    "gia_moi_dem": "640000.00",
+    "dien_tich": 26,
+    "mo_ta_lp": "Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",
+    "gia_theo_gio": "145000.00"
+  },
+  {
+    "id_loaiphong": "323",
+    "id_khachsan": "162",
+    "ten_loaiphong": "Loft Căn Hộ Nhóm Bạn 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "990000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.",
+    "gia_theo_gio": "230000.00"
+  },
+  {
+    "id_loaiphong": "324",
+    "id_khachsan": "163",
+    "ten_loaiphong": "Standard Cozy Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "320000.00",
+    "dien_tich": 20,
+    "mo_ta_lp": "Sạch sẽ, máy lạnh Inverter, hỗ trợ đặt theo giờ linh hoạt 2h–6h.",
+    "gia_theo_gio": "75000.00"
+  },
+  {
+    "id_loaiphong": "325",
+    "id_khachsan": "163",
+    "ten_loaiphong": "Deluxe Cửa Sổ Thoáng",
+    "suc_chua": 2,
+    "gia_moi_dem": "430000.00",
+    "dien_tich": 25,
+    "mo_ta_lp": "Phòng rộng có cửa sổ lớn, Smart TV, nước nóng ổn định.",
+    "gia_theo_gio": "100000.00"
+  },
+  {
+    "id_loaiphong": "326",
+    "id_khachsan": "164",
+    "ten_loaiphong": "Deluxe Balcony View Đẹp",
+    "suc_chua": 2,
+    "gia_moi_dem": "2210000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "327",
+    "id_khachsan": "164",
+    "ten_loaiphong": "Family Grand Suite 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "3650000.00",
+    "dien_tich": 78,
+    "mo_ta_lp": "Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "328",
+    "id_khachsan": "165",
+    "ten_loaiphong": "Private Pool Villa 2 Phòng Ngủ",
+    "suc_chua": 4,
+    "gia_moi_dem": "3160000.00",
+    "dien_tich": 115,
+    "mo_ta_lp": "Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "329",
+    "id_khachsan": "165",
+    "ten_loaiphong": "Luxury Villa 3 Phòng Ngủ",
+    "suc_chua": 6,
+    "gia_moi_dem": "4580000.00",
+    "dien_tich": 160,
+    "mo_ta_lp": "Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "330",
+    "id_khachsan": "166",
+    "ten_loaiphong": "Signature Boutique Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "1380000.00",
+    "dien_tich": 30,
+    "mo_ta_lp": "Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "331",
+    "id_khachsan": "166",
+    "ten_loaiphong": "Romantic Bathtub Suite",
+    "suc_chua": 2,
+    "gia_moi_dem": "1930000.00",
+    "dien_tich": 44,
+    "mo_ta_lp": "Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "332",
+    "id_khachsan": "167",
+    "ten_loaiphong": "Superior Business King",
+    "suc_chua": 2,
+    "gia_moi_dem": "1200000.00",
+    "dien_tich": 28,
+    "mo_ta_lp": "Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",
+    "gia_theo_gio": "275000.00"
+  },
+  {
+    "id_loaiphong": "333",
+    "id_khachsan": "167",
+    "ten_loaiphong": "Family Deluxe 2 Giường Đôi",
+    "suc_chua": 4,
+    "gia_moi_dem": "1800000.00",
+    "dien_tich": 46,
+    "mo_ta_lp": "Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",
+    "gia_theo_gio": "415000.00"
+  },
+  {
+    "id_loaiphong": "334",
+    "id_khachsan": "168",
+    "ten_loaiphong": "Cine Studio Máy Chiếu & Ban Công",
+    "suc_chua": 2,
+    "gia_moi_dem": "500000.00",
+    "dien_tich": 26,
+    "mo_ta_lp": "Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",
+    "gia_theo_gio": "115000.00"
+  },
+  {
+    "id_loaiphong": "335",
+    "id_khachsan": "168",
+    "ten_loaiphong": "Loft Căn Hộ Nhóm Bạn 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "780000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.",
+    "gia_theo_gio": "180000.00"
+  },
+  {
+    "id_loaiphong": "336",
+    "id_khachsan": "169",
+    "ten_loaiphong": "Standard Cozy Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "350000.00",
+    "dien_tich": 20,
+    "mo_ta_lp": "Sạch sẽ, máy lạnh Inverter, hỗ trợ đặt theo giờ linh hoạt 2h–6h.",
+    "gia_theo_gio": "80000.00"
+  },
+  {
+    "id_loaiphong": "337",
+    "id_khachsan": "169",
+    "ten_loaiphong": "Deluxe Cửa Sổ Thoáng",
+    "suc_chua": 2,
+    "gia_moi_dem": "470000.00",
+    "dien_tich": 25,
+    "mo_ta_lp": "Phòng rộng có cửa sổ lớn, Smart TV, nước nóng ổn định.",
+    "gia_theo_gio": "110000.00"
+  },
+  {
+    "id_loaiphong": "338",
+    "id_khachsan": "170",
+    "ten_loaiphong": "Deluxe Balcony View Đẹp",
+    "suc_chua": 2,
+    "gia_moi_dem": "2350000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "339",
+    "id_khachsan": "170",
+    "ten_loaiphong": "Family Grand Suite 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "3880000.00",
+    "dien_tich": 78,
+    "mo_ta_lp": "Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "340",
+    "id_khachsan": "171",
+    "ten_loaiphong": "Private Pool Villa 2 Phòng Ngủ",
+    "suc_chua": 4,
+    "gia_moi_dem": "3350000.00",
+    "dien_tich": 115,
+    "mo_ta_lp": "Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "341",
+    "id_khachsan": "171",
+    "ten_loaiphong": "Luxury Villa 3 Phòng Ngủ",
+    "suc_chua": 6,
+    "gia_moi_dem": "4860000.00",
+    "dien_tich": 160,
+    "mo_ta_lp": "Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "342",
+    "id_khachsan": "172",
+    "ten_loaiphong": "Signature Boutique Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "1460000.00",
+    "dien_tich": 30,
+    "mo_ta_lp": "Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "343",
+    "id_khachsan": "172",
+    "ten_loaiphong": "Romantic Bathtub Suite",
+    "suc_chua": 2,
+    "gia_moi_dem": "2040000.00",
+    "dien_tich": 44,
+    "mo_ta_lp": "Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "344",
+    "id_khachsan": "173",
+    "ten_loaiphong": "Superior Business King",
+    "suc_chua": 2,
+    "gia_moi_dem": "950000.00",
+    "dien_tich": 28,
+    "mo_ta_lp": "Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",
+    "gia_theo_gio": "220000.00"
+  },
+  {
+    "id_loaiphong": "345",
+    "id_khachsan": "173",
+    "ten_loaiphong": "Family Deluxe 2 Giường Đôi",
+    "suc_chua": 4,
+    "gia_moi_dem": "1430000.00",
+    "dien_tich": 46,
+    "mo_ta_lp": "Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",
+    "gia_theo_gio": "330000.00"
+  },
+  {
+    "id_loaiphong": "346",
+    "id_khachsan": "174",
+    "ten_loaiphong": "Cine Studio Máy Chiếu & Ban Công",
+    "suc_chua": 2,
+    "gia_moi_dem": "540000.00",
+    "dien_tich": 26,
+    "mo_ta_lp": "Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",
+    "gia_theo_gio": "125000.00"
+  },
+  {
+    "id_loaiphong": "347",
+    "id_khachsan": "174",
+    "ten_loaiphong": "Loft Căn Hộ Nhóm Bạn 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "840000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.",
+    "gia_theo_gio": "195000.00"
+  },
+  {
+    "id_loaiphong": "348",
+    "id_khachsan": "175",
+    "ten_loaiphong": "Standard Cozy Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "370000.00",
+    "dien_tich": 20,
+    "mo_ta_lp": "Sạch sẽ, máy lạnh Inverter, hỗ trợ đặt theo giờ linh hoạt 2h–6h.",
+    "gia_theo_gio": "85000.00"
+  },
+  {
+    "id_loaiphong": "349",
+    "id_khachsan": "175",
+    "ten_loaiphong": "Deluxe Cửa Sổ Thoáng",
+    "suc_chua": 2,
+    "gia_moi_dem": "500000.00",
+    "dien_tich": 25,
+    "mo_ta_lp": "Phòng rộng có cửa sổ lớn, Smart TV, nước nóng ổn định.",
+    "gia_theo_gio": "115000.00"
+  },
+  {
+    "id_loaiphong": "350",
+    "id_khachsan": "176",
+    "ten_loaiphong": "Deluxe Balcony View Đẹp",
+    "suc_chua": 2,
+    "gia_moi_dem": "2480000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "351",
+    "id_khachsan": "176",
+    "ten_loaiphong": "Family Grand Suite 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "4090000.00",
+    "dien_tich": 78,
+    "mo_ta_lp": "Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "352",
+    "id_khachsan": "177",
+    "ten_loaiphong": "Private Pool Villa 2 Phòng Ngủ",
+    "suc_chua": 4,
+    "gia_moi_dem": "3530000.00",
+    "dien_tich": 115,
+    "mo_ta_lp": "Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "353",
+    "id_khachsan": "177",
+    "ten_loaiphong": "Luxury Villa 3 Phòng Ngủ",
+    "suc_chua": 6,
+    "gia_moi_dem": "5120000.00",
+    "dien_tich": 160,
+    "mo_ta_lp": "Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "354",
+    "id_khachsan": "178",
+    "ten_loaiphong": "Signature Boutique Queen",
+    "suc_chua": 2,
+    "gia_moi_dem": "1150000.00",
+    "dien_tich": 30,
+    "mo_ta_lp": "Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "355",
+    "id_khachsan": "178",
+    "ten_loaiphong": "Romantic Bathtub Suite",
+    "suc_chua": 2,
+    "gia_moi_dem": "1610000.00",
+    "dien_tich": 44,
+    "mo_ta_lp": "Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+    "gia_theo_gio": null
+  },
+  {
+    "id_loaiphong": "356",
+    "id_khachsan": "179",
+    "ten_loaiphong": "Superior Business King",
+    "suc_chua": 2,
+    "gia_moi_dem": "1010000.00",
+    "dien_tich": 28,
+    "mo_ta_lp": "Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",
+    "gia_theo_gio": "230000.00"
+  },
+  {
+    "id_loaiphong": "357",
+    "id_khachsan": "179",
+    "ten_loaiphong": "Family Deluxe 2 Giường Đôi",
+    "suc_chua": 4,
+    "gia_moi_dem": "1520000.00",
+    "dien_tich": 46,
+    "mo_ta_lp": "Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",
+    "gia_theo_gio": "350000.00"
+  },
+  {
+    "id_loaiphong": "358",
+    "id_khachsan": "180",
+    "ten_loaiphong": "Cine Studio Máy Chiếu & Ban Công",
+    "suc_chua": 2,
+    "gia_moi_dem": "570000.00",
+    "dien_tich": 26,
+    "mo_ta_lp": "Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",
+    "gia_theo_gio": "130000.00"
+  },
+  {
+    "id_loaiphong": "359",
+    "id_khachsan": "180",
+    "ten_loaiphong": "Loft Căn Hộ Nhóm Bạn 4 Khách",
+    "suc_chua": 4,
+    "gia_moi_dem": "880000.00",
+    "dien_tich": 42,
+    "mo_ta_lp": "Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.",
+    "gia_theo_gio": "200000.00"
   }
 ]

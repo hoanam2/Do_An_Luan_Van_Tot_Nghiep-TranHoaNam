@@ -484,5 +484,2723 @@
     "noi_dung": "Giá cả rất phù hợp, máy lạnh mát sâu, Wi-Fi mạnh. Sẽ quay lại đặt tiếp vào cuối tuần.",
     "phan_hoi_ncc": null,
     "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "55",
+    "id_nguoidung": "4",
+    "id_khachsan": "30",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng như hình ảnh, nhân viên lễ tân nhiệt tình và hỗ trợ nhận phòng cực nhanh. Sẽ quay lại lần sau!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "56",
+    "id_nguoidung": "5",
+    "id_khachsan": "30",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian thoáng và yên tĩnh, mức giá rất hợp lý so với chất lượng dịch vụ.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "57",
+    "id_nguoidung": "5",
+    "id_khachsan": "31",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian thoáng và yên tĩnh, mức giá rất hợp lý so với chất lượng dịch vụ.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "58",
+    "id_nguoidung": "7",
+    "id_khachsan": "31",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm tuyệt vời cho chuyến nghỉ dưỡng cuối tuần! Tiện nghi đầy đủ, view đẹp và bữa sáng rất ngon.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "59",
+    "id_nguoidung": "7",
+    "id_khachsan": "32",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm tuyệt vời cho chuyến nghỉ dưỡng cuối tuần! Tiện nghi đầy đủ, view đẹp và bữa sáng rất ngon.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "60",
+    "id_nguoidung": "8",
+    "id_khachsan": "32",
+    "so_sao": 5,
+    "noi_dung": "Cực kỳ hài lòng, phòng thơm tho ấm cúng, check-in nhanh gọn, rất phù hợp cho cặp đôi và gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "61",
+    "id_nguoidung": "8",
+    "id_khachsan": "33",
+    "so_sao": 5,
+    "noi_dung": "Cực kỳ hài lòng, phòng thơm tho ấm cúng, check-in nhanh gọn, rất phù hợp cho cặp đôi và gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "62",
+    "id_nguoidung": "9",
+    "id_khachsan": "33",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng như hình ảnh, nhân viên lễ tân nhiệt tình và hỗ trợ nhận phòng cực nhanh. Sẽ quay lại lần sau!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "63",
+    "id_nguoidung": "9",
+    "id_khachsan": "34",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng như hình ảnh, nhân viên lễ tân nhiệt tình và hỗ trợ nhận phòng cực nhanh. Sẽ quay lại lần sau!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "64",
+    "id_nguoidung": "10",
+    "id_khachsan": "34",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian thoáng và yên tĩnh, mức giá rất hợp lý so với chất lượng dịch vụ.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "65",
+    "id_nguoidung": "10",
+    "id_khachsan": "35",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian thoáng và yên tĩnh, mức giá rất hợp lý so với chất lượng dịch vụ.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "66",
+    "id_nguoidung": "11",
+    "id_khachsan": "35",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm tuyệt vời cho chuyến nghỉ dưỡng cuối tuần! Tiện nghi đầy đủ, view đẹp và bữa sáng rất ngon.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "67",
+    "id_nguoidung": "11",
+    "id_khachsan": "36",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm tuyệt vời cho chuyến nghỉ dưỡng cuối tuần! Tiện nghi đầy đủ, view đẹp và bữa sáng rất ngon.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "68",
+    "id_nguoidung": "17",
+    "id_khachsan": "36",
+    "so_sao": 5,
+    "noi_dung": "Cực kỳ hài lòng, phòng thơm tho ấm cúng, check-in nhanh gọn, rất phù hợp cho cặp đôi và gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "69",
+    "id_nguoidung": "17",
+    "id_khachsan": "37",
+    "so_sao": 5,
+    "noi_dung": "Cực kỳ hài lòng, phòng thơm tho ấm cúng, check-in nhanh gọn, rất phù hợp cho cặp đôi và gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "70",
+    "id_nguoidung": "18",
+    "id_khachsan": "37",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng như hình ảnh, nhân viên lễ tân nhiệt tình và hỗ trợ nhận phòng cực nhanh. Sẽ quay lại lần sau!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "71",
+    "id_nguoidung": "18",
+    "id_khachsan": "38",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng như hình ảnh, nhân viên lễ tân nhiệt tình và hỗ trợ nhận phòng cực nhanh. Sẽ quay lại lần sau!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "72",
+    "id_nguoidung": "19",
+    "id_khachsan": "38",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian thoáng và yên tĩnh, mức giá rất hợp lý so với chất lượng dịch vụ.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "73",
+    "id_nguoidung": "19",
+    "id_khachsan": "39",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian thoáng và yên tĩnh, mức giá rất hợp lý so với chất lượng dịch vụ.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "74",
+    "id_nguoidung": "4",
+    "id_khachsan": "39",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm tuyệt vời cho chuyến nghỉ dưỡng cuối tuần! Tiện nghi đầy đủ, view đẹp và bữa sáng rất ngon.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "75",
+    "id_nguoidung": "4",
+    "id_khachsan": "40",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm tuyệt vời cho chuyến nghỉ dưỡng cuối tuần! Tiện nghi đầy đủ, view đẹp và bữa sáng rất ngon.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "76",
+    "id_nguoidung": "5",
+    "id_khachsan": "40",
+    "so_sao": 5,
+    "noi_dung": "Cực kỳ hài lòng, phòng thơm tho ấm cúng, check-in nhanh gọn, rất phù hợp cho cặp đôi và gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "77",
+    "id_nguoidung": "5",
+    "id_khachsan": "41",
+    "so_sao": 5,
+    "noi_dung": "Cực kỳ hài lòng, phòng thơm tho ấm cúng, check-in nhanh gọn, rất phù hợp cho cặp đôi và gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "78",
+    "id_nguoidung": "7",
+    "id_khachsan": "41",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng như hình ảnh, nhân viên lễ tân nhiệt tình và hỗ trợ nhận phòng cực nhanh. Sẽ quay lại lần sau!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "79",
+    "id_nguoidung": "7",
+    "id_khachsan": "42",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng như hình ảnh, nhân viên lễ tân nhiệt tình và hỗ trợ nhận phòng cực nhanh. Sẽ quay lại lần sau!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "80",
+    "id_nguoidung": "8",
+    "id_khachsan": "42",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian thoáng và yên tĩnh, mức giá rất hợp lý so với chất lượng dịch vụ.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "81",
+    "id_nguoidung": "8",
+    "id_khachsan": "43",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian thoáng và yên tĩnh, mức giá rất hợp lý so với chất lượng dịch vụ.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "82",
+    "id_nguoidung": "9",
+    "id_khachsan": "43",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm tuyệt vời cho chuyến nghỉ dưỡng cuối tuần! Tiện nghi đầy đủ, view đẹp và bữa sáng rất ngon.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "83",
+    "id_nguoidung": "9",
+    "id_khachsan": "44",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm tuyệt vời cho chuyến nghỉ dưỡng cuối tuần! Tiện nghi đầy đủ, view đẹp và bữa sáng rất ngon.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "84",
+    "id_nguoidung": "10",
+    "id_khachsan": "44",
+    "so_sao": 5,
+    "noi_dung": "Cực kỳ hài lòng, phòng thơm tho ấm cúng, check-in nhanh gọn, rất phù hợp cho cặp đôi và gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "85",
+    "id_nguoidung": "10",
+    "id_khachsan": "45",
+    "so_sao": 5,
+    "noi_dung": "Cực kỳ hài lòng, phòng thơm tho ấm cúng, check-in nhanh gọn, rất phù hợp cho cặp đôi và gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "86",
+    "id_nguoidung": "11",
+    "id_khachsan": "45",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng như hình ảnh, nhân viên lễ tân nhiệt tình và hỗ trợ nhận phòng cực nhanh. Sẽ quay lại lần sau!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "87",
+    "id_nguoidung": "11",
+    "id_khachsan": "46",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng như hình ảnh, nhân viên lễ tân nhiệt tình và hỗ trợ nhận phòng cực nhanh. Sẽ quay lại lần sau!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "88",
+    "id_nguoidung": "17",
+    "id_khachsan": "46",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian thoáng và yên tĩnh, mức giá rất hợp lý so với chất lượng dịch vụ.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "89",
+    "id_nguoidung": "17",
+    "id_khachsan": "47",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian thoáng và yên tĩnh, mức giá rất hợp lý so với chất lượng dịch vụ.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "90",
+    "id_nguoidung": "18",
+    "id_khachsan": "47",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm tuyệt vời cho chuyến nghỉ dưỡng cuối tuần! Tiện nghi đầy đủ, view đẹp và bữa sáng rất ngon.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "91",
+    "id_nguoidung": "18",
+    "id_khachsan": "48",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm tuyệt vời cho chuyến nghỉ dưỡng cuối tuần! Tiện nghi đầy đủ, view đẹp và bữa sáng rất ngon.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "92",
+    "id_nguoidung": "19",
+    "id_khachsan": "48",
+    "so_sao": 5,
+    "noi_dung": "Cực kỳ hài lòng, phòng thơm tho ấm cúng, check-in nhanh gọn, rất phù hợp cho cặp đôi và gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "93",
+    "id_nguoidung": "19",
+    "id_khachsan": "49",
+    "so_sao": 5,
+    "noi_dung": "Cực kỳ hài lòng, phòng thơm tho ấm cúng, check-in nhanh gọn, rất phù hợp cho cặp đôi và gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "94",
+    "id_nguoidung": "4",
+    "id_khachsan": "49",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng như hình ảnh, nhân viên lễ tân nhiệt tình và hỗ trợ nhận phòng cực nhanh. Sẽ quay lại lần sau!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "95",
+    "id_nguoidung": "4",
+    "id_khachsan": "50",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng như hình ảnh, nhân viên lễ tân nhiệt tình và hỗ trợ nhận phòng cực nhanh. Sẽ quay lại lần sau!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "96",
+    "id_nguoidung": "5",
+    "id_khachsan": "50",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian thoáng và yên tĩnh, mức giá rất hợp lý so với chất lượng dịch vụ.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "97",
+    "id_nguoidung": "5",
+    "id_khachsan": "51",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian thoáng và yên tĩnh, mức giá rất hợp lý so với chất lượng dịch vụ.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "98",
+    "id_nguoidung": "7",
+    "id_khachsan": "51",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm tuyệt vời cho chuyến nghỉ dưỡng cuối tuần! Tiện nghi đầy đủ, view đẹp và bữa sáng rất ngon.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "99",
+    "id_nguoidung": "7",
+    "id_khachsan": "52",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm tuyệt vời cho chuyến nghỉ dưỡng cuối tuần! Tiện nghi đầy đủ, view đẹp và bữa sáng rất ngon.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "100",
+    "id_nguoidung": "8",
+    "id_khachsan": "52",
+    "so_sao": 5,
+    "noi_dung": "Cực kỳ hài lòng, phòng thơm tho ấm cúng, check-in nhanh gọn, rất phù hợp cho cặp đôi và gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "101",
+    "id_nguoidung": "8",
+    "id_khachsan": "53",
+    "so_sao": 5,
+    "noi_dung": "Cực kỳ hài lòng, phòng thơm tho ấm cúng, check-in nhanh gọn, rất phù hợp cho cặp đôi và gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "102",
+    "id_nguoidung": "9",
+    "id_khachsan": "53",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng như hình ảnh, nhân viên lễ tân nhiệt tình và hỗ trợ nhận phòng cực nhanh. Sẽ quay lại lần sau!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "103",
+    "id_nguoidung": "9",
+    "id_khachsan": "54",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng như hình ảnh, nhân viên lễ tân nhiệt tình và hỗ trợ nhận phòng cực nhanh. Sẽ quay lại lần sau!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "104",
+    "id_nguoidung": "10",
+    "id_khachsan": "54",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian thoáng và yên tĩnh, mức giá rất hợp lý so với chất lượng dịch vụ.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "105",
+    "id_nguoidung": "10",
+    "id_khachsan": "55",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian thoáng và yên tĩnh, mức giá rất hợp lý so với chất lượng dịch vụ.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "106",
+    "id_nguoidung": "11",
+    "id_khachsan": "55",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm tuyệt vời cho chuyến nghỉ dưỡng cuối tuần! Tiện nghi đầy đủ, view đẹp và bữa sáng rất ngon.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "107",
+    "id_nguoidung": "11",
+    "id_khachsan": "56",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm tuyệt vời cho chuyến nghỉ dưỡng cuối tuần! Tiện nghi đầy đủ, view đẹp và bữa sáng rất ngon.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "108",
+    "id_nguoidung": "17",
+    "id_khachsan": "56",
+    "so_sao": 5,
+    "noi_dung": "Cực kỳ hài lòng, phòng thơm tho ấm cúng, check-in nhanh gọn, rất phù hợp cho cặp đôi và gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "109",
+    "id_nguoidung": "17",
+    "id_khachsan": "57",
+    "so_sao": 5,
+    "noi_dung": "Cực kỳ hài lòng, phòng thơm tho ấm cúng, check-in nhanh gọn, rất phù hợp cho cặp đôi và gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "110",
+    "id_nguoidung": "18",
+    "id_khachsan": "57",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng như hình ảnh, nhân viên lễ tân nhiệt tình và hỗ trợ nhận phòng cực nhanh. Sẽ quay lại lần sau!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "111",
+    "id_nguoidung": "18",
+    "id_khachsan": "58",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng như hình ảnh, nhân viên lễ tân nhiệt tình và hỗ trợ nhận phòng cực nhanh. Sẽ quay lại lần sau!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "112",
+    "id_nguoidung": "19",
+    "id_khachsan": "58",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian thoáng và yên tĩnh, mức giá rất hợp lý so với chất lượng dịch vụ.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "113",
+    "id_nguoidung": "19",
+    "id_khachsan": "59",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian thoáng và yên tĩnh, mức giá rất hợp lý so với chất lượng dịch vụ.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "114",
+    "id_nguoidung": "4",
+    "id_khachsan": "59",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm tuyệt vời cho chuyến nghỉ dưỡng cuối tuần! Tiện nghi đầy đủ, view đẹp và bữa sáng rất ngon.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "115",
+    "id_nguoidung": "4",
+    "id_khachsan": "60",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "116",
+    "id_nguoidung": "5",
+    "id_khachsan": "60",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "117",
+    "id_nguoidung": "5",
+    "id_khachsan": "61",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "118",
+    "id_nguoidung": "7",
+    "id_khachsan": "61",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "119",
+    "id_nguoidung": "7",
+    "id_khachsan": "62",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "120",
+    "id_nguoidung": "8",
+    "id_khachsan": "62",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "121",
+    "id_nguoidung": "8",
+    "id_khachsan": "63",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "122",
+    "id_nguoidung": "9",
+    "id_khachsan": "63",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "123",
+    "id_nguoidung": "9",
+    "id_khachsan": "64",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "124",
+    "id_nguoidung": "10",
+    "id_khachsan": "64",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "125",
+    "id_nguoidung": "10",
+    "id_khachsan": "65",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "126",
+    "id_nguoidung": "11",
+    "id_khachsan": "65",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "127",
+    "id_nguoidung": "17",
+    "id_khachsan": "66",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "128",
+    "id_nguoidung": "18",
+    "id_khachsan": "66",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "129",
+    "id_nguoidung": "18",
+    "id_khachsan": "67",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "130",
+    "id_nguoidung": "19",
+    "id_khachsan": "67",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "131",
+    "id_nguoidung": "19",
+    "id_khachsan": "68",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "132",
+    "id_nguoidung": "20",
+    "id_khachsan": "68",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "133",
+    "id_nguoidung": "20",
+    "id_khachsan": "69",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "134",
+    "id_nguoidung": "21",
+    "id_khachsan": "69",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "135",
+    "id_nguoidung": "21",
+    "id_khachsan": "70",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "136",
+    "id_nguoidung": "22",
+    "id_khachsan": "70",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "137",
+    "id_nguoidung": "22",
+    "id_khachsan": "71",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "138",
+    "id_nguoidung": "23",
+    "id_khachsan": "71",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "139",
+    "id_nguoidung": "23",
+    "id_khachsan": "72",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "140",
+    "id_nguoidung": "24",
+    "id_khachsan": "72",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "141",
+    "id_nguoidung": "24",
+    "id_khachsan": "73",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "142",
+    "id_nguoidung": "4",
+    "id_khachsan": "73",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "143",
+    "id_nguoidung": "4",
+    "id_khachsan": "74",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "144",
+    "id_nguoidung": "5",
+    "id_khachsan": "74",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "145",
+    "id_nguoidung": "5",
+    "id_khachsan": "75",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "146",
+    "id_nguoidung": "7",
+    "id_khachsan": "75",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "147",
+    "id_nguoidung": "7",
+    "id_khachsan": "76",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "148",
+    "id_nguoidung": "8",
+    "id_khachsan": "76",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "149",
+    "id_nguoidung": "8",
+    "id_khachsan": "77",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "150",
+    "id_nguoidung": "9",
+    "id_khachsan": "77",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "151",
+    "id_nguoidung": "9",
+    "id_khachsan": "78",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "152",
+    "id_nguoidung": "10",
+    "id_khachsan": "78",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "153",
+    "id_nguoidung": "10",
+    "id_khachsan": "79",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "154",
+    "id_nguoidung": "11",
+    "id_khachsan": "79",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "155",
+    "id_nguoidung": "11",
+    "id_khachsan": "80",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "156",
+    "id_nguoidung": "17",
+    "id_khachsan": "80",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "157",
+    "id_nguoidung": "17",
+    "id_khachsan": "81",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "158",
+    "id_nguoidung": "18",
+    "id_khachsan": "81",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "159",
+    "id_nguoidung": "18",
+    "id_khachsan": "82",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "160",
+    "id_nguoidung": "19",
+    "id_khachsan": "82",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "161",
+    "id_nguoidung": "19",
+    "id_khachsan": "83",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "162",
+    "id_nguoidung": "20",
+    "id_khachsan": "83",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "163",
+    "id_nguoidung": "20",
+    "id_khachsan": "84",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "164",
+    "id_nguoidung": "21",
+    "id_khachsan": "84",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "165",
+    "id_nguoidung": "21",
+    "id_khachsan": "85",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "166",
+    "id_nguoidung": "22",
+    "id_khachsan": "85",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "167",
+    "id_nguoidung": "22",
+    "id_khachsan": "86",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "168",
+    "id_nguoidung": "23",
+    "id_khachsan": "86",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "169",
+    "id_nguoidung": "23",
+    "id_khachsan": "87",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "170",
+    "id_nguoidung": "24",
+    "id_khachsan": "87",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "171",
+    "id_nguoidung": "24",
+    "id_khachsan": "88",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "172",
+    "id_nguoidung": "4",
+    "id_khachsan": "88",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "173",
+    "id_nguoidung": "24",
+    "id_khachsan": "89",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "174",
+    "id_nguoidung": "4",
+    "id_khachsan": "89",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "175",
+    "id_nguoidung": "4",
+    "id_khachsan": "90",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "176",
+    "id_nguoidung": "5",
+    "id_khachsan": "90",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "177",
+    "id_nguoidung": "5",
+    "id_khachsan": "91",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "178",
+    "id_nguoidung": "7",
+    "id_khachsan": "91",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "179",
+    "id_nguoidung": "7",
+    "id_khachsan": "92",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "180",
+    "id_nguoidung": "8",
+    "id_khachsan": "92",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "181",
+    "id_nguoidung": "8",
+    "id_khachsan": "93",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "182",
+    "id_nguoidung": "9",
+    "id_khachsan": "93",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "183",
+    "id_nguoidung": "9",
+    "id_khachsan": "94",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "184",
+    "id_nguoidung": "10",
+    "id_khachsan": "94",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "185",
+    "id_nguoidung": "10",
+    "id_khachsan": "95",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "186",
+    "id_nguoidung": "11",
+    "id_khachsan": "95",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "187",
+    "id_nguoidung": "11",
+    "id_khachsan": "96",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "188",
+    "id_nguoidung": "17",
+    "id_khachsan": "96",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "189",
+    "id_nguoidung": "17",
+    "id_khachsan": "97",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "190",
+    "id_nguoidung": "18",
+    "id_khachsan": "97",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "191",
+    "id_nguoidung": "18",
+    "id_khachsan": "98",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "192",
+    "id_nguoidung": "19",
+    "id_khachsan": "98",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "193",
+    "id_nguoidung": "19",
+    "id_khachsan": "99",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "194",
+    "id_nguoidung": "20",
+    "id_khachsan": "99",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "195",
+    "id_nguoidung": "20",
+    "id_khachsan": "100",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "196",
+    "id_nguoidung": "21",
+    "id_khachsan": "100",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "197",
+    "id_nguoidung": "21",
+    "id_khachsan": "101",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "198",
+    "id_nguoidung": "22",
+    "id_khachsan": "101",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "199",
+    "id_nguoidung": "22",
+    "id_khachsan": "102",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "200",
+    "id_nguoidung": "23",
+    "id_khachsan": "102",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "201",
+    "id_nguoidung": "23",
+    "id_khachsan": "103",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "202",
+    "id_nguoidung": "24",
+    "id_khachsan": "103",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "203",
+    "id_nguoidung": "24",
+    "id_khachsan": "104",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "204",
+    "id_nguoidung": "4",
+    "id_khachsan": "104",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "205",
+    "id_nguoidung": "4",
+    "id_khachsan": "105",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "206",
+    "id_nguoidung": "5",
+    "id_khachsan": "105",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "207",
+    "id_nguoidung": "5",
+    "id_khachsan": "106",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "208",
+    "id_nguoidung": "7",
+    "id_khachsan": "106",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "209",
+    "id_nguoidung": "7",
+    "id_khachsan": "107",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "210",
+    "id_nguoidung": "8",
+    "id_khachsan": "107",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "211",
+    "id_nguoidung": "8",
+    "id_khachsan": "108",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "212",
+    "id_nguoidung": "9",
+    "id_khachsan": "108",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "213",
+    "id_nguoidung": "9",
+    "id_khachsan": "109",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "214",
+    "id_nguoidung": "10",
+    "id_khachsan": "109",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "215",
+    "id_nguoidung": "10",
+    "id_khachsan": "110",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "216",
+    "id_nguoidung": "11",
+    "id_khachsan": "110",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "217",
+    "id_nguoidung": "11",
+    "id_khachsan": "111",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "218",
+    "id_nguoidung": "17",
+    "id_khachsan": "111",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "219",
+    "id_nguoidung": "11",
+    "id_khachsan": "112",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "220",
+    "id_nguoidung": "17",
+    "id_khachsan": "112",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "221",
+    "id_nguoidung": "17",
+    "id_khachsan": "113",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "222",
+    "id_nguoidung": "18",
+    "id_khachsan": "113",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "223",
+    "id_nguoidung": "18",
+    "id_khachsan": "114",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "224",
+    "id_nguoidung": "19",
+    "id_khachsan": "114",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "225",
+    "id_nguoidung": "19",
+    "id_khachsan": "115",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "226",
+    "id_nguoidung": "20",
+    "id_khachsan": "115",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "227",
+    "id_nguoidung": "20",
+    "id_khachsan": "116",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "228",
+    "id_nguoidung": "21",
+    "id_khachsan": "116",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "229",
+    "id_nguoidung": "21",
+    "id_khachsan": "117",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "230",
+    "id_nguoidung": "22",
+    "id_khachsan": "117",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "231",
+    "id_nguoidung": "22",
+    "id_khachsan": "118",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "232",
+    "id_nguoidung": "23",
+    "id_khachsan": "118",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "233",
+    "id_nguoidung": "23",
+    "id_khachsan": "119",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "234",
+    "id_nguoidung": "24",
+    "id_khachsan": "119",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "235",
+    "id_nguoidung": "24",
+    "id_khachsan": "120",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "236",
+    "id_nguoidung": "4",
+    "id_khachsan": "120",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "237",
+    "id_nguoidung": "4",
+    "id_khachsan": "121",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "238",
+    "id_nguoidung": "5",
+    "id_khachsan": "121",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "239",
+    "id_nguoidung": "5",
+    "id_khachsan": "122",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "240",
+    "id_nguoidung": "7",
+    "id_khachsan": "122",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "241",
+    "id_nguoidung": "7",
+    "id_khachsan": "123",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "242",
+    "id_nguoidung": "8",
+    "id_khachsan": "123",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "243",
+    "id_nguoidung": "8",
+    "id_khachsan": "124",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "244",
+    "id_nguoidung": "9",
+    "id_khachsan": "124",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "245",
+    "id_nguoidung": "9",
+    "id_khachsan": "125",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "246",
+    "id_nguoidung": "10",
+    "id_khachsan": "125",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "247",
+    "id_nguoidung": "10",
+    "id_khachsan": "126",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "248",
+    "id_nguoidung": "11",
+    "id_khachsan": "126",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "249",
+    "id_nguoidung": "11",
+    "id_khachsan": "127",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "250",
+    "id_nguoidung": "17",
+    "id_khachsan": "127",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "251",
+    "id_nguoidung": "17",
+    "id_khachsan": "128",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "252",
+    "id_nguoidung": "18",
+    "id_khachsan": "128",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "253",
+    "id_nguoidung": "18",
+    "id_khachsan": "129",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "254",
+    "id_nguoidung": "19",
+    "id_khachsan": "129",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "255",
+    "id_nguoidung": "19",
+    "id_khachsan": "130",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "256",
+    "id_nguoidung": "20",
+    "id_khachsan": "130",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "257",
+    "id_nguoidung": "20",
+    "id_khachsan": "131",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "258",
+    "id_nguoidung": "21",
+    "id_khachsan": "131",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "259",
+    "id_nguoidung": "21",
+    "id_khachsan": "132",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "260",
+    "id_nguoidung": "22",
+    "id_khachsan": "132",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "261",
+    "id_nguoidung": "22",
+    "id_khachsan": "133",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "262",
+    "id_nguoidung": "23",
+    "id_khachsan": "133",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "263",
+    "id_nguoidung": "23",
+    "id_khachsan": "134",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "264",
+    "id_nguoidung": "24",
+    "id_khachsan": "134",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "265",
+    "id_nguoidung": "23",
+    "id_khachsan": "135",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "266",
+    "id_nguoidung": "24",
+    "id_khachsan": "135",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "267",
+    "id_nguoidung": "24",
+    "id_khachsan": "136",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "268",
+    "id_nguoidung": "4",
+    "id_khachsan": "136",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "269",
+    "id_nguoidung": "4",
+    "id_khachsan": "137",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "270",
+    "id_nguoidung": "5",
+    "id_khachsan": "137",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "271",
+    "id_nguoidung": "5",
+    "id_khachsan": "138",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "272",
+    "id_nguoidung": "7",
+    "id_khachsan": "138",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "273",
+    "id_nguoidung": "7",
+    "id_khachsan": "139",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "274",
+    "id_nguoidung": "8",
+    "id_khachsan": "139",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "275",
+    "id_nguoidung": "8",
+    "id_khachsan": "140",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "276",
+    "id_nguoidung": "9",
+    "id_khachsan": "140",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "277",
+    "id_nguoidung": "9",
+    "id_khachsan": "141",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "278",
+    "id_nguoidung": "10",
+    "id_khachsan": "141",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "279",
+    "id_nguoidung": "10",
+    "id_khachsan": "142",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "280",
+    "id_nguoidung": "11",
+    "id_khachsan": "142",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "281",
+    "id_nguoidung": "11",
+    "id_khachsan": "143",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "282",
+    "id_nguoidung": "17",
+    "id_khachsan": "143",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "283",
+    "id_nguoidung": "17",
+    "id_khachsan": "144",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "284",
+    "id_nguoidung": "18",
+    "id_khachsan": "144",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "285",
+    "id_nguoidung": "18",
+    "id_khachsan": "145",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "286",
+    "id_nguoidung": "19",
+    "id_khachsan": "145",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "287",
+    "id_nguoidung": "19",
+    "id_khachsan": "146",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "288",
+    "id_nguoidung": "20",
+    "id_khachsan": "146",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "289",
+    "id_nguoidung": "20",
+    "id_khachsan": "147",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "290",
+    "id_nguoidung": "21",
+    "id_khachsan": "147",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "291",
+    "id_nguoidung": "21",
+    "id_khachsan": "148",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "292",
+    "id_nguoidung": "22",
+    "id_khachsan": "148",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "293",
+    "id_nguoidung": "22",
+    "id_khachsan": "149",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "294",
+    "id_nguoidung": "23",
+    "id_khachsan": "149",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "295",
+    "id_nguoidung": "23",
+    "id_khachsan": "150",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "296",
+    "id_nguoidung": "24",
+    "id_khachsan": "150",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "297",
+    "id_nguoidung": "24",
+    "id_khachsan": "151",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "298",
+    "id_nguoidung": "4",
+    "id_khachsan": "151",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "299",
+    "id_nguoidung": "4",
+    "id_khachsan": "152",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "300",
+    "id_nguoidung": "5",
+    "id_khachsan": "152",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "301",
+    "id_nguoidung": "5",
+    "id_khachsan": "153",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "302",
+    "id_nguoidung": "7",
+    "id_khachsan": "153",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "303",
+    "id_nguoidung": "7",
+    "id_khachsan": "154",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "304",
+    "id_nguoidung": "8",
+    "id_khachsan": "154",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "305",
+    "id_nguoidung": "8",
+    "id_khachsan": "155",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "306",
+    "id_nguoidung": "9",
+    "id_khachsan": "155",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "307",
+    "id_nguoidung": "9",
+    "id_khachsan": "156",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "308",
+    "id_nguoidung": "10",
+    "id_khachsan": "156",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "309",
+    "id_nguoidung": "10",
+    "id_khachsan": "157",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "310",
+    "id_nguoidung": "11",
+    "id_khachsan": "157",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "311",
+    "id_nguoidung": "10",
+    "id_khachsan": "158",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "312",
+    "id_nguoidung": "11",
+    "id_khachsan": "158",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "313",
+    "id_nguoidung": "11",
+    "id_khachsan": "159",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "314",
+    "id_nguoidung": "17",
+    "id_khachsan": "159",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "315",
+    "id_nguoidung": "17",
+    "id_khachsan": "160",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "316",
+    "id_nguoidung": "18",
+    "id_khachsan": "160",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "317",
+    "id_nguoidung": "18",
+    "id_khachsan": "161",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "318",
+    "id_nguoidung": "19",
+    "id_khachsan": "161",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "319",
+    "id_nguoidung": "19",
+    "id_khachsan": "162",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "320",
+    "id_nguoidung": "20",
+    "id_khachsan": "162",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "321",
+    "id_nguoidung": "20",
+    "id_khachsan": "163",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "322",
+    "id_nguoidung": "21",
+    "id_khachsan": "163",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "323",
+    "id_nguoidung": "21",
+    "id_khachsan": "164",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "324",
+    "id_nguoidung": "22",
+    "id_khachsan": "164",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "325",
+    "id_nguoidung": "22",
+    "id_khachsan": "165",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "326",
+    "id_nguoidung": "23",
+    "id_khachsan": "165",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "327",
+    "id_nguoidung": "23",
+    "id_khachsan": "166",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "328",
+    "id_nguoidung": "24",
+    "id_khachsan": "166",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "329",
+    "id_nguoidung": "24",
+    "id_khachsan": "167",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "330",
+    "id_nguoidung": "4",
+    "id_khachsan": "167",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "331",
+    "id_nguoidung": "4",
+    "id_khachsan": "168",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "332",
+    "id_nguoidung": "5",
+    "id_khachsan": "168",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "333",
+    "id_nguoidung": "5",
+    "id_khachsan": "169",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "334",
+    "id_nguoidung": "7",
+    "id_khachsan": "169",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "335",
+    "id_nguoidung": "7",
+    "id_khachsan": "170",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "336",
+    "id_nguoidung": "8",
+    "id_khachsan": "170",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "337",
+    "id_nguoidung": "8",
+    "id_khachsan": "171",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "338",
+    "id_nguoidung": "9",
+    "id_khachsan": "171",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "339",
+    "id_nguoidung": "9",
+    "id_khachsan": "172",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "340",
+    "id_nguoidung": "10",
+    "id_khachsan": "172",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "341",
+    "id_nguoidung": "10",
+    "id_khachsan": "173",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "342",
+    "id_nguoidung": "11",
+    "id_khachsan": "173",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "343",
+    "id_nguoidung": "11",
+    "id_khachsan": "174",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "344",
+    "id_nguoidung": "17",
+    "id_khachsan": "174",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "345",
+    "id_nguoidung": "17",
+    "id_khachsan": "175",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "346",
+    "id_nguoidung": "18",
+    "id_khachsan": "175",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "347",
+    "id_nguoidung": "18",
+    "id_khachsan": "176",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "348",
+    "id_nguoidung": "19",
+    "id_khachsan": "176",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "349",
+    "id_nguoidung": "19",
+    "id_khachsan": "177",
+    "so_sao": 4,
+    "noi_dung": "Dịch vụ chu đáo, bãi đỗ xe rộng, phù hợp cho cả chuyến công tác lẫn du lịch cùng gia đình.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "350",
+    "id_nguoidung": "20",
+    "id_khachsan": "177",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "351",
+    "id_nguoidung": "20",
+    "id_khachsan": "178",
+    "so_sao": 5,
+    "noi_dung": "Phòng rất sạch sẽ, đúng mô tả, nhân viên lễ tân thân thiện và hỗ trợ nhận phòng nhanh chóng.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "352",
+    "id_nguoidung": "21",
+    "id_khachsan": "178",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "353",
+    "id_nguoidung": "21",
+    "id_khachsan": "179",
+    "so_sao": 4,
+    "noi_dung": "Vị trí thuận tiện đi tham quan ăn uống, không gian yên tĩnh thoáng mát, giá cả rất hợp lý.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "354",
+    "id_nguoidung": "22",
+    "id_khachsan": "179",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "355",
+    "id_nguoidung": "22",
+    "id_khachsan": "180",
+    "so_sao": 5,
+    "noi_dung": "Trải nghiệm nghỉ dưỡng tuyệt vời! Tiện nghi đầy đủ, view đẹp và bữa sáng rất phong phú.",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
+  },
+  {
+    "id_danhgia": "356",
+    "id_nguoidung": "23",
+    "id_khachsan": "180",
+    "so_sao": 5,
+    "noi_dung": "Phòng ấm cúng, cách âm tốt, đặt phòng và check-in cực kỳ nhanh gọn. Rất đáng quay lại!",
+    "phan_hoi_ncc": null,
+    "trang_thai_duyet": "HIEN_THI"
   }
 ]

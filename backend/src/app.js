@@ -5,21 +5,38 @@ const helmet = require('helmet');
 const morgan = require('morgan');
 require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
 
-const db = require('./config/db');
-const { prisma } = require('./config/prisma');
-const { verifyMailer } = require('./utils/mailer');
-const authRoutes = require('./routes/auth.routes');
-const categoryRoutes = require('./routes/category.routes');
-const vendorRoutes = require('./routes/vendor.routes');
-const hotelRoutes = require('./routes/hotel.routes');
-const roomRoutes = require('./routes/room.routes');
-const voucherRoutes = require('./routes/voucher.routes');
-const bookingRoutes = require('./routes/booking.routes');
-const paymentRoutes = require('./routes/payment.routes');
-const reviewRoutes = require('./routes/review.routes');
-const aiRoutes = require('./routes/ai.routes');
-const reportRoutes = require('./routes/report.routes');
-const eventRoutes = require('./routes/event.routes');
+const db = require('./shared/config/db');
+const { prisma } = require('./shared/config/prisma');
+const { verifyMailer } = require('./shared/utils/mailer');
+const { startPaymentExpiryJob } = require('./user/services/paymentExpiry.service');
+const { startPromotionRenewalJob } = require('./shared/services/promotionRenewal.service');
+const authRoutes = require('./shared/routes/auth.routes.js');
+const aiRoutes = require('./shared/routes/ai.routes.js');
+
+// Admin routes
+const categoryRoutes = require('./admin/routes/category.routes.js');
+const eventRoutes = require('./admin/routes/event.routes.js');
+const reportRoutes = require('./admin/routes/report.routes.js');
+const adminPaymentRoutes = require('./admin/routes/adminPayment.routes.js');
+const adminBookingRoutes = require('./admin/routes/adminBooking.routes.js');
+const adminReviewRoutes = require('./admin/routes/adminReview.routes.js');
+const adminVendorRoutes = require('./admin/routes/adminVendor.routes.js');
+const adminHotelRoutes = require('./admin/routes/adminHotel.routes.js');
+
+// Vendor routes
+const vendorRoutes = require('./vendor/routes/vendor.routes.js');
+const hotelRoutes = require('./vendor/routes/hotel.routes.js');
+const roomRoutes = require('./vendor/routes/room.routes.js');
+const voucherRoutes = require('./vendor/routes/voucher.routes.js');
+const vendorPaymentRoutes = require('./vendor/routes/vendorPayment.routes.js');
+const vendorBookingRoutes = require('./vendor/routes/vendorBooking.routes.js');
+const vendorReviewRoutes = require('./vendor/routes/vendorReview.routes.js');
+const vendorReportRoutes = require('./vendor/routes/vendorReport.routes.js');
+
+// User routes
+const bookingRoutes = require('./user/routes/booking.routes.js');
+const paymentRoutes = require('./user/routes/payment.routes.js');
+const reviewRoutes = require('./user/routes/review.routes.js');
 
 const app = express();
 
@@ -61,20 +78,37 @@ app.get('/api/health', async (_req, res) => {
 });
 
 // ============================================
-// API ROUTES - TOÀN BỘ 4 GIAI ĐOẠN
+// API ROUTES - PHÂN TÁCH THEO 4 CỤM VAI TRÒ
+// (Route tĩnh /admin/* và /vendor/* được mount trước route động /:id)
 // ============================================
 app.use('/api/auth', authRoutes);
+app.use('/api/ai', aiRoutes);
 app.use('/api/categories', categoryRoutes);
+app.use('/api/events', eventRoutes);
+
 app.use('/api/vendors', vendorRoutes);
+app.use('/api/vendors', adminVendorRoutes);
+
+app.use('/api/hotels', adminHotelRoutes);
 app.use('/api/hotels', hotelRoutes);
+
 app.use('/api/rooms', roomRoutes);
 app.use('/api/vouchers', voucherRoutes);
+
+app.use('/api/bookings', adminBookingRoutes);
+app.use('/api/bookings', vendorBookingRoutes);
 app.use('/api/bookings', bookingRoutes);
+
+app.use('/api/payments', adminPaymentRoutes);
+app.use('/api/payments', vendorPaymentRoutes);
 app.use('/api/payments', paymentRoutes);
+
+app.use('/api/reviews', adminReviewRoutes);
+app.use('/api/reviews', vendorReviewRoutes);
 app.use('/api/reviews', reviewRoutes);
-app.use('/api/ai', aiRoutes);
+
 app.use('/api/reports', reportRoutes);
-app.use('/api/events', eventRoutes);
+app.use('/api/reports', vendorReportRoutes);
 
 // ============================================
 // XỬ LÝ 404 NOT FOUND
@@ -160,6 +194,8 @@ const startServer = async () => {
 
     app.listen(PORT, () => {
       console.log(`[Server] StayWithUs API đang chạy tại http://localhost:${PORT}`);
+      startPaymentExpiryJob();
+      startPromotionRenewalJob();
     });
   } catch (error) {
     console.error('[Server] Khởi động thất bại:', error.message);

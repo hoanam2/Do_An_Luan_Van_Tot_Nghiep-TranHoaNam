@@ -54,5 +54,13 @@
     "so_tien": "162000.00",
     "ma_giao_dich": "MOMO-1796719000041-1C60B8",
     "trang_thai_tt": "DA_THANH_TOAN"
+  },
+  {
+    "id_thanhtoan": "8",
+    "id_dondat": "7",
+    "phuong_thuc": "MOMO",
+    "so_tien": "420000.00",
+    "ma_giao_dich": "MOMO-1796800209410-EE8669",
+    "trang_thai_tt": "DA_THANH_TOAN"
   }
 ]

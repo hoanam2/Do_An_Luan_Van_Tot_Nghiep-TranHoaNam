@@ -304,14 +304,6 @@
     "ghi_chu": "Cine Mini Room (Máy chiếu Netflix) - Quận 10"
   },
   {
-    "id_phong": "39",
-    "id_loaiphong": "14",
-    "so_phong": "104",
-    "tang": 1,
-    "trang_thai_phong": "TRONG",
-    "ghi_chu": "Cine Mini Room (Máy chiếu Netflix) - Quận 10"
-  },
-  {
     "id_phong": "40",
     "id_loaiphong": "15",
     "so_phong": "201",
@@ -1238,5 +1230,5317 @@
     "tang": 2,
     "trang_thai_phong": "TRONG",
     "ghi_chu": "Chill Projector VIP - Quận Bình Thạnh"
+  },
+  {
+    "id_phong": "156",
+    "id_loaiphong": "58",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "157",
+    "id_loaiphong": "58",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "158",
+    "id_loaiphong": "58",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "159",
+    "id_loaiphong": "59",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "160",
+    "id_loaiphong": "59",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "161",
+    "id_loaiphong": "59",
+    "so_phong": "203",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "162",
+    "id_loaiphong": "60",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "163",
+    "id_loaiphong": "60",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "164",
+    "id_loaiphong": "60",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "165",
+    "id_loaiphong": "61",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "166",
+    "id_loaiphong": "61",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "167",
+    "id_loaiphong": "61",
+    "so_phong": "203",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "168",
+    "id_loaiphong": "62",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "169",
+    "id_loaiphong": "62",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "170",
+    "id_loaiphong": "62",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "171",
+    "id_loaiphong": "63",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "172",
+    "id_loaiphong": "63",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "173",
+    "id_loaiphong": "63",
+    "so_phong": "203",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "174",
+    "id_loaiphong": "64",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "175",
+    "id_loaiphong": "64",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "176",
+    "id_loaiphong": "64",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "177",
+    "id_loaiphong": "65",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "178",
+    "id_loaiphong": "65",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "179",
+    "id_loaiphong": "65",
+    "so_phong": "203",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "180",
+    "id_loaiphong": "66",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "181",
+    "id_loaiphong": "66",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "182",
+    "id_loaiphong": "66",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "183",
+    "id_loaiphong": "67",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "184",
+    "id_loaiphong": "67",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "185",
+    "id_loaiphong": "67",
+    "so_phong": "203",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "186",
+    "id_loaiphong": "68",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "187",
+    "id_loaiphong": "68",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "188",
+    "id_loaiphong": "68",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "189",
+    "id_loaiphong": "69",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "190",
+    "id_loaiphong": "69",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "191",
+    "id_loaiphong": "69",
+    "so_phong": "203",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "192",
+    "id_loaiphong": "70",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "193",
+    "id_loaiphong": "70",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "194",
+    "id_loaiphong": "70",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "195",
+    "id_loaiphong": "71",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "196",
+    "id_loaiphong": "71",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "197",
+    "id_loaiphong": "71",
+    "so_phong": "203",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "198",
+    "id_loaiphong": "72",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "199",
+    "id_loaiphong": "72",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "200",
+    "id_loaiphong": "72",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "201",
+    "id_loaiphong": "73",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "202",
+    "id_loaiphong": "73",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "203",
+    "id_loaiphong": "73",
+    "so_phong": "203",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "204",
+    "id_loaiphong": "74",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "205",
+    "id_loaiphong": "74",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "206",
+    "id_loaiphong": "74",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "207",
+    "id_loaiphong": "75",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "208",
+    "id_loaiphong": "75",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "209",
+    "id_loaiphong": "75",
+    "so_phong": "203",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "210",
+    "id_loaiphong": "76",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "211",
+    "id_loaiphong": "76",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "212",
+    "id_loaiphong": "76",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "213",
+    "id_loaiphong": "77",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "214",
+    "id_loaiphong": "77",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "215",
+    "id_loaiphong": "77",
+    "so_phong": "203",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "216",
+    "id_loaiphong": "78",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "217",
+    "id_loaiphong": "78",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "218",
+    "id_loaiphong": "78",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "219",
+    "id_loaiphong": "79",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "220",
+    "id_loaiphong": "79",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "221",
+    "id_loaiphong": "79",
+    "so_phong": "203",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "222",
+    "id_loaiphong": "80",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "223",
+    "id_loaiphong": "80",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "224",
+    "id_loaiphong": "80",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "225",
+    "id_loaiphong": "81",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "226",
+    "id_loaiphong": "81",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "227",
+    "id_loaiphong": "81",
+    "so_phong": "203",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "228",
+    "id_loaiphong": "82",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "229",
+    "id_loaiphong": "82",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "230",
+    "id_loaiphong": "82",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "231",
+    "id_loaiphong": "83",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "232",
+    "id_loaiphong": "83",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "233",
+    "id_loaiphong": "83",
+    "so_phong": "203",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "234",
+    "id_loaiphong": "84",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "235",
+    "id_loaiphong": "84",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "236",
+    "id_loaiphong": "84",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "237",
+    "id_loaiphong": "85",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "238",
+    "id_loaiphong": "85",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "239",
+    "id_loaiphong": "85",
+    "so_phong": "203",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "240",
+    "id_loaiphong": "86",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "241",
+    "id_loaiphong": "86",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "242",
+    "id_loaiphong": "86",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "243",
+    "id_loaiphong": "87",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "244",
+    "id_loaiphong": "87",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "245",
+    "id_loaiphong": "87",
+    "so_phong": "203",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "246",
+    "id_loaiphong": "88",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "247",
+    "id_loaiphong": "88",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "248",
+    "id_loaiphong": "88",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "249",
+    "id_loaiphong": "89",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "250",
+    "id_loaiphong": "89",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "251",
+    "id_loaiphong": "89",
+    "so_phong": "203",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "252",
+    "id_loaiphong": "90",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "253",
+    "id_loaiphong": "90",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "254",
+    "id_loaiphong": "90",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "255",
+    "id_loaiphong": "91",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "256",
+    "id_loaiphong": "91",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "257",
+    "id_loaiphong": "91",
+    "so_phong": "203",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "258",
+    "id_loaiphong": "92",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "259",
+    "id_loaiphong": "92",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "260",
+    "id_loaiphong": "92",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "261",
+    "id_loaiphong": "93",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "262",
+    "id_loaiphong": "93",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "263",
+    "id_loaiphong": "93",
+    "so_phong": "203",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "264",
+    "id_loaiphong": "94",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "265",
+    "id_loaiphong": "94",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "266",
+    "id_loaiphong": "94",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "267",
+    "id_loaiphong": "95",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "268",
+    "id_loaiphong": "95",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "269",
+    "id_loaiphong": "95",
+    "so_phong": "203",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "270",
+    "id_loaiphong": "96",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "271",
+    "id_loaiphong": "96",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "272",
+    "id_loaiphong": "96",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "273",
+    "id_loaiphong": "97",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "274",
+    "id_loaiphong": "97",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "275",
+    "id_loaiphong": "97",
+    "so_phong": "203",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "276",
+    "id_loaiphong": "98",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "277",
+    "id_loaiphong": "98",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "278",
+    "id_loaiphong": "98",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "279",
+    "id_loaiphong": "99",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "280",
+    "id_loaiphong": "99",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "281",
+    "id_loaiphong": "99",
+    "so_phong": "203",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "282",
+    "id_loaiphong": "100",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "283",
+    "id_loaiphong": "100",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "284",
+    "id_loaiphong": "100",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "285",
+    "id_loaiphong": "101",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "286",
+    "id_loaiphong": "101",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "287",
+    "id_loaiphong": "101",
+    "so_phong": "203",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "288",
+    "id_loaiphong": "102",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "289",
+    "id_loaiphong": "102",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "290",
+    "id_loaiphong": "102",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "291",
+    "id_loaiphong": "103",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "292",
+    "id_loaiphong": "103",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "293",
+    "id_loaiphong": "103",
+    "so_phong": "203",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "294",
+    "id_loaiphong": "104",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "295",
+    "id_loaiphong": "104",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "296",
+    "id_loaiphong": "104",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "297",
+    "id_loaiphong": "105",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "298",
+    "id_loaiphong": "105",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "299",
+    "id_loaiphong": "105",
+    "so_phong": "203",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "300",
+    "id_loaiphong": "106",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "301",
+    "id_loaiphong": "106",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "302",
+    "id_loaiphong": "106",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "303",
+    "id_loaiphong": "107",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "304",
+    "id_loaiphong": "107",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "305",
+    "id_loaiphong": "107",
+    "so_phong": "203",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "306",
+    "id_loaiphong": "108",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "307",
+    "id_loaiphong": "108",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "308",
+    "id_loaiphong": "108",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "309",
+    "id_loaiphong": "109",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "310",
+    "id_loaiphong": "109",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "311",
+    "id_loaiphong": "109",
+    "so_phong": "203",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "312",
+    "id_loaiphong": "110",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "313",
+    "id_loaiphong": "110",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "314",
+    "id_loaiphong": "110",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "315",
+    "id_loaiphong": "111",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "316",
+    "id_loaiphong": "111",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "317",
+    "id_loaiphong": "111",
+    "so_phong": "203",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "318",
+    "id_loaiphong": "112",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "319",
+    "id_loaiphong": "112",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "320",
+    "id_loaiphong": "112",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "321",
+    "id_loaiphong": "113",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "322",
+    "id_loaiphong": "113",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "323",
+    "id_loaiphong": "113",
+    "so_phong": "203",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "324",
+    "id_loaiphong": "114",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "325",
+    "id_loaiphong": "114",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "326",
+    "id_loaiphong": "114",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "327",
+    "id_loaiphong": "115",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "328",
+    "id_loaiphong": "115",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "329",
+    "id_loaiphong": "115",
+    "so_phong": "203",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "330",
+    "id_loaiphong": "116",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "331",
+    "id_loaiphong": "116",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "332",
+    "id_loaiphong": "116",
+    "so_phong": "103",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "333",
+    "id_loaiphong": "117",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "334",
+    "id_loaiphong": "117",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "335",
+    "id_loaiphong": "117",
+    "so_phong": "203",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "336",
+    "id_loaiphong": "118",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "337",
+    "id_loaiphong": "118",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "338",
+    "id_loaiphong": "119",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "339",
+    "id_loaiphong": "119",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "340",
+    "id_loaiphong": "120",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "341",
+    "id_loaiphong": "120",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "342",
+    "id_loaiphong": "121",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "343",
+    "id_loaiphong": "121",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "344",
+    "id_loaiphong": "122",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "345",
+    "id_loaiphong": "122",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "346",
+    "id_loaiphong": "123",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "347",
+    "id_loaiphong": "123",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "348",
+    "id_loaiphong": "124",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "349",
+    "id_loaiphong": "124",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "350",
+    "id_loaiphong": "125",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "351",
+    "id_loaiphong": "125",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "352",
+    "id_loaiphong": "126",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "353",
+    "id_loaiphong": "126",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "354",
+    "id_loaiphong": "127",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "355",
+    "id_loaiphong": "127",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "356",
+    "id_loaiphong": "128",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "357",
+    "id_loaiphong": "128",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "358",
+    "id_loaiphong": "129",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "359",
+    "id_loaiphong": "129",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "360",
+    "id_loaiphong": "130",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "361",
+    "id_loaiphong": "130",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "362",
+    "id_loaiphong": "131",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "363",
+    "id_loaiphong": "131",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "364",
+    "id_loaiphong": "132",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "365",
+    "id_loaiphong": "132",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "366",
+    "id_loaiphong": "133",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "367",
+    "id_loaiphong": "133",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "368",
+    "id_loaiphong": "134",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "369",
+    "id_loaiphong": "134",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "370",
+    "id_loaiphong": "135",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "371",
+    "id_loaiphong": "135",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "372",
+    "id_loaiphong": "136",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "373",
+    "id_loaiphong": "136",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "374",
+    "id_loaiphong": "137",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "375",
+    "id_loaiphong": "137",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "376",
+    "id_loaiphong": "138",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "377",
+    "id_loaiphong": "138",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "378",
+    "id_loaiphong": "139",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "379",
+    "id_loaiphong": "139",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "380",
+    "id_loaiphong": "140",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "381",
+    "id_loaiphong": "140",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "382",
+    "id_loaiphong": "141",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "383",
+    "id_loaiphong": "141",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "384",
+    "id_loaiphong": "142",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "385",
+    "id_loaiphong": "142",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "386",
+    "id_loaiphong": "143",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "387",
+    "id_loaiphong": "143",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "388",
+    "id_loaiphong": "144",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "389",
+    "id_loaiphong": "144",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "390",
+    "id_loaiphong": "145",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "391",
+    "id_loaiphong": "145",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "392",
+    "id_loaiphong": "146",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "393",
+    "id_loaiphong": "146",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "394",
+    "id_loaiphong": "147",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "395",
+    "id_loaiphong": "147",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "396",
+    "id_loaiphong": "148",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "397",
+    "id_loaiphong": "148",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "398",
+    "id_loaiphong": "149",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "399",
+    "id_loaiphong": "149",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "400",
+    "id_loaiphong": "150",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "401",
+    "id_loaiphong": "150",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "402",
+    "id_loaiphong": "151",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "403",
+    "id_loaiphong": "151",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "404",
+    "id_loaiphong": "152",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "405",
+    "id_loaiphong": "152",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "406",
+    "id_loaiphong": "153",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "407",
+    "id_loaiphong": "153",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "408",
+    "id_loaiphong": "154",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "409",
+    "id_loaiphong": "154",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "410",
+    "id_loaiphong": "155",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "411",
+    "id_loaiphong": "155",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "412",
+    "id_loaiphong": "156",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "413",
+    "id_loaiphong": "156",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "414",
+    "id_loaiphong": "157",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "415",
+    "id_loaiphong": "157",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "416",
+    "id_loaiphong": "158",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "417",
+    "id_loaiphong": "158",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "418",
+    "id_loaiphong": "159",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "419",
+    "id_loaiphong": "159",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "420",
+    "id_loaiphong": "160",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "421",
+    "id_loaiphong": "160",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "422",
+    "id_loaiphong": "161",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "423",
+    "id_loaiphong": "161",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "424",
+    "id_loaiphong": "162",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "425",
+    "id_loaiphong": "162",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "426",
+    "id_loaiphong": "163",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "427",
+    "id_loaiphong": "163",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "428",
+    "id_loaiphong": "164",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "429",
+    "id_loaiphong": "164",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "430",
+    "id_loaiphong": "165",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "431",
+    "id_loaiphong": "165",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "432",
+    "id_loaiphong": "166",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "433",
+    "id_loaiphong": "166",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "434",
+    "id_loaiphong": "167",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "435",
+    "id_loaiphong": "167",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "436",
+    "id_loaiphong": "168",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "437",
+    "id_loaiphong": "168",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "438",
+    "id_loaiphong": "169",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "439",
+    "id_loaiphong": "169",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "440",
+    "id_loaiphong": "170",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "441",
+    "id_loaiphong": "170",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "442",
+    "id_loaiphong": "171",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "443",
+    "id_loaiphong": "171",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "444",
+    "id_loaiphong": "172",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "445",
+    "id_loaiphong": "172",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "446",
+    "id_loaiphong": "173",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "447",
+    "id_loaiphong": "173",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "448",
+    "id_loaiphong": "174",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "449",
+    "id_loaiphong": "174",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "450",
+    "id_loaiphong": "175",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "451",
+    "id_loaiphong": "175",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "452",
+    "id_loaiphong": "176",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "453",
+    "id_loaiphong": "176",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "454",
+    "id_loaiphong": "177",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "455",
+    "id_loaiphong": "177",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "456",
+    "id_loaiphong": "178",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "457",
+    "id_loaiphong": "178",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "458",
+    "id_loaiphong": "179",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "459",
+    "id_loaiphong": "179",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "460",
+    "id_loaiphong": "180",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "461",
+    "id_loaiphong": "180",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "462",
+    "id_loaiphong": "181",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "463",
+    "id_loaiphong": "181",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "464",
+    "id_loaiphong": "182",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "465",
+    "id_loaiphong": "182",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "466",
+    "id_loaiphong": "183",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "467",
+    "id_loaiphong": "183",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "468",
+    "id_loaiphong": "184",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "469",
+    "id_loaiphong": "184",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "470",
+    "id_loaiphong": "185",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "471",
+    "id_loaiphong": "185",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "472",
+    "id_loaiphong": "186",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "473",
+    "id_loaiphong": "186",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "474",
+    "id_loaiphong": "187",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "475",
+    "id_loaiphong": "187",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "476",
+    "id_loaiphong": "188",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "477",
+    "id_loaiphong": "188",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "478",
+    "id_loaiphong": "189",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "479",
+    "id_loaiphong": "189",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "480",
+    "id_loaiphong": "190",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "481",
+    "id_loaiphong": "190",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "482",
+    "id_loaiphong": "191",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "483",
+    "id_loaiphong": "191",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "484",
+    "id_loaiphong": "192",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "485",
+    "id_loaiphong": "192",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "486",
+    "id_loaiphong": "193",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "487",
+    "id_loaiphong": "193",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "488",
+    "id_loaiphong": "194",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "489",
+    "id_loaiphong": "194",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "490",
+    "id_loaiphong": "195",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "491",
+    "id_loaiphong": "195",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "492",
+    "id_loaiphong": "196",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "493",
+    "id_loaiphong": "196",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "494",
+    "id_loaiphong": "197",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "495",
+    "id_loaiphong": "197",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "496",
+    "id_loaiphong": "198",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "497",
+    "id_loaiphong": "198",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "498",
+    "id_loaiphong": "199",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "499",
+    "id_loaiphong": "199",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "500",
+    "id_loaiphong": "200",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "501",
+    "id_loaiphong": "200",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "502",
+    "id_loaiphong": "201",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "503",
+    "id_loaiphong": "201",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "504",
+    "id_loaiphong": "202",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "505",
+    "id_loaiphong": "202",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "506",
+    "id_loaiphong": "203",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "507",
+    "id_loaiphong": "203",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "508",
+    "id_loaiphong": "204",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "509",
+    "id_loaiphong": "204",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "510",
+    "id_loaiphong": "205",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "511",
+    "id_loaiphong": "205",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "512",
+    "id_loaiphong": "206",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "513",
+    "id_loaiphong": "206",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "514",
+    "id_loaiphong": "207",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "515",
+    "id_loaiphong": "207",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "516",
+    "id_loaiphong": "208",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "517",
+    "id_loaiphong": "208",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "518",
+    "id_loaiphong": "209",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "519",
+    "id_loaiphong": "209",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "520",
+    "id_loaiphong": "210",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "521",
+    "id_loaiphong": "210",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "522",
+    "id_loaiphong": "211",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "523",
+    "id_loaiphong": "211",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "524",
+    "id_loaiphong": "212",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "525",
+    "id_loaiphong": "212",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "526",
+    "id_loaiphong": "213",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "527",
+    "id_loaiphong": "213",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "528",
+    "id_loaiphong": "214",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "529",
+    "id_loaiphong": "214",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "530",
+    "id_loaiphong": "215",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "531",
+    "id_loaiphong": "215",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "532",
+    "id_loaiphong": "216",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "533",
+    "id_loaiphong": "216",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "534",
+    "id_loaiphong": "217",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "535",
+    "id_loaiphong": "217",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "536",
+    "id_loaiphong": "218",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "537",
+    "id_loaiphong": "218",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "538",
+    "id_loaiphong": "219",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "539",
+    "id_loaiphong": "219",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "540",
+    "id_loaiphong": "220",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "541",
+    "id_loaiphong": "220",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "542",
+    "id_loaiphong": "221",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "543",
+    "id_loaiphong": "221",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "544",
+    "id_loaiphong": "222",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "545",
+    "id_loaiphong": "222",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "546",
+    "id_loaiphong": "223",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "547",
+    "id_loaiphong": "223",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "548",
+    "id_loaiphong": "224",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "549",
+    "id_loaiphong": "224",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "550",
+    "id_loaiphong": "225",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "551",
+    "id_loaiphong": "225",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "552",
+    "id_loaiphong": "226",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "553",
+    "id_loaiphong": "226",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "554",
+    "id_loaiphong": "227",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "555",
+    "id_loaiphong": "227",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "556",
+    "id_loaiphong": "228",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "557",
+    "id_loaiphong": "228",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "558",
+    "id_loaiphong": "229",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "559",
+    "id_loaiphong": "229",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "560",
+    "id_loaiphong": "230",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "561",
+    "id_loaiphong": "230",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "562",
+    "id_loaiphong": "231",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "563",
+    "id_loaiphong": "231",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "564",
+    "id_loaiphong": "232",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "565",
+    "id_loaiphong": "232",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "566",
+    "id_loaiphong": "233",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "567",
+    "id_loaiphong": "233",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "568",
+    "id_loaiphong": "234",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "569",
+    "id_loaiphong": "234",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "570",
+    "id_loaiphong": "235",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "571",
+    "id_loaiphong": "235",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "572",
+    "id_loaiphong": "236",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "573",
+    "id_loaiphong": "236",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "574",
+    "id_loaiphong": "237",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "575",
+    "id_loaiphong": "237",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "576",
+    "id_loaiphong": "238",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "577",
+    "id_loaiphong": "238",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "578",
+    "id_loaiphong": "239",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "579",
+    "id_loaiphong": "239",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "580",
+    "id_loaiphong": "240",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "581",
+    "id_loaiphong": "240",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "582",
+    "id_loaiphong": "241",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "583",
+    "id_loaiphong": "241",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "584",
+    "id_loaiphong": "242",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "585",
+    "id_loaiphong": "242",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "586",
+    "id_loaiphong": "243",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "587",
+    "id_loaiphong": "243",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "588",
+    "id_loaiphong": "244",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "589",
+    "id_loaiphong": "244",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "590",
+    "id_loaiphong": "245",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "591",
+    "id_loaiphong": "245",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "592",
+    "id_loaiphong": "246",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "593",
+    "id_loaiphong": "246",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "594",
+    "id_loaiphong": "247",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "595",
+    "id_loaiphong": "247",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "596",
+    "id_loaiphong": "248",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "597",
+    "id_loaiphong": "248",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "598",
+    "id_loaiphong": "249",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "599",
+    "id_loaiphong": "249",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "600",
+    "id_loaiphong": "250",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "601",
+    "id_loaiphong": "250",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "602",
+    "id_loaiphong": "251",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "603",
+    "id_loaiphong": "251",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "604",
+    "id_loaiphong": "252",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "605",
+    "id_loaiphong": "252",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "606",
+    "id_loaiphong": "253",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "607",
+    "id_loaiphong": "253",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "608",
+    "id_loaiphong": "254",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "609",
+    "id_loaiphong": "254",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "610",
+    "id_loaiphong": "255",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "611",
+    "id_loaiphong": "255",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "612",
+    "id_loaiphong": "256",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "613",
+    "id_loaiphong": "256",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "614",
+    "id_loaiphong": "257",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "615",
+    "id_loaiphong": "257",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "616",
+    "id_loaiphong": "258",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "617",
+    "id_loaiphong": "258",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "618",
+    "id_loaiphong": "259",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "619",
+    "id_loaiphong": "259",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "620",
+    "id_loaiphong": "260",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "621",
+    "id_loaiphong": "260",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "622",
+    "id_loaiphong": "261",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "623",
+    "id_loaiphong": "261",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "624",
+    "id_loaiphong": "262",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "625",
+    "id_loaiphong": "262",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "626",
+    "id_loaiphong": "263",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "627",
+    "id_loaiphong": "263",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "628",
+    "id_loaiphong": "264",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "629",
+    "id_loaiphong": "264",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "630",
+    "id_loaiphong": "265",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "631",
+    "id_loaiphong": "265",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "632",
+    "id_loaiphong": "266",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "633",
+    "id_loaiphong": "266",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "634",
+    "id_loaiphong": "267",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "635",
+    "id_loaiphong": "267",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "636",
+    "id_loaiphong": "268",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "637",
+    "id_loaiphong": "268",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "638",
+    "id_loaiphong": "269",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "639",
+    "id_loaiphong": "269",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "640",
+    "id_loaiphong": "270",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "641",
+    "id_loaiphong": "270",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "642",
+    "id_loaiphong": "271",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "643",
+    "id_loaiphong": "271",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "644",
+    "id_loaiphong": "272",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "645",
+    "id_loaiphong": "272",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "646",
+    "id_loaiphong": "273",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "647",
+    "id_loaiphong": "273",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "648",
+    "id_loaiphong": "274",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "649",
+    "id_loaiphong": "274",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "650",
+    "id_loaiphong": "275",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "651",
+    "id_loaiphong": "275",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "652",
+    "id_loaiphong": "276",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "653",
+    "id_loaiphong": "276",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "654",
+    "id_loaiphong": "277",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "655",
+    "id_loaiphong": "277",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "656",
+    "id_loaiphong": "278",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "657",
+    "id_loaiphong": "278",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "658",
+    "id_loaiphong": "279",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "659",
+    "id_loaiphong": "279",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "660",
+    "id_loaiphong": "280",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "661",
+    "id_loaiphong": "280",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "662",
+    "id_loaiphong": "281",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "663",
+    "id_loaiphong": "281",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "664",
+    "id_loaiphong": "282",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "665",
+    "id_loaiphong": "282",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "666",
+    "id_loaiphong": "283",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "667",
+    "id_loaiphong": "283",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "668",
+    "id_loaiphong": "284",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "669",
+    "id_loaiphong": "284",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "670",
+    "id_loaiphong": "285",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "671",
+    "id_loaiphong": "285",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "672",
+    "id_loaiphong": "286",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "673",
+    "id_loaiphong": "286",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "674",
+    "id_loaiphong": "287",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "675",
+    "id_loaiphong": "287",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "676",
+    "id_loaiphong": "288",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "677",
+    "id_loaiphong": "288",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "678",
+    "id_loaiphong": "289",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "679",
+    "id_loaiphong": "289",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "680",
+    "id_loaiphong": "290",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "681",
+    "id_loaiphong": "290",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "682",
+    "id_loaiphong": "291",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "683",
+    "id_loaiphong": "291",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "684",
+    "id_loaiphong": "292",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "685",
+    "id_loaiphong": "292",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "686",
+    "id_loaiphong": "293",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "687",
+    "id_loaiphong": "293",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "688",
+    "id_loaiphong": "294",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "689",
+    "id_loaiphong": "294",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "690",
+    "id_loaiphong": "295",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "691",
+    "id_loaiphong": "295",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "692",
+    "id_loaiphong": "296",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "693",
+    "id_loaiphong": "296",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "694",
+    "id_loaiphong": "297",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "695",
+    "id_loaiphong": "297",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "696",
+    "id_loaiphong": "298",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "697",
+    "id_loaiphong": "298",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "698",
+    "id_loaiphong": "299",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "699",
+    "id_loaiphong": "299",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "700",
+    "id_loaiphong": "300",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "701",
+    "id_loaiphong": "300",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "702",
+    "id_loaiphong": "301",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "703",
+    "id_loaiphong": "301",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "704",
+    "id_loaiphong": "302",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "705",
+    "id_loaiphong": "302",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "706",
+    "id_loaiphong": "303",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "707",
+    "id_loaiphong": "303",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "708",
+    "id_loaiphong": "304",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "709",
+    "id_loaiphong": "304",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "710",
+    "id_loaiphong": "305",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "711",
+    "id_loaiphong": "305",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "712",
+    "id_loaiphong": "306",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "713",
+    "id_loaiphong": "306",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "714",
+    "id_loaiphong": "307",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "715",
+    "id_loaiphong": "307",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "716",
+    "id_loaiphong": "308",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "717",
+    "id_loaiphong": "308",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "718",
+    "id_loaiphong": "309",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "719",
+    "id_loaiphong": "309",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "720",
+    "id_loaiphong": "310",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "721",
+    "id_loaiphong": "310",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "722",
+    "id_loaiphong": "311",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "723",
+    "id_loaiphong": "311",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "724",
+    "id_loaiphong": "312",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "725",
+    "id_loaiphong": "312",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "726",
+    "id_loaiphong": "313",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "727",
+    "id_loaiphong": "313",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "728",
+    "id_loaiphong": "314",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "729",
+    "id_loaiphong": "314",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "730",
+    "id_loaiphong": "315",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "731",
+    "id_loaiphong": "315",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "732",
+    "id_loaiphong": "316",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "733",
+    "id_loaiphong": "316",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "734",
+    "id_loaiphong": "317",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "735",
+    "id_loaiphong": "317",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "736",
+    "id_loaiphong": "318",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "737",
+    "id_loaiphong": "318",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "738",
+    "id_loaiphong": "319",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "739",
+    "id_loaiphong": "319",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "740",
+    "id_loaiphong": "320",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "741",
+    "id_loaiphong": "320",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "742",
+    "id_loaiphong": "321",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "743",
+    "id_loaiphong": "321",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "744",
+    "id_loaiphong": "322",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "745",
+    "id_loaiphong": "322",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "746",
+    "id_loaiphong": "323",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "747",
+    "id_loaiphong": "323",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "748",
+    "id_loaiphong": "324",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "749",
+    "id_loaiphong": "324",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "750",
+    "id_loaiphong": "325",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "751",
+    "id_loaiphong": "325",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "752",
+    "id_loaiphong": "326",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "753",
+    "id_loaiphong": "326",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "754",
+    "id_loaiphong": "327",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "755",
+    "id_loaiphong": "327",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "756",
+    "id_loaiphong": "328",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "757",
+    "id_loaiphong": "328",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "758",
+    "id_loaiphong": "329",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "759",
+    "id_loaiphong": "329",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "760",
+    "id_loaiphong": "330",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "761",
+    "id_loaiphong": "330",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "762",
+    "id_loaiphong": "331",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "763",
+    "id_loaiphong": "331",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "764",
+    "id_loaiphong": "332",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "765",
+    "id_loaiphong": "332",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "766",
+    "id_loaiphong": "333",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "767",
+    "id_loaiphong": "333",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "768",
+    "id_loaiphong": "334",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "769",
+    "id_loaiphong": "334",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "770",
+    "id_loaiphong": "335",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "771",
+    "id_loaiphong": "335",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "772",
+    "id_loaiphong": "336",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "773",
+    "id_loaiphong": "336",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "774",
+    "id_loaiphong": "337",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "775",
+    "id_loaiphong": "337",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "776",
+    "id_loaiphong": "338",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "777",
+    "id_loaiphong": "338",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "778",
+    "id_loaiphong": "339",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "779",
+    "id_loaiphong": "339",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "780",
+    "id_loaiphong": "340",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "781",
+    "id_loaiphong": "340",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "782",
+    "id_loaiphong": "341",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "783",
+    "id_loaiphong": "341",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "784",
+    "id_loaiphong": "342",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "785",
+    "id_loaiphong": "342",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "786",
+    "id_loaiphong": "343",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "787",
+    "id_loaiphong": "343",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "788",
+    "id_loaiphong": "344",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "789",
+    "id_loaiphong": "344",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "790",
+    "id_loaiphong": "345",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "791",
+    "id_loaiphong": "345",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "792",
+    "id_loaiphong": "346",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "793",
+    "id_loaiphong": "346",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "794",
+    "id_loaiphong": "347",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "795",
+    "id_loaiphong": "347",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "796",
+    "id_loaiphong": "348",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "797",
+    "id_loaiphong": "348",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "798",
+    "id_loaiphong": "349",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "799",
+    "id_loaiphong": "349",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "800",
+    "id_loaiphong": "350",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "801",
+    "id_loaiphong": "350",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "802",
+    "id_loaiphong": "351",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "803",
+    "id_loaiphong": "351",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "804",
+    "id_loaiphong": "352",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "805",
+    "id_loaiphong": "352",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "806",
+    "id_loaiphong": "353",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "807",
+    "id_loaiphong": "353",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "808",
+    "id_loaiphong": "354",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "809",
+    "id_loaiphong": "354",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "810",
+    "id_loaiphong": "355",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "811",
+    "id_loaiphong": "355",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "812",
+    "id_loaiphong": "356",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "813",
+    "id_loaiphong": "356",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "814",
+    "id_loaiphong": "357",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "815",
+    "id_loaiphong": "357",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "816",
+    "id_loaiphong": "358",
+    "so_phong": "101",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "817",
+    "id_loaiphong": "358",
+    "so_phong": "102",
+    "tang": 1,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "818",
+    "id_loaiphong": "359",
+    "so_phong": "201",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
+  },
+  {
+    "id_phong": "819",
+    "id_loaiphong": "359",
+    "so_phong": "202",
+    "tang": 2,
+    "trang_thai_phong": "TRONG",
+    "ghi_chu": null
   }
 ]

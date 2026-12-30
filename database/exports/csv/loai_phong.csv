@@ -56,3 +56,305 @@
 55,28,Hideaway Window Suite,2,510000.00,27,"Cửa sổ lớn, máy pha trà/cà phê, Smart TV 50 inch.",115000.00
 56,29,Chill Standard Mini,2,310000.00,20,"Phòng gọn đẹp, nhiều góc chụp ảnh đẹp, sạch sẽ tuyệt đối.",75000.00
 57,29,Chill Projector VIP,2,440000.00,27,"Có máy chiếu HD, ghế sofa lười và ban công nhỏ.",100000.00
+58,30,Oceanfront Deluxe Balcony,2,2150000.00,42,"Ban công rộng hướng biển Mỹ Khê, bồn tắm nằm cao cấp, Smart TV.",
+59,30,Family Ocean Suite 2 Phòng Ngủ,4,3650000.00,78,"Phù hợp gia đình 4 người, phòng khách riêng, view biển toàn cảnh.",
+60,31,Villa 2 Phòng Ngủ Hồ Bơi Riêng,4,4200000.00,120,"Hồ bơi riêng, bếp đầy đủ dụng cụ, sân BBQ ngoài trời.",
+61,31,Villa 3 Phòng Ngủ Sát Biển,6,5800000.00,165,"Lối đi thẳng ra bãi cát trắng, không gian riêng tư tuyệt đối.",
+62,32,River View Executive,2,1250000.00,32,"Cửa kính lớn nhìn thẳng ra sông Hàn và Cầu Rồng, bàn làm việc rộng.",
+63,32,Boutique Corner Suite,2,1750000.00,46,"Bồn tắm nằm ngắm phố đêm, máy pha cà phê espresso.",
+64,33,Superior Business Queen,2,890000.00,28,"Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",180000.00
+65,33,Deluxe Twin City View,3,1180000.00,34,"Hai giường lớn êm ái, view trung tâm thành phố.",240000.00
+66,34,Studio Cine & Ban Công,2,560000.00,26,"Trang bị máy chiếu Netflix, ban công nắng sáng, bếp nhỏ tiện nghi.",130000.00
+67,34,Loft Căn Hộ 4 Khách,4,850000.00,40,Thiết kế gác lửng trẻ trung cho nhóm bạn hoặc gia đình nhỏ.,190000.00
+68,35,Standard Transit Room,2,390000.00,20,"Gọn gàng, máy lạnh mát sâu, phù hợp nghỉ ngắn 2-4 giờ.",95000.00
+69,35,Deluxe Window Couple,2,520000.00,25,"Cửa sổ lớn thoáng sáng, Smart TV, nước nóng ổn định.",120000.00
+70,36,Grand Lake View Deluxe,2,2450000.00,40,"View Hồ Tây thoáng đãng, bồn tắm đá cẩm thạch, nội thất tân cổ điển.",
+71,36,Executive Presidential Suite,4,4200000.00,75,"Phòng khách riêng sang trọng, quyền lợi Lounge VIP.",
+72,37,Indochine Deluxe Room,2,1480000.00,28,"Thiết kế gỗ trầm ấm áp, ban công kiểu Pháp nhìn ra Phố Cổ.",
+73,37,Hồ Gươm Honeymoon Suite,2,2100000.00,42,"Lãng mạn cho cặp đôi, bồn tắm nằm cổ điển và góc trà đạo.",
+74,38,Executive Business King,2,1320000.00,32,"Wi-Fi tốc độ cao, bàn làm việc lớn, cách âm chuẩn văn phòng.",260000.00
+75,38,Family Connecting Suite,4,2150000.00,56,Phòng thông nhau rộng rãi cho gia đình 4 người.,
+76,39,Garden Suite Ban Công,2,1450000.00,45,"Ban công phủ hoa giấy, bồn tắm ngâm thảo mộc, cực kỳ yên tĩnh.",
+77,39,Nguyên Căn Villa 3 Phòng Ngủ,6,3900000.00,140,"Sân vườn BBQ riêng, phòng khách rộng cho đại gia đình.",
+78,40,Cine Studio Máy Chiếu 4K,2,590000.00,26,"Máy chiếu 4K có sẵn Netflix, ánh đèn ấm áp lãng mạn.",140000.00
+79,40,Bathtub Loft Couple,2,750000.00,32,"Bồn tắm nằm cạnh cửa sổ lớn, tinh dầu thư giãn miễn phí.",175000.00
+80,41,Standard Mini Room,2,360000.00,19,"Sạch thơm, check-in nhanh, phù hợp nghỉ trưa văn phòng.",85000.00
+81,41,Superior Balcony Queen,2,480000.00,24,"Có ban công thoáng mát, Smart TV, minibar.",110000.00
+82,42,Pine Forest Deluxe Balcony,2,2350000.00,40,"Ban công ngắm rừng thông và sương sớm, bồn tắm nước nóng.",
+83,42,Lakefront Honeymoon Villa,2,3800000.00,68,"Biệt thự riêng hướng Hồ Tuyền Lâm, lò sưởi ấm cúng.",
+84,43,Cloud View Couple Room,2,1150000.00,32,"Cửa kính tràn viền săn mây mỗi sáng, máy sưởi và bồn tắm gỗ.",
+85,43,Pine Hill Family Villa 4 Khách,4,2250000.00,75,"2 phòng ngủ riêng, phòng khách có lò sưởi và sân BBQ.",
+86,44,Classic French Garden Room,2,1290000.00,30,"View vườn hoa cẩm tú cầu, nội thất cổ điển tinh tế.",
+87,44,Romantic Attic Suite,2,1680000.00,42,"Phòng áp mái ấm cúng, bồn tắm nằm ngắm bầu trời sao.",
+88,45,Deluxe City & Lake View,2,1090000.00,30,"Nhìn thẳng ra Hồ Xuân Hương, đi bộ 2 phút tới Chợ Đêm.",220000.00
+89,45,Family Quadruple Room,4,1690000.00,46,Hai giường King rộng rãi cho gia đình 4 người.,
+90,46,Bungalow Gỗ View Thung Lũng,2,680000.00,26,"Bungalow riêng tư, ban công gỗ, có máy chiếu Netflix.",150000.00
+91,46,Phòng Đôi Bồn Tắm Kính,2,890000.00,32,"Bồn tắm nước nóng ngắm rừng thông, cực kỳ lãng mạn.",190000.00
+92,47,Standard Warm Queen,2,380000.00,20,"Chăn ga dày ấm, nước nóng nhanh, ngay gần chợ Đà Lạt.",90000.00
+93,47,Twin View Phố Núi,4,620000.00,30,2 giường đôi phù hợp nhóm bạn 4 người tiết kiệm.,140000.00
+94,48,Oceanfront Suite Balcony,2,2490000.00,48,"Hướng biển Bãi Dài trực diện, ban công ngắm bình minh.",
+95,48,Family Pavilion 4 Người,4,3950000.00,88,"Phòng rộng rãi cho gia đình 4 người, gần khu hồ bơi trẻ em.",
+96,49,Premier Ocean View King,2,1750000.00,36,"Tầng cao nhìn toàn cảnh vịnh Nha Trang, bồn tắm nằm kính.",
+97,49,Family Ocean Corner 4 Khách,4,2790000.00,58,"2 giường lớn, góc kính 180 độ ngắm biển cực đẹp.",
+98,50,Sea Breeze Deluxe,2,980000.00,30,"Ban công đón gió biển Hòn Chồng, nội thất trẻ trung.",210000.00
+99,50,Sunset Family Suite,4,1580000.00,48,"Phù hợp gia đình 4 người, giá tốt gần biển.",
+100,51,Villa Biển 3 Phòng Ngủ,6,4500000.00,160,"Hồ bơi riêng, sân BBQ, bếp đầy đủ cho gia đình lớn.",
+101,51,Villa Biển 2 Phòng Ngủ,4,3200000.00,115,"Không gian sang trọng, riêng tư sát biển An Viên.",
+102,52,Studio Gần Biển Ban Công,2,540000.00,28,"Có bếp mini, máy giặt, máy chiếu Netflix, cách biển 300m.",120000.00
+103,52,Căn Hộ Gia Đình 2PN,4,920000.00,52,Rộng rãi cho gia đình 4 người đi du lịch biển tiết kiệm.,200000.00
+104,53,Standard Queen Gần Biển,2,370000.00,20,"Phòng mới sạch sẽ, máy lạnh êm, hỗ trợ nghỉ 2-4 giờ.",85000.00
+105,53,Deluxe Twin 4 Khách,4,590000.00,28,"Hai giường đôi rộng, gần các quán hải sản nổi tiếng.",135000.00
+106,54,Sunset Ocean Deluxe,2,2550000.00,45,"Ban công ngắm hoàng hôn Phú Quốc, bồn tắm nằm hướng biển.",
+107,54,Beachfront Pool Bungalow,4,4600000.00,85,Bungalow riêng có hồ bơi sát biển cho cặp đôi hoặc gia đình.,
+108,55,Garden Pool Villa 1PN,2,2850000.00,72,"Hồ bơi riêng giữa vườn xanh, bồn tắm ngoài trời siêu chill.",
+109,55,Tropical Family Villa 3PN,6,5400000.00,160,"Biệt thự lớn cho nhóm bạn/gia đình, bếp riêng và sân BBQ.",
+110,56,Kiss Bridge Ocean View,2,1620000.00,34,Ban công ngắm Cầu Hôn và show pháo hoa mỗi tối.,
+111,56,Mediterranean Family Suite,4,2350000.00,54,"Nội thất Ý sang trọng, 2 giường lớn cho gia đình.",
+112,57,Deluxe Pool & Sea View,2,1190000.00,32,"Gần chợ đêm và biển, ban công thoáng, hỗ trợ nghỉ theo giờ.",250000.00
+113,57,Senior Family Ocean Room,4,1790000.00,48,"Rộng rãi cho gia đình 4 người, tiện đi lại khắp đảo.",
+114,58,Bungalow Vườn Dừa Couple,2,620000.00,26,"Hiên gỗ có võng thư giãn, không gian xanh mát yên tĩnh.",140000.00
+115,58,Family Bungalow 4 Khách,4,980000.00,42,"2 giường lớn, sân hiên rộng cho gia đình nhỏ.",210000.00
+116,59,Standard Transit Queen,2,420000.00,22,"Phòng mới thoáng sạch, máy lạnh mát, hỗ trợ nhận phòng nhanh.",100000.00
+117,59,Superior Balcony Room,2,550000.00,26,"Có ban công, Smart TV Netflix, gần bãi biển Bãi Trường.",130000.00
+118,60,Deluxe Balcony View Đẹp,2,2070000.00,42,"Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+119,60,Family Grand Suite 4 Khách,4,3420000.00,78,Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.,
+120,61,Private Pool Villa 2 Phòng Ngủ,4,2980000.00,115,"Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+121,61,Luxury Villa 3 Phòng Ngủ,6,4320000.00,160,"Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+122,62,Signature Boutique Queen,2,1310000.00,30,"Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+123,62,Romantic Bathtub Suite,2,1830000.00,44,"Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+124,63,Superior Business King,2,1130000.00,28,"Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",260000.00
+125,63,Family Deluxe 2 Giường Đôi,4,1700000.00,46,"Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",390000.00
+126,64,Cine Studio Máy Chiếu & Ban Công,2,640000.00,26,"Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",145000.00
+127,64,Loft Căn Hộ Nhóm Bạn 4 Khách,4,990000.00,42,Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.,230000.00
+128,65,Standard Cozy Queen,2,320000.00,20,"Sạch sẽ, máy lạnh Inverter, hỗ trợ đặt theo giờ linh hoạt 2h–6h.",75000.00
+129,65,Deluxe Cửa Sổ Thoáng,2,430000.00,25,"Phòng rộng có cửa sổ lớn, Smart TV, nước nóng ổn định.",100000.00
+130,66,Deluxe Balcony View Đẹp,2,2070000.00,42,"Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+131,66,Family Grand Suite 4 Khách,4,3420000.00,78,Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.,
+132,67,Private Pool Villa 2 Phòng Ngủ,4,2980000.00,115,"Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+133,67,Luxury Villa 3 Phòng Ngủ,6,4320000.00,160,"Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+134,68,Signature Boutique Queen,2,1310000.00,30,"Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+135,68,Romantic Bathtub Suite,2,1830000.00,44,"Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+136,69,Superior Business King,2,1130000.00,28,"Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",260000.00
+137,69,Family Deluxe 2 Giường Đôi,4,1700000.00,46,"Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",390000.00
+138,70,Cine Studio Máy Chiếu & Ban Công,2,640000.00,26,"Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",145000.00
+139,70,Loft Căn Hộ Nhóm Bạn 4 Khách,4,990000.00,42,Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.,230000.00
+140,71,Standard Cozy Queen,2,320000.00,20,"Sạch sẽ, máy lạnh Inverter, hỗ trợ đặt theo giờ linh hoạt 2h–6h.",75000.00
+141,71,Deluxe Cửa Sổ Thoáng,2,430000.00,25,"Phòng rộng có cửa sổ lớn, Smart TV, nước nóng ổn định.",100000.00
+142,72,Deluxe Balcony View Đẹp,2,2210000.00,42,"Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+143,72,Family Grand Suite 4 Khách,4,3650000.00,78,Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.,
+144,73,Private Pool Villa 2 Phòng Ngủ,4,3160000.00,115,"Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+145,73,Luxury Villa 3 Phòng Ngủ,6,4580000.00,160,"Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+146,74,Signature Boutique Queen,2,1380000.00,30,"Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+147,74,Romantic Bathtub Suite,2,1930000.00,44,"Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+148,75,Superior Business King,2,1200000.00,28,"Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",275000.00
+149,75,Family Deluxe 2 Giường Đôi,4,1800000.00,46,"Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",415000.00
+150,76,Cine Studio Máy Chiếu & Ban Công,2,500000.00,26,"Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",115000.00
+151,76,Loft Căn Hộ Nhóm Bạn 4 Khách,4,780000.00,42,Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.,180000.00
+152,77,Standard Cozy Queen,2,350000.00,20,"Sạch sẽ, máy lạnh Inverter, hỗ trợ đặt theo giờ linh hoạt 2h–6h.",80000.00
+153,77,Deluxe Cửa Sổ Thoáng,2,470000.00,25,"Phòng rộng có cửa sổ lớn, Smart TV, nước nóng ổn định.",110000.00
+154,78,Deluxe Balcony View Đẹp,2,2350000.00,42,"Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+155,78,Family Grand Suite 4 Khách,4,3880000.00,78,Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.,
+156,79,Private Pool Villa 2 Phòng Ngủ,4,3350000.00,115,"Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+157,79,Luxury Villa 3 Phòng Ngủ,6,4860000.00,160,"Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+158,80,Signature Boutique Queen,2,1460000.00,30,"Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+159,80,Romantic Bathtub Suite,2,2040000.00,44,"Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+160,81,Superior Business King,2,950000.00,28,"Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",220000.00
+161,81,Family Deluxe 2 Giường Đôi,4,1430000.00,46,"Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",330000.00
+162,82,Cine Studio Máy Chiếu & Ban Công,2,540000.00,26,"Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",125000.00
+163,82,Loft Căn Hộ Nhóm Bạn 4 Khách,4,840000.00,42,Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.,195000.00
+164,83,Standard Cozy Queen,2,370000.00,20,"Sạch sẽ, máy lạnh Inverter, hỗ trợ đặt theo giờ linh hoạt 2h–6h.",85000.00
+165,83,Deluxe Cửa Sổ Thoáng,2,500000.00,25,"Phòng rộng có cửa sổ lớn, Smart TV, nước nóng ổn định.",115000.00
+166,84,Deluxe Balcony View Đẹp,2,2480000.00,42,"Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+167,84,Family Grand Suite 4 Khách,4,4090000.00,78,Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.,
+168,85,Private Pool Villa 2 Phòng Ngủ,4,3530000.00,115,"Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+169,85,Luxury Villa 3 Phòng Ngủ,6,5120000.00,160,"Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+170,86,Signature Boutique Queen,2,1150000.00,30,"Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+171,86,Romantic Bathtub Suite,2,1610000.00,44,"Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+172,87,Superior Business King,2,1010000.00,28,"Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",230000.00
+173,87,Family Deluxe 2 Giường Đôi,4,1520000.00,46,"Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",350000.00
+174,88,Cine Studio Máy Chiếu & Ban Công,2,570000.00,26,"Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",130000.00
+175,88,Loft Căn Hộ Nhóm Bạn 4 Khách,4,880000.00,42,Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.,200000.00
+176,89,Deluxe Balcony View Đẹp,2,2070000.00,42,"Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+177,89,Family Grand Suite 4 Khách,4,3420000.00,78,Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.,
+178,90,Private Pool Villa 2 Phòng Ngủ,4,2980000.00,115,"Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+179,90,Luxury Villa 3 Phòng Ngủ,6,4320000.00,160,"Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+180,91,Signature Boutique Queen,2,1310000.00,30,"Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+181,91,Romantic Bathtub Suite,2,1830000.00,44,"Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+182,92,Superior Business King,2,1130000.00,28,"Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",260000.00
+183,92,Family Deluxe 2 Giường Đôi,4,1700000.00,46,"Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",390000.00
+184,93,Cine Studio Máy Chiếu & Ban Công,2,640000.00,26,"Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",145000.00
+185,93,Loft Căn Hộ Nhóm Bạn 4 Khách,4,990000.00,42,Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.,230000.00
+186,94,Standard Cozy Queen,2,320000.00,20,"Sạch sẽ, máy lạnh Inverter, hỗ trợ đặt theo giờ linh hoạt 2h–6h.",75000.00
+187,94,Deluxe Cửa Sổ Thoáng,2,430000.00,25,"Phòng rộng có cửa sổ lớn, Smart TV, nước nóng ổn định.",100000.00
+188,95,Deluxe Balcony View Đẹp,2,2210000.00,42,"Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+189,95,Family Grand Suite 4 Khách,4,3650000.00,78,Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.,
+190,96,Private Pool Villa 2 Phòng Ngủ,4,3160000.00,115,"Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+191,96,Luxury Villa 3 Phòng Ngủ,6,4580000.00,160,"Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+192,97,Signature Boutique Queen,2,1380000.00,30,"Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+193,97,Romantic Bathtub Suite,2,1930000.00,44,"Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+194,98,Superior Business King,2,1200000.00,28,"Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",275000.00
+195,98,Family Deluxe 2 Giường Đôi,4,1800000.00,46,"Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",415000.00
+196,99,Cine Studio Máy Chiếu & Ban Công,2,500000.00,26,"Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",115000.00
+197,99,Loft Căn Hộ Nhóm Bạn 4 Khách,4,780000.00,42,Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.,180000.00
+198,100,Standard Cozy Queen,2,350000.00,20,"Sạch sẽ, máy lạnh Inverter, hỗ trợ đặt theo giờ linh hoạt 2h–6h.",80000.00
+199,100,Deluxe Cửa Sổ Thoáng,2,470000.00,25,"Phòng rộng có cửa sổ lớn, Smart TV, nước nóng ổn định.",110000.00
+200,101,Deluxe Balcony View Đẹp,2,2350000.00,42,"Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+201,101,Family Grand Suite 4 Khách,4,3880000.00,78,Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.,
+202,102,Private Pool Villa 2 Phòng Ngủ,4,3350000.00,115,"Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+203,102,Luxury Villa 3 Phòng Ngủ,6,4860000.00,160,"Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+204,103,Signature Boutique Queen,2,1460000.00,30,"Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+205,103,Romantic Bathtub Suite,2,2040000.00,44,"Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+206,104,Superior Business King,2,950000.00,28,"Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",220000.00
+207,104,Family Deluxe 2 Giường Đôi,4,1430000.00,46,"Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",330000.00
+208,105,Cine Studio Máy Chiếu & Ban Công,2,540000.00,26,"Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",125000.00
+209,105,Loft Căn Hộ Nhóm Bạn 4 Khách,4,840000.00,42,Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.,195000.00
+210,106,Standard Cozy Queen,2,370000.00,20,"Sạch sẽ, máy lạnh Inverter, hỗ trợ đặt theo giờ linh hoạt 2h–6h.",85000.00
+211,106,Deluxe Cửa Sổ Thoáng,2,500000.00,25,"Phòng rộng có cửa sổ lớn, Smart TV, nước nóng ổn định.",115000.00
+212,107,Deluxe Balcony View Đẹp,2,2480000.00,42,"Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+213,107,Family Grand Suite 4 Khách,4,4090000.00,78,Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.,
+214,108,Private Pool Villa 2 Phòng Ngủ,4,3530000.00,115,"Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+215,108,Luxury Villa 3 Phòng Ngủ,6,5120000.00,160,"Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+216,109,Signature Boutique Queen,2,1150000.00,30,"Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+217,109,Romantic Bathtub Suite,2,1610000.00,44,"Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+218,110,Superior Business King,2,1010000.00,28,"Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",230000.00
+219,110,Family Deluxe 2 Giường Đôi,4,1520000.00,46,"Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",350000.00
+220,111,Cine Studio Máy Chiếu & Ban Công,2,570000.00,26,"Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",130000.00
+221,111,Loft Căn Hộ Nhóm Bạn 4 Khách,4,880000.00,42,Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.,200000.00
+222,112,Deluxe Balcony View Đẹp,2,2070000.00,42,"Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+223,112,Family Grand Suite 4 Khách,4,3420000.00,78,Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.,
+224,113,Private Pool Villa 2 Phòng Ngủ,4,2980000.00,115,"Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+225,113,Luxury Villa 3 Phòng Ngủ,6,4320000.00,160,"Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+226,114,Signature Boutique Queen,2,1310000.00,30,"Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+227,114,Romantic Bathtub Suite,2,1830000.00,44,"Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+228,115,Superior Business King,2,1130000.00,28,"Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",260000.00
+229,115,Family Deluxe 2 Giường Đôi,4,1700000.00,46,"Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",390000.00
+230,116,Cine Studio Máy Chiếu & Ban Công,2,640000.00,26,"Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",145000.00
+231,116,Loft Căn Hộ Nhóm Bạn 4 Khách,4,990000.00,42,Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.,230000.00
+232,117,Standard Cozy Queen,2,320000.00,20,"Sạch sẽ, máy lạnh Inverter, hỗ trợ đặt theo giờ linh hoạt 2h–6h.",75000.00
+233,117,Deluxe Cửa Sổ Thoáng,2,430000.00,25,"Phòng rộng có cửa sổ lớn, Smart TV, nước nóng ổn định.",100000.00
+234,118,Deluxe Balcony View Đẹp,2,2210000.00,42,"Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+235,118,Family Grand Suite 4 Khách,4,3650000.00,78,Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.,
+236,119,Private Pool Villa 2 Phòng Ngủ,4,3160000.00,115,"Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+237,119,Luxury Villa 3 Phòng Ngủ,6,4580000.00,160,"Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+238,120,Signature Boutique Queen,2,1380000.00,30,"Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+239,120,Romantic Bathtub Suite,2,1930000.00,44,"Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+240,121,Superior Business King,2,1200000.00,28,"Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",275000.00
+241,121,Family Deluxe 2 Giường Đôi,4,1800000.00,46,"Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",415000.00
+242,122,Cine Studio Máy Chiếu & Ban Công,2,500000.00,26,"Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",115000.00
+243,122,Loft Căn Hộ Nhóm Bạn 4 Khách,4,780000.00,42,Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.,180000.00
+244,123,Standard Cozy Queen,2,350000.00,20,"Sạch sẽ, máy lạnh Inverter, hỗ trợ đặt theo giờ linh hoạt 2h–6h.",80000.00
+245,123,Deluxe Cửa Sổ Thoáng,2,470000.00,25,"Phòng rộng có cửa sổ lớn, Smart TV, nước nóng ổn định.",110000.00
+246,124,Deluxe Balcony View Đẹp,2,2350000.00,42,"Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+247,124,Family Grand Suite 4 Khách,4,3880000.00,78,Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.,
+248,125,Private Pool Villa 2 Phòng Ngủ,4,3350000.00,115,"Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+249,125,Luxury Villa 3 Phòng Ngủ,6,4860000.00,160,"Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+250,126,Signature Boutique Queen,2,1460000.00,30,"Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+251,126,Romantic Bathtub Suite,2,2040000.00,44,"Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+252,127,Superior Business King,2,950000.00,28,"Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",220000.00
+253,127,Family Deluxe 2 Giường Đôi,4,1430000.00,46,"Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",330000.00
+254,128,Cine Studio Máy Chiếu & Ban Công,2,540000.00,26,"Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",125000.00
+255,128,Loft Căn Hộ Nhóm Bạn 4 Khách,4,840000.00,42,Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.,195000.00
+256,129,Standard Cozy Queen,2,370000.00,20,"Sạch sẽ, máy lạnh Inverter, hỗ trợ đặt theo giờ linh hoạt 2h–6h.",85000.00
+257,129,Deluxe Cửa Sổ Thoáng,2,500000.00,25,"Phòng rộng có cửa sổ lớn, Smart TV, nước nóng ổn định.",115000.00
+258,130,Deluxe Balcony View Đẹp,2,2480000.00,42,"Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+259,130,Family Grand Suite 4 Khách,4,4090000.00,78,Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.,
+260,131,Private Pool Villa 2 Phòng Ngủ,4,3530000.00,115,"Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+261,131,Luxury Villa 3 Phòng Ngủ,6,5120000.00,160,"Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+262,132,Signature Boutique Queen,2,1150000.00,30,"Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+263,132,Romantic Bathtub Suite,2,1610000.00,44,"Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+264,133,Superior Business King,2,1010000.00,28,"Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",230000.00
+265,133,Family Deluxe 2 Giường Đôi,4,1520000.00,46,"Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",350000.00
+266,134,Cine Studio Máy Chiếu & Ban Công,2,570000.00,26,"Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",130000.00
+267,134,Loft Căn Hộ Nhóm Bạn 4 Khách,4,880000.00,42,Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.,200000.00
+268,135,Deluxe Balcony View Đẹp,2,2070000.00,42,"Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+269,135,Family Grand Suite 4 Khách,4,3420000.00,78,Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.,
+270,136,Private Pool Villa 2 Phòng Ngủ,4,2980000.00,115,"Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+271,136,Luxury Villa 3 Phòng Ngủ,6,4320000.00,160,"Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+272,137,Signature Boutique Queen,2,1310000.00,30,"Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+273,137,Romantic Bathtub Suite,2,1830000.00,44,"Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+274,138,Superior Business King,2,1130000.00,28,"Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",260000.00
+275,138,Family Deluxe 2 Giường Đôi,4,1700000.00,46,"Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",390000.00
+276,139,Cine Studio Máy Chiếu & Ban Công,2,640000.00,26,"Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",145000.00
+277,139,Loft Căn Hộ Nhóm Bạn 4 Khách,4,990000.00,42,Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.,230000.00
+278,140,Standard Cozy Queen,2,320000.00,20,"Sạch sẽ, máy lạnh Inverter, hỗ trợ đặt theo giờ linh hoạt 2h–6h.",75000.00
+279,140,Deluxe Cửa Sổ Thoáng,2,430000.00,25,"Phòng rộng có cửa sổ lớn, Smart TV, nước nóng ổn định.",100000.00
+280,141,Deluxe Balcony View Đẹp,2,2210000.00,42,"Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+281,141,Family Grand Suite 4 Khách,4,3650000.00,78,Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.,
+282,142,Private Pool Villa 2 Phòng Ngủ,4,3160000.00,115,"Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+283,142,Luxury Villa 3 Phòng Ngủ,6,4580000.00,160,"Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+284,143,Signature Boutique Queen,2,1380000.00,30,"Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+285,143,Romantic Bathtub Suite,2,1930000.00,44,"Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+286,144,Superior Business King,2,1200000.00,28,"Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",275000.00
+287,144,Family Deluxe 2 Giường Đôi,4,1800000.00,46,"Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",415000.00
+288,145,Cine Studio Máy Chiếu & Ban Công,2,500000.00,26,"Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",115000.00
+289,145,Loft Căn Hộ Nhóm Bạn 4 Khách,4,780000.00,42,Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.,180000.00
+290,146,Standard Cozy Queen,2,350000.00,20,"Sạch sẽ, máy lạnh Inverter, hỗ trợ đặt theo giờ linh hoạt 2h–6h.",80000.00
+291,146,Deluxe Cửa Sổ Thoáng,2,470000.00,25,"Phòng rộng có cửa sổ lớn, Smart TV, nước nóng ổn định.",110000.00
+292,147,Deluxe Balcony View Đẹp,2,2350000.00,42,"Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+293,147,Family Grand Suite 4 Khách,4,3880000.00,78,Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.,
+294,148,Private Pool Villa 2 Phòng Ngủ,4,3350000.00,115,"Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+295,148,Luxury Villa 3 Phòng Ngủ,6,4860000.00,160,"Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+296,149,Signature Boutique Queen,2,1460000.00,30,"Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+297,149,Romantic Bathtub Suite,2,2040000.00,44,"Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+298,150,Superior Business King,2,950000.00,28,"Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",220000.00
+299,150,Family Deluxe 2 Giường Đôi,4,1430000.00,46,"Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",330000.00
+300,151,Cine Studio Máy Chiếu & Ban Công,2,540000.00,26,"Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",125000.00
+301,151,Loft Căn Hộ Nhóm Bạn 4 Khách,4,840000.00,42,Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.,195000.00
+302,152,Standard Cozy Queen,2,370000.00,20,"Sạch sẽ, máy lạnh Inverter, hỗ trợ đặt theo giờ linh hoạt 2h–6h.",85000.00
+303,152,Deluxe Cửa Sổ Thoáng,2,500000.00,25,"Phòng rộng có cửa sổ lớn, Smart TV, nước nóng ổn định.",115000.00
+304,153,Deluxe Balcony View Đẹp,2,2480000.00,42,"Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+305,153,Family Grand Suite 4 Khách,4,4090000.00,78,Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.,
+306,154,Private Pool Villa 2 Phòng Ngủ,4,3530000.00,115,"Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+307,154,Luxury Villa 3 Phòng Ngủ,6,5120000.00,160,"Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+308,155,Signature Boutique Queen,2,1150000.00,30,"Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+309,155,Romantic Bathtub Suite,2,1610000.00,44,"Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+310,156,Superior Business King,2,1010000.00,28,"Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",230000.00
+311,156,Family Deluxe 2 Giường Đôi,4,1520000.00,46,"Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",350000.00
+312,157,Cine Studio Máy Chiếu & Ban Công,2,570000.00,26,"Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",130000.00
+313,157,Loft Căn Hộ Nhóm Bạn 4 Khách,4,880000.00,42,Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.,200000.00
+314,158,Deluxe Balcony View Đẹp,2,2070000.00,42,"Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+315,158,Family Grand Suite 4 Khách,4,3420000.00,78,Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.,
+316,159,Private Pool Villa 2 Phòng Ngủ,4,2980000.00,115,"Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+317,159,Luxury Villa 3 Phòng Ngủ,6,4320000.00,160,"Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+318,160,Signature Boutique Queen,2,1310000.00,30,"Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+319,160,Romantic Bathtub Suite,2,1830000.00,44,"Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+320,161,Superior Business King,2,1130000.00,28,"Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",260000.00
+321,161,Family Deluxe 2 Giường Đôi,4,1700000.00,46,"Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",390000.00
+322,162,Cine Studio Máy Chiếu & Ban Công,2,640000.00,26,"Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",145000.00
+323,162,Loft Căn Hộ Nhóm Bạn 4 Khách,4,990000.00,42,Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.,230000.00
+324,163,Standard Cozy Queen,2,320000.00,20,"Sạch sẽ, máy lạnh Inverter, hỗ trợ đặt theo giờ linh hoạt 2h–6h.",75000.00
+325,163,Deluxe Cửa Sổ Thoáng,2,430000.00,25,"Phòng rộng có cửa sổ lớn, Smart TV, nước nóng ổn định.",100000.00
+326,164,Deluxe Balcony View Đẹp,2,2210000.00,42,"Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+327,164,Family Grand Suite 4 Khách,4,3650000.00,78,Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.,
+328,165,Private Pool Villa 2 Phòng Ngủ,4,3160000.00,115,"Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+329,165,Luxury Villa 3 Phòng Ngủ,6,4580000.00,160,"Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+330,166,Signature Boutique Queen,2,1380000.00,30,"Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+331,166,Romantic Bathtub Suite,2,1930000.00,44,"Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+332,167,Superior Business King,2,1200000.00,28,"Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",275000.00
+333,167,Family Deluxe 2 Giường Đôi,4,1800000.00,46,"Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",415000.00
+334,168,Cine Studio Máy Chiếu & Ban Công,2,500000.00,26,"Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",115000.00
+335,168,Loft Căn Hộ Nhóm Bạn 4 Khách,4,780000.00,42,Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.,180000.00
+336,169,Standard Cozy Queen,2,350000.00,20,"Sạch sẽ, máy lạnh Inverter, hỗ trợ đặt theo giờ linh hoạt 2h–6h.",80000.00
+337,169,Deluxe Cửa Sổ Thoáng,2,470000.00,25,"Phòng rộng có cửa sổ lớn, Smart TV, nước nóng ổn định.",110000.00
+338,170,Deluxe Balcony View Đẹp,2,2350000.00,42,"Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+339,170,Family Grand Suite 4 Khách,4,3880000.00,78,Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.,
+340,171,Private Pool Villa 2 Phòng Ngủ,4,3350000.00,115,"Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+341,171,Luxury Villa 3 Phòng Ngủ,6,4860000.00,160,"Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+342,172,Signature Boutique Queen,2,1460000.00,30,"Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+343,172,Romantic Bathtub Suite,2,2040000.00,44,"Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+344,173,Superior Business King,2,950000.00,28,"Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",220000.00
+345,173,Family Deluxe 2 Giường Đôi,4,1430000.00,46,"Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",330000.00
+346,174,Cine Studio Máy Chiếu & Ban Công,2,540000.00,26,"Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",125000.00
+347,174,Loft Căn Hộ Nhóm Bạn 4 Khách,4,840000.00,42,Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.,195000.00
+348,175,Standard Cozy Queen,2,370000.00,20,"Sạch sẽ, máy lạnh Inverter, hỗ trợ đặt theo giờ linh hoạt 2h–6h.",85000.00
+349,175,Deluxe Cửa Sổ Thoáng,2,500000.00,25,"Phòng rộng có cửa sổ lớn, Smart TV, nước nóng ổn định.",115000.00
+350,176,Deluxe Balcony View Đẹp,2,2480000.00,42,"Ban công rộng ngắm cảnh, bồn tắm nằm cao cấp, nội thất 5 sao.",
+351,176,Family Grand Suite 4 Khách,4,4090000.00,78,Phòng khách riêng sang trọng cho gia đình 4 người nghỉ dưỡng.,
+352,177,Private Pool Villa 2 Phòng Ngủ,4,3530000.00,115,"Hồ bơi riêng, sân BBQ, bếp đầy đủ tiện nghi cho gia đình.",
+353,177,Luxury Villa 3 Phòng Ngủ,6,5120000.00,160,"Biệt thự nguyên căn riêng tư, cho phép mang theo thú cưng.",
+354,178,Signature Boutique Queen,2,1150000.00,30,"Thiết kế tinh tế ấm cúng cho cặp đôi, ban công thoáng sáng.",
+355,178,Romantic Bathtub Suite,2,1610000.00,44,"Bồn tắm nằm thư giãn, Smart TV Netflix, không gian lãng mạn.",
+356,179,Superior Business King,2,1010000.00,28,"Cách âm tốt, bàn làm việc chuẩn công tác, hỗ trợ nghỉ theo giờ.",230000.00
+357,179,Family Deluxe 2 Giường Đôi,4,1520000.00,46,"Rộng rãi cho gia đình 4 người, tiện ích đầy đủ.",350000.00
+358,180,Cine Studio Máy Chiếu & Ban Công,2,570000.00,26,"Trang bị máy chiếu Netflix, bếp mini, ban công cực chill.",130000.00
+359,180,Loft Căn Hộ Nhóm Bạn 4 Khách,4,880000.00,42,Thiết kế gác lửng ấm cúng cho nhóm bạn hoặc gia đình nhỏ.,200000.00

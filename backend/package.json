@@ -6,23 +6,29 @@
   "scripts": {
     "start": "node src/app.js",
     "dev": "nodemon src/app.js",
+    "lint": "eslint src",
+    "knip": "knip",
     "prisma:generate": "prisma generate",
-    "seed": "node src/scripts/seed.js",
-    "seed:demo": "node src/scripts/seed_demo.js",
-    "seed:mini": "node src/scripts/seed_mini_hotel.js",
-    "seed:hcm": "node src/scripts/seed_hcm_hotels.js",
-    "seed:hcm-more": "node src/scripts/seed_hcm_mini_and_reviews.js",
-    "migrate:ai": "node src/scripts/migrate_ai_embedding.js",
-    "migrate:hourly": "node src/scripts/migrate_hourly_booking.js",
-    "migrate:property-type": "node src/scripts/migrate_property_type.js",
-    "db:export": "node src/scripts/export_database.js",
-    "db:import": "node src/scripts/import_database.js",
-    "test:e2e": "node src/scripts/test_e2e.js"
+    "seed": "node src/scripts/seed/seed.js",
+    "seed:demo": "node src/scripts/seed/seed_demo.js",
+    "seed:mini": "node src/scripts/seed/seed_mini_hotel.js",
+    "seed:hcm": "node src/scripts/seed/seed_hcm_hotels.js",
+    "seed:hcm-more": "node src/scripts/seed/seed_hcm_mini_and_reviews.js",
+    "seed:tourist": "node src/scripts/seed/seed_tourist_destinations.js",
+    "seed:30-per-city": "node src/scripts/seed/seed_30_per_city.js",
+    "seed:promotions": "node src/scripts/seed/seed_promotions.js",
+    "migrate:ai": "node src/scripts/migrations/migrate_ai_embedding.js",
+    "migrate:hourly": "node src/scripts/migrations/migrate_hourly_booking.js",
+    "migrate:property-type": "node src/scripts/migrations/migrate_property_type.js",
+    "db:export": "node src/scripts/tools/export_database.js",
+    "db:import": "node src/scripts/tools/import_database.js",
+    "test:e2e": "node src/scripts/tools/test_e2e.js"
   },
   "dependencies": {
     "@google/genai": "^1.0.0",
     "@prisma/client": "^5.22.0",
     "bcryptjs": "^2.4.3",
+    "compute-cosine-similarity": "^1.1.0",
     "cors": "^2.8.5",
     "dayjs": "^1.11.23",
     "dotenv": "^16.4.7",
@@ -38,6 +44,10 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "knip": "^6.56.0",
     "nodemon": "^3.1.9"
   }
 }

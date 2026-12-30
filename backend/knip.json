@@ -1,0 +1,9 @@
+{
+  "entry": [
+    "src/scripts/**/*.js"
+  ],
+  "project": ["src/**/*.js"],
+  "rules": {
+    "exports": "off"
+  }
+}

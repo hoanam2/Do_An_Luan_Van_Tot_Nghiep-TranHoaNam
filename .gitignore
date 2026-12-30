@@ -24,6 +24,7 @@ npm-debug.log*
 
 # Thesis docs & diagrams (keep locally only, do not push to GitHub)
 docs/
+AGENTS.md
 
 # Editor & OS files
 .DS_Store

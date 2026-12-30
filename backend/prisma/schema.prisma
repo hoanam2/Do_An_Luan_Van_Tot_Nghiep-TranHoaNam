@@ -30,15 +30,19 @@ model nguoi_dung {
 }
 
 model ho_so_ncc {
-  id_ncc           BigInt      @id @default(autoincrement())
-  id_nguoidung     BigInt      @unique
-  ten_doanh_nghiep String      @db.VarChar(150)
-  ma_so_thue       String      @unique @db.VarChar(50)
-  so_tai_khoan     String      @db.VarChar(100)
-  ty_le_chiet_khau Decimal     @default(10.00) @db.Decimal(5, 2)
-  trang_thai_duyet String      @default("CHO_DUYET") @db.VarChar(30)
-  nguoi_dung       nguoi_dung  @relation(fields: [id_nguoidung], references: [id_nguoidung], onDelete: Cascade)
-  khach_san        khach_san[]
+  id_ncc              BigInt      @id @default(autoincrement())
+  id_nguoidung        BigInt      @unique
+  ten_doanh_nghiep    String      @db.VarChar(150)
+  ma_so_thue          String      @unique @db.VarChar(50)
+  so_tai_khoan        String      @db.VarChar(100)
+  ty_le_chiet_khau    Decimal     @default(10.00) @db.Decimal(5, 2)
+  chiet_khau_de_xuat  Decimal?    @db.Decimal(5, 2)
+  ly_do_de_xuat       String?
+  trang_thai_de_xuat  String?     @db.VarChar(30)
+  ngay_de_xuat        DateTime?   @db.Timestamptz(6)
+  trang_thai_duyet    String      @default("CHO_DUYET") @db.VarChar(30)
+  nguoi_dung          nguoi_dung  @relation(fields: [id_nguoidung], references: [id_nguoidung], onDelete: Cascade)
+  khach_san           khach_san[]
 }
 
 model dia_diem {
@@ -68,6 +72,7 @@ model khach_san {
   loai_hinh             String               @default("KHACH_SAN") @db.VarChar(30)
   cho_phep_dat_theo_gio Boolean              @default(false)
   trang_thai_duyet      String               @default("CHO_DUYET") @db.VarChar(30)
+  chinh_sach            Json?
   embedding          Float[]              @db.Real
   ho_so_ncc          ho_so_ncc            @relation(fields: [id_ncc], references: [id_ncc], onDelete: Cascade)
   dia_diem           dia_diem             @relation(fields: [id_diadiem], references: [id_diadiem], onDelete: Restrict)

@@ -10,24 +10,24 @@
 - **Khách hàng (`USER`):**
   - Đăng ký bằng Email (không yêu cầu SĐT) với mật khẩu mạnh 6 tiêu chí, xác thực OTP 6 chữ số qua Email, quên mật khẩu qua OTP Email (`/forgot-password`), cụm quản lý tài khoản 2 cột có Sidebar dính (`sticky`): **Hồ sơ của tôi**, **Cài đặt tài khoản / Đổi mật khẩu**, **Thông tin xuất hóa đơn VAT**, **Khách sạn yêu thích**, **Tem tích lũy** & **Kho Voucher**.
   - Định vị **khu vực / tọa độ GPS** ngay trên thanh điều hướng Navbar (mặc định TP. Hồ Chí Minh) và tự động lọc đồng bộ toàn bộ khách sạn (Flash Sale, Khách sạn mới, Danh sách gợi ý, Tìm kiếm AI) theo khu vực đang chọn.
-  - Tìm kiếm khách sạn bằng ngôn ngữ tự nhiên tiếng Việt tích hợp **Google Gemini AI** (NLP Intent + Vector Embedding `cosine_similarity` trong PostgreSQL, có fallback từ khóa), kết hợp Hero Sale Banner tương tác và thanh tìm kiếm liền mạch.
-  - Phân tách rõ **Loại hình lưu trú** (`KHACH_SAN_MINI`, `HOMESTAY`, `BOUTIQUE`, `KHACH_SAN`, `RESORT`, `VILLA`) với **Hạng sao** (ẩn hạng sao ngoài Trang chủ, chỉ hiển thị khi vào Chi tiết khách sạn); ngoài danh sách ưu tiên hiển thị giá **Theo giờ**, chi tiết giá theo ngày/đêm hiển thị bên trong trang Chi tiết.
-  - Đặt phòng **theo giờ** (bước nhảy 30 phút: `06:00`, `06:30`, ..., `16:30`, ..., `22:30`; thời lượng 1–8 giờ) hoặc **qua đêm / theo ngày**, chặn tuyệt đối ngày/giờ quá khứ chuẩn múi giờ `Asia/Ho_Chi_Minh` (`dayjs`), chống trùng lịch đồng thời (`SELECT ... FOR UPDATE`), thanh toán trên trang riêng `/checkout` (MoMo, VNPAY, VietQR Sacombank, Tiền mặt, Thẻ), xuất hóa đơn điện tử VAT.
+  - Tìm kiếm khách sạn bằng ngôn ngữ tự nhiên tiếng Việt tích hợp **Google Gemini AI** (NLP Intent + Zod schema + Vector Embedding tính độ tương đồng bằng `compute-cosine-similarity`), có **Local Semantic Fallback 256 chiều** (`localSemantic.util.js`) khi chưa cấu hình hoặc hết hạn mức Gemini API, kết hợp Hero Sale Banner tương tác và thanh tìm kiếm liền mạch.
+  - Phân tách rõ **Loại hình lưu trú** (`KHACH_SAN_MINI`, `HOMESTAY`, `BOUTIQUE`, `KHACH_SAN`, `RESORT`, `VILLA`) với **Hạng sao** (ẩn hạng sao ngoài Trang chủ, chỉ hiển thị khi vào Chi tiết khách sạn); ngoài danh sách ưu tiên hiển thị giá **Theo giờ**, chi tiết giá theo ngày/đêm hiển thị bên trong trang Chi tiết, kèm **Hộp thoại chat trực tiếp với lễ tân khách sạn** (`HotelChatModal`).
+  - Đặt phòng **theo giờ** (bước nhảy 30 phút, khóa khung giờ ngoài giờ hoạt động `09:00–22:00`; thời lượng 1–8 giờ) hoặc **qua đêm / theo ngày**, chặn tuyệt đối ngày/giờ quá khứ chuẩn múi giờ `Asia/Ho_Chi_Minh` (`dayjs`), chống trùng lịch đồng thời (`SELECT ... FOR UPDATE`), thanh toán trên trang riêng `/checkout` (MoMo, VNPAY, VietQR Sacombank, Tiền mặt, Thẻ), xuất hóa đơn điện tử VAT.
   - Trang **Đơn đặt phòng của tôi (`/my-bookings`)** dạng thẻ hiện đại + màn hình **Chi tiết đơn đầy đủ** + **Modal Đánh giá 3 tiêu chí** (*Độ sạch sẽ*, *Tiện nghi*, *Dịch vụ*).
 - **Nhà cung cấp (`VENDOR`):**
-  - Đăng ký đối tác (nhận Email tự động ngay khi Admin phê duyệt/từ chối), cập nhật hồ sơ doanh nghiệp, quản lý khách sạn (`loai_hinh`, bật/tắt đặt theo giờ `cho_phep_dat_theo_gio`), đồng bộ AI Vector, quản lý loại phòng (giá đêm & giá theo giờ), phòng vật lý, dịch vụ đi kèm, voucher riêng, xử lý đơn (Xác nhận / Từ chối / Thu tiền mặt tại quầy / Hoàn tiền đơn hủy / Check-in / Hoàn thành kèm cảnh báo `Quá hạn Check-out` & gửi Email tự động), phản hồi đánh giá và biểu đồ doanh thu 12 tháng.
+  - Đăng ký đối tác (nhận Email tự động ngay khi Admin phê duyệt/từ chối), cập nhật hồ sơ doanh nghiệp, quản lý khách sạn (`loai_hinh`, bật/tắt đặt theo giờ `cho_phep_dat_theo_gio`, tự động đồng bộ AI Vector khi tạo/sửa KS), trang thêm KS độc lập (`/vendor/hotels/new`) & sửa loại phòng (`/vendor/room-types/:id/edit`) có nén ảnh WebWorker (`browser-image-compression`), quản lý phòng vật lý, dịch vụ đi kèm, voucher riêng, xử lý đơn (Xác nhận / Từ chối / Thu tiền mặt tại quầy / Hoàn tiền đơn hủy / Check-in / Hoàn thành kèm cảnh báo `Quá hạn Check-out` & gửi Email tự động), phản hồi đánh giá và biểu đồ doanh thu 12 tháng trực quan (`Recharts`).
 - **Quản trị viên (`ADMIN`):**
-  - Khu vực xét duyệt **Đơn đăng ký làm đối tác chờ duyệt** (`/admin/vendors`) tự động nâng vai trò `USER -> VENDOR`, cấu hình `% chiết khấu` và **gửi Email thông báo tự động** tới đối tác; kiểm duyệt khách sạn, danh mục Địa điểm & Tiện ích, Voucher toàn sàn, Sự kiện đặc quyền, giám sát thanh toán/hoàn tiền & khách hàng, thống kê toàn sàn.
+  - Khu vực xét duyệt **Đơn đăng ký làm đối tác chờ duyệt** (`/admin/vendors`) tự động nâng vai trò `USER -> VENDOR`, cấu hình `% chiết khấu` và **gửi Email thông báo tự động** tới đối tác; kiểm duyệt khách sạn, danh mục Địa điểm & Tiện ích, Voucher toàn sàn, Sự kiện đặc quyền, giám sát thanh toán/hoàn tiền & khách hàng, thống kê toàn sàn (`Recharts`) và thông báo Toast hiện đại (`Sonner`).
 
 ---
 
 ## Cấu trúc thư mục
 ```text
 ├── docker-compose.yml           # Đóng gói & chạy 3 container (PostgreSQL 16 + Backend + Frontend Nginx)
-├── backend/                     # Node.js + Express + Prisma ORM + dayjs + PostgreSQL + Gemini AI API
-├── frontend/                    # React 18 + Vite + dayjs SPA (16 trang giao diện, tách component chuẩn Clean Code)
-├── database/                    # schema.sql, seed_data.sql (19 KS, 14 KS tại TP.HCM), exports (JSON/CSV)
-├── docs/                        # Tài liệu Phân tích & Thiết kế Hệ thống + 06_THU_VIEN_VA_LY_DO_LUA_CHON.md
+├── backend/                     # Node.js + Express + Prisma ORM + Zod + express-rate-limit + dayjs + Gemini AI + Local Semantic
+├── frontend/                    # React 18 + Vite + Zod + Recharts + Sonner + dayjs SPA (18 trang giao diện, kiến trúc 3 lớp)
+├── database/                    # schema.sql, seed_data.sql (180 KS = 30 KS/địa điểm, 359 loại phòng, 818 phòng, 88 NCC), exports (JSON/CSV)
+├── docs/                        # Bộ tài liệu Phân tích, Thiết kế, Kiến trúc & So sánh Thư viện (01..08_*.md)
 └── TAI_LIEU_TEST_DANG_NHAP.md   # Danh sách tài khoản test & kịch bản kiểm thử
 ```
 
@@ -55,7 +55,7 @@ docker compose up -d --build
 
 Docker tự động khởi tạo theo thứ tự phụ thuộc (`healthcheck`):
 1. **`staywithus_db` (PostgreSQL 16 Alpine):**
-   - Tự động chạy `database/schema.sql` (18 bảng + hàm `cosine_similarity`) và `database/seed_data.sql` (19 khách sạn gồm 14 khách sạn đa dạng tại 8 quận TP.HCM, 37 loại phòng, 101 phòng vật lý, 4 NCC mẫu).
+   - Tự động chạy `database/schema.sql` (18 bảng + hàm `cosine_similarity`) và `database/seed_data.sql` (**180 khách sạn** — đúng **30 khách sạn mỗi địa điểm** TP.HCM, Đà Nẵng, Hà Nội, Đà Lạt/Lâm Đồng, Nha Trang/Khánh Hòa, Phú Quốc/Kiên Giang; **88 NCC**, 359 loại phòng, 818 phòng vật lý, 356 đánh giá, 8 voucher toàn sàn).
    - Mở cổng **`5433`** ra máy thật (tránh đụng PostgreSQL cài sẵn ở cổng `5432`).
 2. **`staywithus_backend` (Node 20 Alpine + Express + Prisma Client):**
    - Chạy API tại **`http://localhost:5000`**, kiểm tra sức khỏe tại `http://localhost:5000/api/health`.

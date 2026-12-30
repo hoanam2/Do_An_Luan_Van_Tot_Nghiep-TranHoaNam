@@ -1,8 +1,8 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
-import './styles/global.css';
-import './styles/booking-widgets.css';
+import './shared/styles/global.css';
+import './shared/styles/booking-widgets.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

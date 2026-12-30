@@ -308,5 +308,755 @@
     "sdt": null,
     "avatar": null,
     "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "36",
+    "id_vaitro": "1",
+    "ho_ten": "Tran van B",
+    "email": "bb@mailinator.com",
+    "mat_khau": "$2a$10$gwBHujrwAhs0gXEhQMW2Qehznl0YU.XrLR3DxS3V1DwZMSQYy/b8W",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "37",
+    "id_vaitro": "1",
+    "ho_ten": "Nguyen Van H",
+    "email": "hh@mailinator.com",
+    "mat_khau": "$2a$10$yKnkSOZiVmcb7Rtnkcw3zu0DQM4e43mwdkaJ6mGx186yv.2ST6Kge",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "38",
+    "id_vaitro": "2",
+    "ho_ten": "Nguyễn Quốc Bảo",
+    "email": "vendor.dn.mykhe@smarthotel.vn",
+    "mat_khau": "$2a$10$CKJdDKBKwwYkbkKRouU1cOyqY9.8uOFz5ZK0NsmGxxvjpLKAmfk.y",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "39",
+    "id_vaitro": "2",
+    "ho_ten": "Lê Thanh Hằng",
+    "email": "vendor.dn.hanriver@smarthotel.vn",
+    "mat_khau": "$2a$10$CKJdDKBKwwYkbkKRouU1cOyqY9.8uOFz5ZK0NsmGxxvjpLKAmfk.y",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "40",
+    "id_vaitro": "2",
+    "ho_ten": "Trần Minh Khôi",
+    "email": "vendor.dn.sontra@smarthotel.vn",
+    "mat_khau": "$2a$10$CKJdDKBKwwYkbkKRouU1cOyqY9.8uOFz5ZK0NsmGxxvjpLKAmfk.y",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "41",
+    "id_vaitro": "2",
+    "ho_ten": "Phạm Hoàng Long",
+    "email": "vendor.hn.hoankiem@smarthotel.vn",
+    "mat_khau": "$2a$10$CKJdDKBKwwYkbkKRouU1cOyqY9.8uOFz5ZK0NsmGxxvjpLKAmfk.y",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "42",
+    "id_vaitro": "2",
+    "ho_ten": "Đỗ Mai Phương",
+    "email": "vendor.hn.tayho@smarthotel.vn",
+    "mat_khau": "$2a$10$CKJdDKBKwwYkbkKRouU1cOyqY9.8uOFz5ZK0NsmGxxvjpLKAmfk.y",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "43",
+    "id_vaitro": "2",
+    "ho_ten": "Vũ Đức Anh",
+    "email": "vendor.hn.caugiay@smarthotel.vn",
+    "mat_khau": "$2a$10$CKJdDKBKwwYkbkKRouU1cOyqY9.8uOFz5ZK0NsmGxxvjpLKAmfk.y",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "44",
+    "id_vaitro": "2",
+    "ho_ten": "Hoàng Gia Huy",
+    "email": "vendor.dl.thong@smarthotel.vn",
+    "mat_khau": "$2a$10$CKJdDKBKwwYkbkKRouU1cOyqY9.8uOFz5ZK0NsmGxxvjpLKAmfk.y",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "45",
+    "id_vaitro": "2",
+    "ho_ten": "Bùi Ngọc Linh",
+    "email": "vendor.dl.tuyenlam@smarthotel.vn",
+    "mat_khau": "$2a$10$CKJdDKBKwwYkbkKRouU1cOyqY9.8uOFz5ZK0NsmGxxvjpLKAmfk.y",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "46",
+    "id_vaitro": "2",
+    "ho_ten": "Đặng Tuấn Kiệt",
+    "email": "vendor.dl.center@smarthotel.vn",
+    "mat_khau": "$2a$10$CKJdDKBKwwYkbkKRouU1cOyqY9.8uOFz5ZK0NsmGxxvjpLKAmfk.y",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "47",
+    "id_vaitro": "2",
+    "ho_ten": "Ngô Hải Đăng",
+    "email": "vendor.nt.tranphu@smarthotel.vn",
+    "mat_khau": "$2a$10$CKJdDKBKwwYkbkKRouU1cOyqY9.8uOFz5ZK0NsmGxxvjpLKAmfk.y",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "48",
+    "id_vaitro": "2",
+    "ho_ten": "Phan Thị Kim Ngân",
+    "email": "vendor.nt.honchong@smarthotel.vn",
+    "mat_khau": "$2a$10$CKJdDKBKwwYkbkKRouU1cOyqY9.8uOFz5ZK0NsmGxxvjpLKAmfk.y",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "49",
+    "id_vaitro": "2",
+    "ho_ten": "Tạ Quang Vinh",
+    "email": "vendor.nt.camranh@smarthotel.vn",
+    "mat_khau": "$2a$10$CKJdDKBKwwYkbkKRouU1cOyqY9.8uOFz5ZK0NsmGxxvjpLKAmfk.y",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "50",
+    "id_vaitro": "2",
+    "ho_ten": "Huỳnh Tấn Phát",
+    "email": "vendor.pq.duongdong@smarthotel.vn",
+    "mat_khau": "$2a$10$CKJdDKBKwwYkbkKRouU1cOyqY9.8uOFz5ZK0NsmGxxvjpLKAmfk.y",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "51",
+    "id_vaitro": "2",
+    "ho_ten": "Lý Bảo Trâm",
+    "email": "vendor.pq.anthoi@smarthotel.vn",
+    "mat_khau": "$2a$10$CKJdDKBKwwYkbkKRouU1cOyqY9.8uOFz5ZK0NsmGxxvjpLKAmfk.y",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "52",
+    "id_vaitro": "2",
+    "ho_ten": "Cao Minh Nhật",
+    "email": "vendor.pq.onglang@smarthotel.vn",
+    "mat_khau": "$2a$10$CKJdDKBKwwYkbkKRouU1cOyqY9.8uOFz5ZK0NsmGxxvjpLKAmfk.y",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "53",
+    "id_vaitro": "2",
+    "ho_ten": "Trần Quốc Huy",
+    "email": "vendor.hcm.p1@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "54",
+    "id_vaitro": "2",
+    "ho_ten": "Lê Thảo Linh",
+    "email": "vendor.hcm.p2@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "55",
+    "id_vaitro": "2",
+    "ho_ten": "Phạm Đức Thịnh",
+    "email": "vendor.hcm.p3@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "56",
+    "id_vaitro": "2",
+    "ho_ten": "Phan Ngọc Châu",
+    "email": "vendor.dn.p1@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "57",
+    "id_vaitro": "2",
+    "ho_ten": "Vũ Hoàng Phúc",
+    "email": "vendor.dn.p2@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "58",
+    "id_vaitro": "2",
+    "ho_ten": "Đặng Phương Vy",
+    "email": "vendor.dn.p3@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "59",
+    "id_vaitro": "2",
+    "ho_ten": "Bùi Tuấn Anh",
+    "email": "vendor.dn.p4@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "60",
+    "id_vaitro": "2",
+    "ho_ten": "Đỗ Bảo Ngọc",
+    "email": "vendor.dn.p5@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "61",
+    "id_vaitro": "2",
+    "ho_ten": "Ngô Gia Khánh",
+    "email": "vendor.dn.p6@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "62",
+    "id_vaitro": "2",
+    "ho_ten": "Nguyễn Thanh Trúc",
+    "email": "vendor.dn.p7@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "63",
+    "id_vaitro": "2",
+    "ho_ten": "Trần Trung Kiên",
+    "email": "vendor.dn.p8@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "64",
+    "id_vaitro": "2",
+    "ho_ten": "Lê Minh Anh",
+    "email": "vendor.dn.p9@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "65",
+    "id_vaitro": "2",
+    "ho_ten": "Phạm Quốc Huy",
+    "email": "vendor.dn.p10@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "66",
+    "id_vaitro": "2",
+    "ho_ten": "Hoàng Thảo Linh",
+    "email": "vendor.dn.p11@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "67",
+    "id_vaitro": "2",
+    "ho_ten": "Ngô Tuấn Anh",
+    "email": "vendor.hn.p1@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "68",
+    "id_vaitro": "2",
+    "ho_ten": "Nguyễn Bảo Ngọc",
+    "email": "vendor.hn.p2@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "69",
+    "id_vaitro": "2",
+    "ho_ten": "Trần Gia Khánh",
+    "email": "vendor.hn.p3@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "70",
+    "id_vaitro": "2",
+    "ho_ten": "Lê Thanh Trúc",
+    "email": "vendor.hn.p4@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "71",
+    "id_vaitro": "2",
+    "ho_ten": "Phạm Trung Kiên",
+    "email": "vendor.hn.p5@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "72",
+    "id_vaitro": "2",
+    "ho_ten": "Hoàng Minh Anh",
+    "email": "vendor.hn.p6@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "73",
+    "id_vaitro": "2",
+    "ho_ten": "Huỳnh Quốc Huy",
+    "email": "vendor.hn.p7@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "74",
+    "id_vaitro": "2",
+    "ho_ten": "Phan Thảo Linh",
+    "email": "vendor.hn.p8@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "75",
+    "id_vaitro": "2",
+    "ho_ten": "Vũ Đức Thịnh",
+    "email": "vendor.hn.p9@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "76",
+    "id_vaitro": "2",
+    "ho_ten": "Đặng Ngọc Châu",
+    "email": "vendor.hn.p10@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "77",
+    "id_vaitro": "2",
+    "ho_ten": "Bùi Hoàng Phúc",
+    "email": "vendor.hn.p11@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "78",
+    "id_vaitro": "2",
+    "ho_ten": "Hoàng Thanh Trúc",
+    "email": "vendor.dl.p1@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "79",
+    "id_vaitro": "2",
+    "ho_ten": "Huỳnh Trung Kiên",
+    "email": "vendor.dl.p2@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "80",
+    "id_vaitro": "2",
+    "ho_ten": "Phan Minh Anh",
+    "email": "vendor.dl.p3@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "81",
+    "id_vaitro": "2",
+    "ho_ten": "Vũ Quốc Huy",
+    "email": "vendor.dl.p4@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "82",
+    "id_vaitro": "2",
+    "ho_ten": "Đặng Thảo Linh",
+    "email": "vendor.dl.p5@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "83",
+    "id_vaitro": "2",
+    "ho_ten": "Bùi Đức Thịnh",
+    "email": "vendor.dl.p6@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "84",
+    "id_vaitro": "2",
+    "ho_ten": "Đỗ Ngọc Châu",
+    "email": "vendor.dl.p7@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "85",
+    "id_vaitro": "2",
+    "ho_ten": "Ngô Hoàng Phúc",
+    "email": "vendor.dl.p8@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "86",
+    "id_vaitro": "2",
+    "ho_ten": "Nguyễn Phương Vy",
+    "email": "vendor.dl.p9@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "87",
+    "id_vaitro": "2",
+    "ho_ten": "Trần Tuấn Anh",
+    "email": "vendor.dl.p10@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "88",
+    "id_vaitro": "2",
+    "ho_ten": "Lê Bảo Ngọc",
+    "email": "vendor.dl.p11@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "89",
+    "id_vaitro": "2",
+    "ho_ten": "Bùi Quốc Huy",
+    "email": "vendor.nt.p1@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "90",
+    "id_vaitro": "2",
+    "ho_ten": "Đỗ Thảo Linh",
+    "email": "vendor.nt.p2@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "91",
+    "id_vaitro": "2",
+    "ho_ten": "Ngô Đức Thịnh",
+    "email": "vendor.nt.p3@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "92",
+    "id_vaitro": "2",
+    "ho_ten": "Nguyễn Ngọc Châu",
+    "email": "vendor.nt.p4@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "93",
+    "id_vaitro": "2",
+    "ho_ten": "Trần Hoàng Phúc",
+    "email": "vendor.nt.p5@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "94",
+    "id_vaitro": "2",
+    "ho_ten": "Lê Phương Vy",
+    "email": "vendor.nt.p6@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "95",
+    "id_vaitro": "2",
+    "ho_ten": "Phạm Tuấn Anh",
+    "email": "vendor.nt.p7@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "96",
+    "id_vaitro": "2",
+    "ho_ten": "Hoàng Bảo Ngọc",
+    "email": "vendor.nt.p8@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "97",
+    "id_vaitro": "2",
+    "ho_ten": "Huỳnh Gia Khánh",
+    "email": "vendor.nt.p9@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "98",
+    "id_vaitro": "2",
+    "ho_ten": "Phan Thanh Trúc",
+    "email": "vendor.nt.p10@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "99",
+    "id_vaitro": "2",
+    "ho_ten": "Vũ Trung Kiên",
+    "email": "vendor.nt.p11@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "100",
+    "id_vaitro": "2",
+    "ho_ten": "Lê Ngọc Châu",
+    "email": "vendor.pq.p1@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "101",
+    "id_vaitro": "2",
+    "ho_ten": "Phạm Hoàng Phúc",
+    "email": "vendor.pq.p2@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "102",
+    "id_vaitro": "2",
+    "ho_ten": "Hoàng Phương Vy",
+    "email": "vendor.pq.p3@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "103",
+    "id_vaitro": "2",
+    "ho_ten": "Huỳnh Tuấn Anh",
+    "email": "vendor.pq.p4@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "104",
+    "id_vaitro": "2",
+    "ho_ten": "Phan Bảo Ngọc",
+    "email": "vendor.pq.p5@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "105",
+    "id_vaitro": "2",
+    "ho_ten": "Vũ Gia Khánh",
+    "email": "vendor.pq.p6@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "106",
+    "id_vaitro": "2",
+    "ho_ten": "Đặng Thanh Trúc",
+    "email": "vendor.pq.p7@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "107",
+    "id_vaitro": "2",
+    "ho_ten": "Bùi Trung Kiên",
+    "email": "vendor.pq.p8@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "108",
+    "id_vaitro": "2",
+    "ho_ten": "Đỗ Minh Anh",
+    "email": "vendor.pq.p9@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "109",
+    "id_vaitro": "2",
+    "ho_ten": "Ngô Quốc Huy",
+    "email": "vendor.pq.p10@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
+  },
+  {
+    "id_nguoidung": "110",
+    "id_vaitro": "2",
+    "ho_ten": "Nguyễn Thảo Linh",
+    "email": "vendor.pq.p11@smarthotel.vn",
+    "mat_khau": "$2a$10$4B6h/tt2ONHr6TRKice07uG7SC.QoMuZyZPjWP.JsRes6Xg6Qj.Uq",
+    "sdt": null,
+    "avatar": null,
+    "trang_thai_tk": "HOAT_DONG"
   }
 ]

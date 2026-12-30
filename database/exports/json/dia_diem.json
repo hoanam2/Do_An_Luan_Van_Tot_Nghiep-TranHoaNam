@@ -136,5 +136,41 @@
     "tinh_thanh": "TP. Hồ Chí Minh",
     "quan_huyen": "Quận Bình Tân",
     "slug": "tp-ho-chi-minh-quan-binh-tan"
+  },
+  {
+    "id_diadiem": "24",
+    "tinh_thanh": "Đà Nẵng",
+    "quan_huyen": "Quận Hải Châu",
+    "slug": "da-nang-quan-hai-chau"
+  },
+  {
+    "id_diadiem": "25",
+    "tinh_thanh": "Hà Nội",
+    "quan_huyen": "Quận Ba Đình",
+    "slug": "ha-noi-quan-ba-dinh"
+  },
+  {
+    "id_diadiem": "26",
+    "tinh_thanh": "Hà Nội",
+    "quan_huyen": "Quận Cầu Giấy",
+    "slug": "ha-noi-quan-cau-giay"
+  },
+  {
+    "id_diadiem": "27",
+    "tinh_thanh": "Khánh Hòa",
+    "quan_huyen": "TP. Cam Ranh",
+    "slug": "khanh-hoa-tp-cam-ranh"
+  },
+  {
+    "id_diadiem": "28",
+    "tinh_thanh": "Đà Nẵng",
+    "quan_huyen": "Quận Thanh Khê",
+    "slug": "da-nang-quan-thanh-khe"
+  },
+  {
+    "id_diadiem": "29",
+    "tinh_thanh": "Hà Nội",
+    "quan_huyen": "Quận Đống Đa",
+    "slug": "ha-noi-quan-dong-da"
   }
 ]

@@ -32,7 +32,7 @@ services:
   backend:
     build:
       context: ./backend
-      dockerfile: Dockerfile
+      dockerfile: ../docker/backend.Dockerfile
     container_name: staywithus_backend
     restart: unless-stopped
     depends_on:
@@ -71,8 +71,8 @@ services:
   # ============================================
   frontend:
     build:
-      context: ./frontend
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: docker/frontend.Dockerfile
       args:
         VITE_API_URL: /api
     container_name: staywithus_frontend
